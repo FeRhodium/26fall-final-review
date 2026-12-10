@@ -1,0 +1,193 @@
+/* ==========================================================================
+   CUHK-SZ Final Review — Swiss Editorial / Academic Monograph Tokens
+   Restrained architectural surfaces, desaturated ink accents, offline fonts.
+   ========================================================================== */
+
+:root {
+  /* Editorial Typography (Zero External CDN; KaTeX_Main is bundled locally) */
+  --font-serif: "KaTeX_Main", "Songti SC", "STSong", "Noto Serif CJK SC",
+    "Source Han Serif SC", Georgia, "Times New Roman", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Helvetica Neue", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "JuliaMono", "JetBrains Mono", "SF Mono", "Menlo",
+    "Cascadia Mono", "DejaVu Sans Mono", "Apple Symbols", "Segoe UI Symbol", monospace;
+
+  /* Light Theme: Gallery Paper & Carbon Ink */
+  --bg: #F8F7F4;
+  --bg-subtle: #F1EFE9;
+  --surface: #FFFFFF;
+  --surface-hover: #FAF9F6;
+  --code-bg: #F4F2EC;
+  --code-header: #EBE8E0;
+
+  --ink: #141413;
+  --ink-secondary: #43413C;
+  --ink-muted: #5C5A54;
+  --ink-inverse: #F8F7F4;
+
+  --border: #E5E2DA;
+  --border-strong: #CCC8BD;
+  --rule-heavy: #141413;
+
+  /* Default Editorial Accent (Deep Ink / Prussian) */
+  --accent: #26436E;
+  --accent-soft: rgba(38, 67, 110, 0.06);
+  --accent-border: rgba(38, 67, 110, 0.28);
+  --accent-ink: #26436E;
+
+  /* Desaturated Ink-Like Per-Course Accents */
+  --c3120: #26436E;
+  --c3120-soft: rgba(38, 67, 110, 0.06);
+  --c3120-border: rgba(38, 67, 110, 0.3);
+
+  --c3150: #1D5B52;
+  --c3150-soft: rgba(29, 91, 82, 0.06);
+  --c3150-border: rgba(29, 91, 82, 0.3);
+
+  --c4010: #9A4719;
+  --c4010-soft: rgba(154, 71, 25, 0.06);
+  --c4010-border: rgba(154, 71, 25, 0.3);
+
+  --c4120: #8B2635;
+  --c4120-soft: rgba(139, 38, 53, 0.06);
+  --c4120-border: rgba(139, 38, 53, 0.3);
+
+  /* Restrained Semantic Tones */
+  --success: #1F5B3A;
+  --success-soft: rgba(31, 91, 58, 0.07);
+  --success-border: rgba(31, 91, 58, 0.3);
+
+  --warn: #8C4716;
+  --warn-soft: rgba(140, 71, 22, 0.07);
+  --warn-border: rgba(140, 71, 22, 0.32);
+
+  --danger: #8B2635;
+  --danger-soft: rgba(139, 38, 53, 0.06);
+  --danger-border: rgba(139, 38, 53, 0.3);
+
+  --info: #26436E;
+  --info-soft: rgba(38, 67, 110, 0.06);
+  --info-border: rgba(38, 67, 110, 0.28);
+
+  /* Archival Low-Saturation Ink Syntax Palette (Light) */
+  --hl-keyword: #26436E;
+  --hl-type: #1D5B52;
+  --hl-builtin: #3E4F6B;
+  --hl-string: #8C4716;
+  --hl-number: #7A3E1D;
+  --hl-operator: #8B2635;
+  --hl-comment: #6D6A62;
+  --hl-meta: #4B4869;
+  --hl-hole-bg: rgba(154, 71, 25, 0.14);
+  --hl-hole-ink: #7A3510;
+
+  /* Crisp Architectural Geometry */
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+
+  --shadow-modal: 0 18px 48px rgba(20, 20, 19, 0.16);
+
+  --topbar-h: 52px;
+  --sidebar-w: 248px;
+}
+
+[data-theme="dark"] {
+  /* Dark Theme: Obsidian Ground & Paper-White Ink */
+  --bg: #111110;
+  --bg-subtle: #161614;
+  --surface: #191917;
+  --surface-hover: #21211E;
+  --code-bg: #141412;
+  --code-header: #1F1F1C;
+
+  --ink: #F3F1EC;
+  --ink-secondary: #B9B5AB;
+  --ink-muted: #8E8A81;
+  --ink-inverse: #111110;
+
+  --border: #2A2926;
+  --border-strong: #3E3C37;
+  --rule-heavy: #ECEAE4;
+
+  --accent: #7EA4DC;
+  --accent-soft: rgba(126, 164, 220, 0.1);
+  --accent-border: rgba(126, 164, 220, 0.34);
+  --accent-ink: #7EA4DC;
+
+  --c3120: #7EA4DC;
+  --c3120-soft: rgba(126, 164, 220, 0.1);
+  --c3120-border: rgba(126, 164, 220, 0.34);
+
+  --c3150: #6EC2B5;
+  --c3150-soft: rgba(110, 194, 181, 0.1);
+  --c3150-border: rgba(110, 194, 181, 0.34);
+
+  --c4010: #E49B6B;
+  --c4010-soft: rgba(228, 155, 107, 0.1);
+  --c4010-border: rgba(228, 155, 107, 0.34);
+
+  --c4120: #DF8391;
+  --c4120-soft: rgba(223, 131, 145, 0.1);
+  --c4120-border: rgba(223, 131, 145, 0.34);
+
+  --success: #79B892;
+  --success-soft: rgba(121, 184, 146, 0.1);
+  --success-border: rgba(121, 184, 146, 0.32);
+
+  --warn: #E49B6B;
+  --warn-soft: rgba(228, 155, 107, 0.1);
+  --warn-border: rgba(228, 155, 107, 0.34);
+
+  --danger: #DF8391;
+  --danger-soft: rgba(223, 131, 145, 0.1);
+  --danger-border: rgba(223, 131, 145, 0.34);
+
+  --info: #7EA4DC;
+  --info-soft: rgba(126, 164, 220, 0.1);
+  --info-border: rgba(126, 164, 220, 0.34);
+
+  /* Archival Low-Saturation Ink Syntax Palette (Dark) */
+  --hl-keyword: #9BBBE8;
+  --hl-type: #84CFC3;
+  --hl-builtin: #B2C3DC;
+  --hl-string: #E4AA80;
+  --hl-number: #D9A077;
+  --hl-operator: #E39AA6;
+  --hl-comment: #858178;
+  --hl-meta: #B5B0D6;
+  --hl-hole-bg: rgba(228, 155, 107, 0.18);
+  --hl-hole-ink: #F2C09E;
+
+  --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+/* Per-course ink scoping */
+[data-course-accent="CSC3120"] {
+  --accent: var(--c3120);
+  --accent-soft: var(--c3120-soft);
+  --accent-border: var(--c3120-border);
+  --accent-ink: var(--c3120);
+}
+
+[data-course-accent="CSC3150"] {
+  --accent: var(--c3150);
+  --accent-soft: var(--c3150-soft);
+  --accent-border: var(--c3150-border);
+  --accent-ink: var(--c3150);
+}
+
+[data-course-accent="CSC4010"] {
+  --accent: var(--c4010);
+  --accent-soft: var(--c4010-soft);
+  --accent-border: var(--c4010-border);
+  --accent-ink: var(--c4010);
+}
+
+[data-course-accent="CSC4120"] {
+  --accent: var(--c4120);
+  --accent-soft: var(--c4120-soft);
+  --accent-border: var(--c4120-border);
+  --accent-ink: var(--c4120);
+}

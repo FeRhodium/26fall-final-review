@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CUHK-SZ Final Review · AY2026-27 Term 1</title>
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAUUlEQVR42mMQERH+P5CYAcb48f0L3SxFtosBJjAQePCEwKgDRh1AyAGUpPJRBwxPBwx4Ihx1ADnxPuqA0UQ46oBRB4y2iEYdMLgdMNo1G0gMAN3QaJIE1THlAAAAAElFTkSuQmCC" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("cuhksz_final_theme");
+        var theme = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/print.css" />
+</head>
+<body>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <!-- Main Shell: Left Editorial Rail + Right Workspace -->
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="课程与目录导航">
+      <a class="rail-brand" href="#overview">
+        <div class="rail-brand-kicker">CUHK-SZ · AY2026-27 T1</div>
+        <div class="rail-brand-title">Final Review</div>
+      </a>
+
+      <nav aria-label="主索引">
+        <div class="sidebar-section-title">Index</div>
+        <div class="rail-nav">
+          <a class="rail-nav-link" href="#overview" data-side-nav="overview">
+            <svg class="ui-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="5" height="5"/><rect x="9" y="2" width="5" height="5"/><rect x="2" y="9" width="5" height="5"/><rect x="9" y="9" width="5" height="5"/></svg>
+            <span>考试总览</span>
+          </a>
+          <a class="rail-nav-link" href="#announcements" data-side-nav="announcements">
+            <svg class="ui-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 3.5h11v7.5h-6l-3 2.5V11h-2z"/></svg>
+            <span>公告中心</span>
+          </a>
+          <a class="rail-nav-link" href="#materials" data-side-nav="materials">
+            <svg class="ui-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3.5h4.5l1.5 1.5H14v8H2z"/></svg>
+            <span>资料索引</span>
+          </a>
+        </div>
+      </nav>
+
+      <div>
+        <div class="sidebar-section-title">Courses</div>
+        <div class="sidebar-courses" id="sidebar-course-list"></div>
+      </div>
+
+      <div class="sidebar-toc" id="sidebar-toc" style="display: none;"></div>
+
+      <div class="sidebar-footer" id="sidebar-footer">
+        离线静态版 · 进度存于本机浏览器
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="切换侧边导航">
+            <svg class="ui-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="2" y1="4" x2="14" y2="4"/><line x1="2" y1="8" x2="14" y2="8"/><line x1="2" y1="12" x2="14" y2="12"/></svg>
+          </button>
+          <div class="breadcrumb" id="topbar-breadcrumb" aria-label="当前位置">
+            <span class="breadcrumb-current">考试总览</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button class="search-trigger" id="open-search-btn" type="button" aria-label="全站搜索">
+            <span style="display:inline-flex;align-items:center;gap:6px;">
+              <svg class="ui-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><line x1="10.4" y1="10.4" x2="14" y2="14"/></svg>
+              <span class="search-trigger-label">搜索概念、题目、资料</span>
+            </span>
+            <kbd class="kbd-hint">⌘K</kbd>
+          </button>
+          <button class="icon-btn" id="open-backup-btn" type="button" title="导出或导入学习进度">
+            <svg class="ui-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2.5v7.5"/><path d="M5 7.5L8 10.5l3-3"/><path d="M2.5 12v1.5h11V12"/></svg>
+            <span>进度</span>
+          </button>
+          <button class="icon-btn" id="theme-toggle-btn" type="button" title="切换浅色或深色模式">
+            <svg class="ui-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="5"/><path d="M8 3v10"/></svg>
+            <span id="theme-toggle-label">深色</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="main">
+        <div class="container" id="app-root">
+          <div class="empty-state">
+            <h3>正在载入复习文档</h3>
+            <p>若长时间未显示，请检查浏览器控制台输出。</p>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Global Search Modal (Cmd/Ctrl+K) -->
+  <div class="modal-overlay" id="search-modal" role="dialog" aria-modal="true" aria-label="全站检索">
+    <div class="modal-panel">
+      <div class="search-modal-input-row">
+        <svg class="ui-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><line x1="10.4" y1="10.4" x2="14" y2="14"/></svg>
+        <input class="search-modal-input" id="search-modal-input" type="text"
+               placeholder="输入关键词检索（例如 Savitch、Progress、xv6、Christofides、Quiz 4）"
+               autocomplete="off" />
+        <button class="btn btn-sm" id="close-search-btn" type="button">Esc</button>
+      </div>
+      <div class="filter-bar" id="search-scope-pills" style="padding: 10px 16px 0; margin-bottom: 4px;"></div>
+      <div class="search-results" id="search-results"></div>
+      <div class="modal-footer">
+        <span>上下键选择 · Enter 跳转</span>
+        <span id="search-count"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Progress Export / Import Modal -->
+  <div class="modal-overlay" id="backup-modal" role="dialog" aria-modal="true" aria-label="学习进度导出与导入">
+    <div class="modal-panel">
+      <div class="search-modal-input-row">
+        <strong>学习进度导出与导入（localStorage JSON）</strong>
+        <button class="btn btn-sm" id="close-backup-btn" type="button">关闭</button>
+      </div>
+      <div class="modal-body" id="backup-modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Offline Vendor Assets (Zero CDN) -->
+  <script src="vendor/katex/katex.min.js"></script>
+  <script src="vendor/katex/auto-render.min.js"></script>
+  <script src="vendor/highlight-lite.js"></script>
+
+  <!-- Data Bundles (Classic script tags for file:// + HTTP compatibility; graceful if missing) -->
+  <script>window.COURSE_MODULES = window.COURSE_MODULES || {};</script>
+  <script src="data/live_data.js"></script>
+  <script src="data/course_3120.js"></script>
+  <script src="data/course_3150.js"></script>
+  <script src="data/course_4010.js"></script>
+  <script src="data/course_4120.js"></script>
+
+  <!-- Application Modules -->
+  <script src="js/state.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/views.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

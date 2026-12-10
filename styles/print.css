@@ -1,0 +1,180 @@
+/* ==========================================================================
+   CUHK-SZ Final Review — Print & A4 Compact Cheat Sheet Styles
+   ========================================================================== */
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #141413 !important;
+    font-size: 9.8pt;
+    line-height: 1.48;
+  }
+
+  /* Hide interactive chrome */
+  .topbar,
+  .sidebar,
+  .sidebar-backdrop,
+  .course-tabs,
+  .filter-bar,
+  .cheatsheet-toolbar,
+  .no-print,
+  .modal-overlay,
+  .toast,
+  .code-copy-btn,
+  .btn,
+  .mode-switch {
+    display: none !important;
+  }
+
+  .shell {
+    display: block !important;
+  }
+
+  .main {
+    padding: 0 !important;
+  }
+
+  .container {
+    max-width: none !important;
+  }
+
+  .card,
+  .topic-block,
+  .concept-card,
+  .cs-card,
+  .special-panel,
+  .course-hero {
+    background: #FFFFFF !important;
+    color: #141413 !important;
+    border-color: #C8C4BA !important;
+    break-inside: avoid;
+  }
+
+  .concept-body,
+  .special-item-body {
+    display: block !important;
+  }
+
+  .code-block,
+  .formula-box {
+    background: #F8F7F4 !important;
+    border-color: #C8C4BA !important;
+  }
+
+  a {
+    color: #141413 !important;
+    text-decoration: none !important;
+  }
+
+  /* Dedicated Cheat Sheet Print Mode */
+  body.print-cheatsheet .course-hero {
+    display: none !important;
+  }
+
+  body.print-cheatsheet .cheatsheet-print-header {
+    display: block !important;
+    margin-bottom: 6pt;
+    padding-bottom: 4pt;
+    border-bottom: 1.2pt solid #141413;
+  }
+
+  body.print-cheatsheet .cheatsheet-grid {
+    columns: 2;
+    column-gap: 6mm;
+  }
+
+  /* A4 Ultra-Compact 2-Column Mode (ideal for CSC4010 1-sided A4 blueprint) */
+  body.print-a4-compact {
+    font-size: 7.7pt !important;
+    line-height: 1.32 !important;
+  }
+
+  body.print-a4-compact .cheatsheet-print-header h2 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 11pt;
+  }
+
+  body.print-a4-compact .cheatsheet-print-header p {
+    margin: 2pt 0 0;
+    font-size: 7.4pt;
+    color: #444440;
+  }
+
+  body.print-a4-compact .cheatsheet-grid {
+    columns: 2;
+    column-gap: 4.5mm;
+  }
+
+  body.print-a4-compact .cs-card {
+    padding: 5pt 6.5pt !important;
+    margin-bottom: 5pt !important;
+    border: 0.6pt solid #9E9A90 !important;
+    border-top: 1.2pt solid #141413 !important;
+    border-radius: 0 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  body.print-a4-compact .cs-card-header {
+    margin-bottom: 4pt;
+    padding-bottom: 2.5pt;
+  }
+
+  body.print-a4-compact .cs-card-title {
+    font-size: 8.5pt !important;
+  }
+
+  body.print-a4-compact .cs-kv-list {
+    gap: 3pt;
+  }
+
+  body.print-a4-compact .cs-kv-row {
+    font-size: 7.5pt !important;
+    padding-bottom: 2.5pt;
+    line-height: 1.3;
+  }
+
+  body.print-a4-compact .cs-kv-label {
+    color: #141413 !important;
+  }
+
+  body.print-a4-compact table.data-table {
+    font-size: 7.1pt !important;
+  }
+
+  body.print-a4-compact table.data-table th,
+  body.print-a4-compact table.data-table td {
+    padding: 2.5pt 4pt !important;
+  }
+
+  body.print-a4-compact .code-block pre {
+    padding: 4pt 6pt !important;
+    font-size: 7pt !important;
+    line-height: 1.28 !important;
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+  }
+
+  body.print-a4-compact .code-block-header {
+    padding: 2pt 5pt !important;
+    font-size: 6.4pt !important;
+  }
+
+  body.print-a4-compact .katex {
+    font-size: 0.94em !important;
+  }
+}
