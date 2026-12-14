@@ -330,8 +330,8 @@
       "<span>—</span>" +
       '<span data-countdown-iso="2026-12-15T19:00:00+08:00" data-countdown-dur="0.34">' + R.escapeHtml(q4Cd.label) + "</span>" +
       "</div>" +
-      '<div class="notice-title">CSC4010 Quiz 4 专题复习（Tutorial 前 20 分钟）</div>' +
-      '<div class="notice-desc">四次测验取较高三次共占总评 40%。范围覆盖 L19–L24+（Savitch 定理、对数空间归约与 NL-完备性、PS8–PS9、亚对数空间与正则语言、L24 随机验证与密码学基础）。另须于 Dec 16 前向任课教师归还已批改的 Midterm 与此前 Quizzes 原卷。</div>' +
+      '<div class="notice-title">CSC4010 Quiz 4 专题复习（Tutorial 前 20 分钟 · Dec 10 公告已确认范围）</div>' +
+      '<div class="notice-desc">四次测验取较高三次共占总评 40%。官方公告确认 Quiz 4 范围为 <strong>Lectures 19–23（密码学之前）</strong>：Savitch 定理、对数空间归约与 NL-完备性（PS8）、亚对数空间与 2DFA/DFA/泵引理（PS9）；不含 L24 密码学部分。另须于 Dec 16 前归还已批改的 Midterm 与往期 Quizzes 原卷。</div>' +
       "</div>" +
       '<div class="notice-actions">' +
       '<a class="btn btn-primary btn-sm" href="#course/CSC4010/quiz4">进入专题复习 ' + R.icon("external", "ui-icon-sm") + "</a>" +

@@ -9,11 +9,11 @@
       examSummary: "Mon Dec 21, 2026 · 08:30–10:30 (2h) · Venue TBA (Syllabus: Computer Lab)",
       weightNote: "Final 30% (Syllabus: Computer Lab) · 4 Projects 50% (12.5% × 4) · Midterm 20%",
       formatNote: "Syllabus 标注为机房期末考（最终形式与携带纸质笔记政策以 Blackboard 考前公告为准；参考 2026 春季期末样卷：120 分钟 8 大题 + 1 张双面 A4 手写笔记 + 非编程计算器）",
-      scopeNote: "核心范围：4 项课程实验（Project 1 Pthreads 并发、Project 2 xv6 MLFQ 调度、Project 3 xv6 虚拟内存、Assignment 4 xv6 文件系统）+ 期中后主线（L15–19 内存管理、L20–22 存储与文件系统、L23–25 分布式系统待同步）+ 期中前核心内容（L1–14）",
+      scopeNote: "核心范围：4 项课程实验（Project 1 Pthreads 并发、Project 2 xv6 MLFQ 调度、Project 3 xv6 虚拟内存、Assignment 4 xv6 文件系统）+ 期中后主线（L15–19 内存管理、L20–22 存储与文件系统、L23–24 分布式系统与数据处理已同步，L25–26 待发布）+ 期中前核心内容（L1–14）",
       strategy: [
-        "**以 4 项课程实验与 xv6 内核实现为核心准备机考**：系统掌握 `P1`（读写锁、有界缓冲区与 Mesa 管程）、`P2`（xv6 `policy.c` 两级 MLFQ）、`P3`（Sv39 页表遍历、`sys_mprotect`、`sfence_vma` 与自动增长用户栈）以及 `A4`（xv6 双二级间接块 `bmap`/`itrunc` 与 `symlink`），明确各实验的核心数据结构、不变量与边界错误处理。",
+        "**以 4 项课程实验与 xv6 内核实现为核心准备机考**：系统掌握 `P1`（读写锁、有界缓冲区与 Mesa 管程）、`P2`（xv6 `policy.c` 两级 MLFQ）、`P3`（Sv39 页表遍历、`sys_mprotect`、`sfence_vma` 与自动增长用户栈）以及 `A4`（xv6 双二级间接块 `bmap`/`itrunc` 与 `symlink`，已同步 `Assignment4_Tutorial.pdf`），明确各实验的核心数据结构、不变量与边界错误处理。",
         "**关注关键时间节点**：`Assignment 4 (xv6)` 截止日期为 **Sun Dec 20**（与 CSC3120 期末考试同日，建议提前 3 天完成测试并提交）；**L26 Final Review** 定于 **Thu Dec 17**，届时应确认机房考试具体形式与允许携带的材料范围。",
-        "**及时同步后续讲义（L23–L26）**：截至 Dec 9，课程网站 `lec23.pdf`–`lec26.pdf` 尚未发布（返回 HTTP 404）。讲义上传后在仓库根目录运行 `python3 final-review/scripts/sync.py --only CSC3150`，即可增量拉取并更新本地资料库。",
+        "**已同步 L23–L24 与 A4 Tutorial**：截至 Dec 14，Blackboard 已发布 `lec23-reliability-and-distributed-systems.pdf`、`lec24-internet-and-data-processing-systems.pdf` 与 `Assignment4_Tutorial.pdf` 并已完成梳理；后续 L25–L26 发布后可再次运行 `python3 final-review/scripts/sync.py --only CSC3150` 补拉。",
         "**重点覆盖期中后高分值题型**：参照 2026 春季期末样卷分值分布，**Memory Management 单题占 22%**（页面置换追踪、多级页表、TLB/Cache EAT），**File Systems 占 10%**，**Distributed Systems（NFS 与 2PC）占 6%**，连同同步编程（16%）与 MLFQ 调度（16%）合计占总分 70%。",
         "**兼顾编程实现与理论演算**：在确保能够独立编写并通过 C 与 xv6 内核测试用例的基础上，完整推演「2026 春季样卷 8 题」。若考前公告允许携带 1 张双面 A4 手写笔记，可直接参照 Tab 3「速查表」整理要点。"
       ],
@@ -143,7 +143,8 @@ sfence_vma(); // 刷新 TLB，避免硬件继续使用旧权限缓存项`
             detail: "**提交清单**：`source/{fs.c, file.h, fs.h, sysfile.c}` 与 `question1.txt`、`question2.txt`（打包为 `Assignment_4_<studentID>.zip`，通过 `bigfile`、`bigfile2`、`symlinktest` 验证）。\n\n- **Task 1（大文件布局）**：保持 `dinode` 64 字节与 13 槽结构不变，调整为 **10 直接 + 1 一级间接 + 2 二级间接**。在 `BSIZE = 1024`、每块号 4 字节条件下，`NINDIRECT = 256`、`DNINDIRECT = 65,536`，`MAXFILE = 10 + 256 + 2 × 65,536 = 131,338` 块（`134,490,112` 字节）。\n  - 边界逻辑块号：`0..9` 直接；`10..265` 一级间接（`addrs[10]`）；`266..65,801` 第 1 个二级间接（`addrs[11]`）；`65,802..131,337` 第 2 个二级间接（`addrs[12]`）。\n  - `itrunc()` 按「数据块 → L2 间接块 → L1 顶层间接块」后序释放，不调用 `bfree(0)`，且每次 `bread` 均与 `brelse` 成对出现。\n- **Task 2（符号链接 `symlink`）**：`sys_symlink(target, path)` 在 `begin_op/end_op` 事务中调用 `create(path, T_SYMLINK, 0, 0)`（路径已存在时因 `type != T_FILE` 自动返回 `0`，保证不覆盖已有目录项），随后经 `writei` 写入 `target` 字符串；允许悬空链接（`target` 不存在仍返回 `0`）。`sys_open()` 仅在不含 `O_CREATE` 且不含 `O_NOFOLLOW` 时循环追踪 `T_SYMLINK`，设定深度上限 10 打破循环引用，并在每次 `readi` 读出目标路径后立即 `iunlockput(ip)` 再调用 `namei(target)`。",
             formula: String.raw`\text{MAXFILE} = 10 + 256 + 2 \times 256^2 = 131{,}338\text{ blocks} = 134{,}490{,}112\text{ bytes}`,
             refs: [
-              { label: "Assignment 4 Starter & Spec (ZIP)", path: "../data/CSC3150/bb/Root/2026fall_A4.zip" }
+              { label: "Assignment 4 Starter & Spec (ZIP)", path: "../data/CSC3150/bb/Root/2026fall_A4.zip" },
+              { label: "Assignment 4 Tutorial PDF", path: "../data/CSC3150/bb/Tutorials/Assignment4_Tutorial.pdf" }
             ]
           },
           {
@@ -166,7 +167,7 @@ sfence_vma(); // 刷新 TLB，避免硬件继续使用旧权限缓存项`
         summary: "Blackboard 中标注为 `Midterm Sample Paper` 的文件实为 **Term 2 2025–2026 CSC3150 期末样卷（8 题，共 100 分）**。分值分布为：**Q6 内存管理（22%）+ Q3 并发同步（16%）+ Q4 MLFQ 调度（16%）+ Q5 死锁（12%）+ Q7 文件系统（10%）+ Q1 概念与 Pthreads（10%）+ Q2 fork/IPC（8%）+ Q8 分布式系统（6%）**。以下按题号列出完整推导步骤、计算结果及对应讲义。",
         highlights: [
           "**核心分值结构**：Q6 内存管理（22%）、Q3 有界缓冲区同步（16%）与 Q4 三级 MLFQ 调度（16%）三题合计占总分的 **54%**。",
-          "**Q8 对应待同步讲义**：Q8 考察 **NFS 弱一致性**与 **Two-Phase Commit (2PC)**，对应截至 Dec 9 尚未上传的 **L23–L24**，可先按下方解析掌握原理，待讲义上传后运行 `sync.py` 核对细节。",
+          "**Q8 对应 L23–L24 讲义（已同步）**：Q8 考察 **NFS 弱一致性**（L23）与 **Two-Phase Commit (2PC)**（L24），相关讲义 PDF 已从 Blackboard 同步，完整机制详见本页解析与 Topic 07。",
           "**数值核算结果**：Q4 MLFQ 完工时刻 `A=12, B=10, C=11`，等待时间 `A=6, B=6, C=2`；Q6 缺页数 `FIFO=8, LRU=7, MIN=6, Clock=8`（指针前移 17 步，完成 5 整圈）；Q6.4 EAT 四种情形为 `15 / 115 / 115 / 215 ns`，期望值为 `45 ns`。"
         ],
         ctaQuizTag: "Sample Paper",
@@ -260,7 +261,7 @@ Item get() {
             ]
           },
           {
-            title: "Q8 (6 pts) · 分布式系统：NFS 弱一致性与两阶段提交 (2PC)【对应 L23–24 待同步】",
+            title: "Q8 (6 pts) · 分布式系统：NFS 弱一致性与两阶段提交 (2PC)（对应 L23–L24）",
             tag: "分布式 · 6%",
             detail: "- **8.1 (3 pts) NFS 弱一致性 (Weak Consistency)**：\n  - **定义**：NFS 不保证某一客户端的写入立即对所有其他客户端可见（非严格一致性）。各客户端在本地缓存文件数据块与属性，仅定期或在 `open/close` 边界向服务器校验。\n  - **变化检测机制**：客户端周期性向服务器发送属性查询请求（`GETATTR` 比对修改时间戳 `mtime`，通常间隔 3–60 秒），或在重新 `open` 文件时校验。若检测到服务端版本已更新，则使本地缓存失效并重新拉取数据。\n  - **产生陈旧读 (Stale Read) 的原因**：在两次重校验的时间窗口内，或写入端尚未将本地写回缓存刷新至服务器前，读取端命中旧缓存即可观测到过期数据。\n  - **多客户端并发写同一文件的后果**：NFS 服务器无状态且默认无跨客户端写锁，各客户端按块缓存并异步写回，会导致**块级内容交错损坏**或**后写覆盖先写（Lost Update）**。\n- **8.2 (3 pts) Two-Phase Commit (2PC) 三类故障与阻塞分析**：\n  1. **协调者在向所有参与者发完 `VOTE-REQ` 前崩溃**：未收到 `VOTE-REQ` 或已投 `NO` 的参与者尚未进入不确定态，超时后可单方面中止 `ABORT`（**不阻塞**）；协调者恢复后日志中无 `COMMIT` 记录，广播 `GLOBAL-ABORT`。若已有部分参与者先收到请求并回复 `VOTE-YES`，则这些已进入 `PREPARED` 状态的节点在协调者恢复前（或经协作终止协议从其他节点得知中止前）处于**阻塞**状态。\n  2. **所有参与者均投 `YES`，但协调者在发送最终决定前崩溃**：**所有参与者均发生阻塞**（2PC 协议的核心阻塞局限）。全部参与者均已落盘 `PREPARED` 承诺服从协调者，但无人能判定协调者是在将 `COMMIT` 写入持久日志**之前**还是**之后**崩溃，即使彼此通信也无法做出最终决策，必须持续持锁等待协调者恢复。\n  3. **参与者 $P_1$ 已收到 `GLOBAL-COMMIT`，另一参与者 $P_2$ 仍在等待时协调者崩溃**：$P_1$ 已完成提交。若协议支持**协作终止协议（参与者间互询）**，$P_2$ 向 $P_1$ 查询即可得知 `GLOBAL-COMMIT` 并直接提交（**不阻塞**）；在无节点互询的**基础 2PC** 下，$P_2$ 须阻塞至协调者恢复并重放日志重发 `GLOBAL-COMMIT`。",
             refs: [
@@ -1038,29 +1039,47 @@ if (!(omode & O_CREATE) && !(omode & O_NOFOLLOW)) {
       /* ==================== TOPIC 7: DISTRIBUTED SYSTEMS (L23-26) ==================== */
       {
         id: "3150-distributed-sync",
-        title: "期中后核心 V · 分布式系统与考前待同步 (L23–L26)",
-        subtitle: "L23–L26 讲义截至 Dec 9 尚未发布（HTTP 404）· 依据 schedule.html 梳理并覆盖样卷 Q8",
+        title: "期中后核心 V · 存储可靠性、分布式系统与数据处理 (L23–L26)",
+        subtitle: "已同步 L23 (Reliability / RPC / NFS / E2E) 与 L24 (MapReduce / Spark RDD / 2PC / Paxos) · 覆盖样卷 Q8",
         priority: "must",
-        tags: ["必考", "待同步", "分布式"],
-        weightHint: "样卷 Q8 占 6% · 讲义上传后运行 sync.py",
-        summary: "截至 2026-12-09，课程网站 `lec23.pdf`–`lec26.pdf` 尚未上传（返回 HTTP 404）。本模块严格依据官方 `schedule.html` 整理四讲内容纲要，并结合样卷 Q8 完整梳理 **NFS 弱一致性**与 **Two-Phase Commit (2PC)**。",
+        tags: ["必考", "分布式"],
+        weightHint: "样卷 Q8 占 6% · L23–L24 已同步",
+        summary: "已从 Blackboard 完整同步 **L23 (`lec23-reliability-and-distributed-systems.pdf`)** 与 **L24 (`lec24-internet-and-data-processing-systems.pdf`)**，覆盖存储崩溃一致性（Careful Ordering / CoW / Journaling）、RPC 与序列化、NFS 弱一致性、Internet 沙漏模型与端到端原则、MapReduce / Spark RDD 容错，以及两将军问题与 Two-Phase Commit (2PC)。L25（Modern FS 论文）与 L26（Dec 17 复习课）待发布后增量补充。",
         refs: [
-          { label: "Course Schedule (HTML)", path: "../data/CSC3150/site/schedule.html" },
+          { label: "L23 Reliability & Distributed Systems (PDF)", path: "../data/CSC3150/bb/Lectures/lec23-reliability-and-distributed-systems.pdf" },
+          { label: "L24 Internet & Data Processing Systems (PDF)", path: "../data/CSC3150/bb/Lectures/lec24-internet-and-data-processing-systems.pdf" },
           { label: "2026 春季期末样卷 (Q8)", path: "../data/CSC3150/bb/Root/final-2026spring2.docx" }
         ],
         concepts: [
           {
-            id: "3150-dist-schedule-sync",
-            title: "L23–L26 官方排课大纲与 `sync.py` 增量更新方法",
-            enTerm: "Pending Upload / sync.py Ready",
+            id: "3150-dist-reliability-rpc",
+            title: "存储崩溃可靠性（Careful Ordering / CoW / Journaling）与 RPC 机制 (L23)",
+            enTerm: "Reliability, Journaling & RPC",
             importance: "core",
-            explanation: "依据课程官网 `schedule.html`（截至 Dec 9，四份讲义 PDF 均返回 HTTP 404）：\n\n- **Lecture 23（Tue 12/08）· File System 4**：Message Passing、Distributed File Systems（NFS / AFS / GFS，对应样卷 Q8.1）。\n- **Lecture 24（Thu 12/10）· File System 5**：Distributed Data Processing（MapReduce / Spark）、Coordination（**Two-Phase Commit (2PC)** 与分布式协调，对应样卷 Q8.2）。\n- **Lecture 25（Tue 12/15）· Modern Computer Systems: File System**：三篇系统论文——**Strata** (SOSP'17，跨介质 NVM/SSD/HDD 文件系统)、**Assise** (OSDI'20，利用客户端本地 NVM 提升分布式文件系统性能与可用性)、**Gemini** (SOSP'23，分布式训练内存检查点快速故障恢复)。\n- **Lecture 26（Thu 12/17）· Final Review**：期末总复习课，届时应确认机房考试题型、范围边界与允许携带的辅助材料。",
-            code: {
-              lang: "bash",
-              title: "讲义发布后增量同步至本地复习站点",
-              content: String.raw`# 在仓库根目录执行，仅增量同步 CSC3150（自动补抓 lec23-26.pdf 与最新 BB 公告并刷新 live_data.js）
-python3 final-review/scripts/sync.py --only CSC3150`
-            }
+            explanation: "**一、存储可靠性三种机制（L23 p.4–16）**：文件系统存在多块更新与缓存重排，断电会导致悬空指针或块泄漏。\n\n- **Careful Ordering（Berkeley FFS）**：按依赖顺序落盘（创建文件先写数据块 → inode → 目录项），避免悬空引用，但可能残留孤立块且同步写性能受限。\n- **Copy-on-Write (CoW)**：不原地覆写旧块，而是将修改写入新块并自底向上新建路径，最后原子替换根节点指针。\n- **Transactions & Journaling（WAL 日志）**：将一次文件系统操作封装为具备原子性、持久性的事务——先将变更顺序写入日志并落盘 Commit 记录，再异步 checkpoint 回主文件系统；崩溃恢复时重放已提交日志（Redo）并忽略未提交事务。\n\n**二、消息传递与 RPC（L23 p.26–44）**：\n\n- **数据表示与序列化**：跨主机通信需解决字节序差异（Big/Little Endian）与复杂对象扁平化（Protobuf / JSON / XML）。\n- **Remote Procedure Call (RPC)**：通过客户端 Stub（Marshaling 参数打包）与服务端 Stub（Unmarshaling 解包并分发）将远程调用封装为本地函数调用接口。\n- **核心局限**：**非原子故障（Partial / Non-atomic Failure）**——客户端超时后无法区分请求丢失、服务端执行前崩溃、还是执行后应答丢失；**性能开销**显著高于本地函数调用。",
+            refs: [
+              { label: "L23 Reliability & Distributed Systems (PDF)", path: "../data/CSC3150/bb/Lectures/lec23-reliability-and-distributed-systems.pdf" }
+            ]
+          },
+          {
+            id: "3150-dist-mapreduce-spark",
+            title: "分布式数据处理：MapReduce、Spark RDD 与 HDFS (L24)",
+            enTerm: "MapReduce, Spark RDD & HDFS",
+            importance: "core",
+            explanation: "**一、MapReduce 编程模型与容错（L24 p.28–45）**：\n\n- **四阶段数据流**：输入切分为 `(k1, v1)` → **Map** 并行生成中间键值对 `(k2, v2)` → **Shuffle & Sort** 按键哈希分区并聚合为 `(k2, list(v2))` → **Reduce** 归约输出最终结果至分布式存储（如 GFS / HDFS）。\n- **容错机制**：Master 周期性通过心跳检测 Worker 存活。若 **Map Worker 崩溃**，由于中间结果保存在本地磁盘，无论已完成还是进行中均需重算；若 **Reduce Worker 崩溃**，仅需重算未完成任务（已完成输出已写入全局持久化文件系统）。对**慢节点（Stragglers）**通过启动备份任务（Backup Tasks）缓解长尾延迟。\n\n**二、Apache Spark 与 RDD（L24 p.46–53）**：\n\n- **局限改进**：MapReduce 每次迭代均需将中间结果落盘至 HDFS，迭代型算法（如机器学习、日志挖掘）I/O 开销极大。\n- **RDD (Resilient Distributed Dataset)**：只读、分区的内存数据集。容错不依赖数据复制或检查点，而是记录**血缘图（Lineage Graph，即确定性转换算子序列）**——当某分区丢失时，仅需沿血缘图对该分区重新计算即可恢复。",
+            refs: [
+              { label: "L24 Internet & Data Processing Systems (PDF)", path: "../data/CSC3150/bb/Lectures/lec24-internet-and-data-processing-systems.pdf" }
+            ]
+          },
+          {
+            id: "3150-dist-schedule-sync",
+            title: "后续讲义安排（L25 Modern FS 论文 & L26 Final Review）",
+            enTerm: "L25–L26 Schedule",
+            importance: "optional",
+            explanation: "L23 与 L24 讲义已完成同步，剩余两讲排课如下：\n\n- **Lecture 25（Tue 12/15）· Modern Computer Systems: File System**：**Strata** (SOSP'17，跨介质 NVM/SSD/HDD 文件系统)、**Assise** (OSDI'20，利用客户端本地 NVM 提升分布式文件系统性能与可用性)、**Gemini** (SOSP'23，分布式训练内存检查点快速故障恢复)。\n- **Lecture 26（Thu 12/17）· Final Review**：期末总复习课，届时应确认机房考试题型、范围边界与允许携带的辅助材料。",
+            refs: [
+              { label: "Course Schedule (HTML)", path: "../data/CSC3150/site/schedule.html" }
+            ]
           },
           {
             id: "3150-dist-nfs",

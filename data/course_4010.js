@@ -9,9 +9,9 @@
       examSummary: "Quiz 4: Tue Dec 15, 2026 · 19:00–19:20 (Tutorial 前 20 分钟) ｜ Final: Tue Dec 22, 2026 · 18:30–20:30 (2h)",
       weightNote: "4 次随堂测验取最高 3 次 = 40%（含 Quiz 4）｜ Midterm = 30% ｜ Final = 30% ｜ 等级标准 A ≥ 85%, A- ≥ 80%（课程组仅可能放宽，不会收紧）",
       formatNote: "Syllabus 规定闭卷；10 月 17 日公告允许 Midterm 携带 1 页单面本人手写 A4 速查纸（禁止随身携带手机）。Final 携带政策待后续公告确认，本页已整理单面 A4 速查表结构。",
-      scopeNote: "Quiz 4（12/15）对应 Quiz 3 之后的内容：L19–L24+（Savitch 定理、对数空间归约与 NL-完全性、PS8、次对数空间与 2DFA/DFA/泵引理、PS9，以及 L24 随机验证与素数指纹）。Final（12/22）覆盖全学期且侧重期中之后（L13–L28），约 30–40% 题目与作业题高度一致。",
+      scopeNote: "Quiz 4（12/15，Dec 10 公告已正式确认范围）为 Lectures 19–23（密码学之前）：Savitch 定理、对数空间归约与 NL-完全性（PS8）、次对数空间与 2DFA/DFA/泵引理（PS9）；不含 L24 密码学部分。Final（12/22）覆盖全学期且侧重期中之后（L13–L28，含 L24 随机验证与密码学），约 30–40% 题目与作业题高度一致。",
       strategy: [
-        String.raw`**优先完成 12 月 15 日 Quiz 4 复习**：4 次测验去掉最低分后占总评 40%。Quiz 3 考至 L18，因此 Quiz 4 的考查主体为 **L19–L24+（PS8、PS9 与 L24 随机验证/文件指纹）**，需熟练掌握相关归约构造、泵引理反证与概率分析。`,
+        String.raw`**优先完成 12 月 15 日 Quiz 4 复习（官方已确认范围 L19–L23）**：4 次测验去掉最低分后占总评 40%。Dec 10 公告明确 Quiz 4 仅考查 **Lectures 19–23（密码学之前）**，对应 **PS8 与 PS9**，不含 L24 密码学内容，复习时可集中精力攻克 Savitch、对数空间归约与泵引理/2DFA。`,
         String.raw`**系统完成无官方解答的 PS6–PS9**：Syllabus §2.4 明确说明 *"Approximately 30–40% of each exam (final/midterm) will be essentially identical to HW problems"*。因后续 Tutorial 取消，**PS6、PS7、PS8、PS9 均未在线公布解答**，本指南已完整给出这 4 套作业共 18 道题的严格证明。`,
         String.raw`**重点掌握 L24 手写讲义内容（Presentation 4.pdf）**：12 月 7 日线上课（Lecture 24）讲授密码学导论与随机抽检验证，包含 **Freivalds 矩阵乘法验证算法**（$O(n^2)$ 时间、错误率 $\le 1/2$ 及独立重复放大）与 **随机素数文件指纹协议**（确定性鸽巢下界 $|M|\ge|x|$ 与前 $10n$ 素数随机协议）。`,
         String.raw`**严格区分核心定义与定理前提**：注意本课程的精确定义——$\mathbf{NL}$ 采用**只读一次证书验证器**模型；强时间层级定理要求上界函数 $g$ **时间可构造（time-constructible）**而非仅可计算；电路类 $\text{PSIZE}$ 为非一致模型，包含部分不可判定语言但 $A_{\text{TM}}\notin\text{PSIZE}$；Rice 定理仅适用于可识别语言的**非平凡语义性质**。`,
@@ -26,16 +26,16 @@
 
     specialSection: {
       id: "quiz4",
-      badge: "12/15 19:00 · 优先专题",
+      badge: "12/15 19:00 · 范围已确认 L19–L23",
       title: "Quiz 4 专题复习 (Tue Dec 15 · Tutorial 前 20 分钟)",
-      subtitle: "4 次测验取最高 3 次占总评 40% ｜ 约 16 分（判断、简答与小型证明）｜ 范围：L19–L24+（PS8、PS9 与 L24 随机验证）",
+      subtitle: "4 次测验取最高 3 次占总评 40% ｜ Dec 10 公告确认范围：Lectures 19–23（密码学之前，对应 PS8 & PS9）",
       alertLevel: "urgent",
-      summary: String.raw`Quiz 3（11/24）覆盖 L13–L18，因此 **12 月 15 日（周二）19:00–19:20** 的 Quiz 4 聚焦 **L19–L24+**。常规 Tutorial 已取消，且核心配套作业 **PS8 与 PS9 均无官方在线解答**。以下按知识范围、作业对应与时间分配梳理复习要点，具体定理与构造细节见下方六张专题卡片及对应章节。`,
+      summary: String.raw`根据 12 月 10 日 Blackboard 官方公告，**12 月 15 日（周二）19:00–19:20** 的 Quiz 4 范围已正式确定为 **Lectures 19–23（密码学之前）**，对应 **PS8 与 PS9**（均无官方在线解答）。以下条目 01–04 为 Quiz 4 核心考查范围，条目 05–06（L24 随机验证与密码学基础）已明确不纳入 Quiz 4，留作 12/22 Final 复习。`,
       highlights: [
-        String.raw`**考查范围与结构**：涵盖四大主题——(1) Savitch 定理与部分构型图（L19–L20）；(2) 对数空间转换器、$\le_L$ 复合与 $\mathbf{NL}$-完全性（L21–L22，PS8）；(3) 次对数空间坍塌、2DFA/DFA 等价性与泵引理（L22–L23，PS9）；(4) 密码学导论与随机验证协议（L24 手写讲义，另需关注 12/9 与 12/14 后续课）。`,
-        String.raw`**作业与讲义覆盖**：PS8 全部 5 题（CYCLE、嵌套括号、2UNSAT、STRONGLY-CONNECTED、UCYCLE）与 PS9 全部 3 题（泵引理证明、$0^n1^n$/SQUARE 非正则、双 DFA 等价界 $n^2-1$）均为高概率命题来源；L24 讲义中留白的两个课堂证明（Freivalds 拒绝率 $\ge 1/2$ 与素数指纹拒绝率 $\ge 0.9$）已在本页补全。`,
-        String.raw`**20 分钟答题时间分配**：前 5 分钟完成概念判断与复杂度包含关系题；中间 11 分钟完成核心归约构造、泵引理反证或随机算法分析；最后 4 分钟复核关键边界条件（$s(n)\ge\log n$、$s=t$ 特例、$|xy|\le p$ 约束及 $|x-y|<2^n$ 素因子上界）。`,
-        String.raw`**课程进度与行政提醒**：因 11/30 停课一次，原定 L21 第 2 页日程顺延，12/7 的 L24 已转入 Cryptography I（官网日历 12/7–12/16 为 Crypto I–IV）。此外，须在 **12 月 16 日前**将已发还的 Midterm 与往期 Quiz 原卷交还任课教师。`
+        String.raw`**官方确认考查范围（L19–L23）**：涵盖三大主题——(1) Savitch 定理与部分构型图（L19–L20）；(2) 对数空间转换器、$\le_L$ 复合与 $\mathbf{NL}$-完全性（L21–L22，PS8）；(3) 次对数空间坍塌、2DFA/DFA 等价性与泵引理（L22–L23，PS9）。L24 密码学与随机验证不考于 Quiz 4，归入 Final。`,
+        String.raw`**作业与讲义覆盖**：PS8 全部 5 题（CYCLE、嵌套括号、2UNSAT、STRONGLY-CONNECTED、UCYCLE）与 PS9 全部 3 题（泵引理证明、$0^n1^n$/SQUARE 非正则、双 DFA 等价界 $n^2-1$）均为高概率命题来源；L24 留白证明（Freivalds 与素数指纹）已整理于条目 05–06 供 Final 使用。`,
+        String.raw`**20 分钟答题时间分配**：前 5 分钟完成概念判断与复杂度包含关系题；中间 11 分钟完成核心归约构造或泵引理反证；最后 4 分钟复核关键边界条件（$s(n)\ge\log n$、$s=t$ 特例、$|xy|\le p$ 约束与乘积 DFA 状态数 $n^2$）。`,
+        String.raw`**行政提醒**：须在 **12 月 16 日（周三）前**将已发还的 Midterm 与往期 Quiz 原卷交还任课教师；12 月 12 日（周六）16:00–17:20 于 DY501 举行的考前复习课内容聚焦期中后重点。`
       ],
       ctaQuizTag: "Quiz 4",
       items: [
@@ -79,8 +79,8 @@
           ]
         },
         {
-          title: "05. L24 讲义：Freivalds 随机矩阵乘法验证 (p.5–11)",
-          tag: "L24 新增",
+          title: "05. L24 讲义（Final 范围·不考于 Quiz 4）：Freivalds 随机矩阵乘法验证 (p.5–11)",
+          tag: "Final · L24",
           detail: String.raw`**算法与分析**：检验 $n\times n$ 矩阵等式 $A\cdot B = C$（对比矩阵乘法最优已知指数 Alman et al. 2025 $\omega=2.371552$，讲义旁注 OpenAI Oct 2026 $\omega=9/4$）。随机采样单元素或 $n$ 元素在仅错 1 项时拒绝率分别仅 $1/n^2$ 与 $\approx 1/n$；**Freivalds 算法**均匀独立取 $r\in\{0,1\}^n$ 并检验 $A(Br)=Cr$，耗时 $O(n^2)$，当 $AB\ne C$ 时拒绝概率 $\ge 1/2$，独立重复 $t=4$ 次后拒绝概率 $\ge 15/16 > 9/10$。`,
           formula: String.raw`\text{Check } A(Br) \stackrel{?}{=} Cr \text{ in } O(n^2) \text{ time};\quad AB \ne C \implies \Pr[\text{reject}] \ge \frac{1}{2}`,
           refs: [
@@ -89,8 +89,8 @@
           ]
         },
         {
-          title: "06. L24 讲义：随机素数文件指纹协议 (p.12–23)",
-          tag: "L24 新增",
+          title: "06. L24 讲义（Final 范围·不考于 Quiz 4）：随机素数文件指纹协议 (p.12–23)",
+          tag: "Final · L24",
           detail: String.raw`**下界与协议**：Alice 向 Bob 发送短指纹 $M$ 以验证对手 Charlie 提供的下载文件 $y$ 是否等于原文件 $x$。由鸽巢原理，任何零错误确定性协议必满足 $|M|\ge|x|$。**随机素数协议**从前 $10n$ 个素数中均匀抽取 $p$ 并发送 $M=(p, x\bmod p)$；由第 $k$ 个素数 $p_k=O(k\log k)$ 得 $|M|=O(\log|x|)$，由 $2^m\le|x-y|<2^n$ 知不同素因子数 $m<n$，从而误接受概率 $< n/(10n)=0.1$、拒绝概率 $>0.9$。`,
           formula: String.raw`p \xleftarrow{\text{u.a.r.}} \{\text{first } 10n \text{ primes}\},\; M=(p, x\bmod p) \implies |M|=O(\log|x|),\; \Pr[p\nmid |x-y|] \ge 0.9`,
           refs: [

@@ -79,13 +79,14 @@
           title: "4. 作业与课程项目进度说明（HW9–11 & Project）",
           tag: "日程统筹",
           detail: String.raw`- **HW9（已发布官方解答）**：包含 4 道典型 DP 题目（Pots of Gold 双版本博弈、最大连续子段和、先赢 $n$ 局胜率、二维剪布），已全部核验并收录于 Week 10 精讲。
-- **HW10（截止 Dec 9 23:59）**：包含 2 道网络流大题（6 节点最大流/残量图/Bottleneck Edges 与间谍逃生点容量拆点建模），已在 Week 11 给出完整推导。
+- **HW10（已发布官方解答）**：包含 2 道网络流大题（6 节点最大流/残量图/Bottleneck Edges 与间谍逃生点容量拆点建模），已在 Week 11 给出完整推导并与官方解答核验一致。
 - **HW11（截止 Dec 16 23:59）**：包含 5 道 W12–W13 题目（$3$-Coloring $\le_p$ $k$-Coloring、TSP-OPT 二分归约、Rudrata Path 删边自归约、SAT 回溯树、TSP 分支限界）。其中 Problem 4 的合取范式相较 DPV Fig. 9.1 修改了文字极性，经验证为**可满足公式**，详见 Week 13 详解。
 - **Course Project（截止 Dec 27 23:59，占 5%）**：有根树上的网络阻断（Network Containment）算法设计与 LLM Prompt 评测，核心引理 **Frontier Optimality on Trees** 的证明采用标准的 Week 9 交换论证方法。`,
           refs: [
             { label: "HW9 题目", path: "../data/CSC4120/bb/FinalScope/Homework_9_to_11/4120_hw9.pdf" },
             { label: "HW9 官方解答", path: "../data/CSC4120/bb/FinalScope/Homework_9_to_11/CSC4120_hw9_solution.pdf" },
             { label: "HW10 题目", path: "../data/CSC4120/bb/FinalScope/Homework_9_to_11/CSC4120_2022_Fall_Homeworks10.pdf" },
+            { label: "HW10 官方解答", path: "../data/CSC4120/bb/FinalScope/Homework_9_to_11/CSC4120_2022_Fall_Homeworks10_solution.pdf" },
             { label: "HW11 题目", path: "../data/CSC4120/bb/FinalScope/Homework_9_to_11/CSC4120_hw11.pdf" },
             { label: "2026 Project Handout", path: "../data/CSC4120/bb/FinalScope/Course_Project/proj_description 2026.pdf" }
           ]
