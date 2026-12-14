@@ -891,6 +891,13 @@ kbd {
   font-variant-numeric: tabular-nums;
 }
 
+.exam-venue-chip {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
 .exam-focus-line {
   margin: 0;
   font-size: 0.85rem;

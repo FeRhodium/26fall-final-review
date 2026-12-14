@@ -235,7 +235,7 @@
         "</div>" +
         '<div class="exam-fact-strip">' +
         '<span class="exam-fact-chip">' + R.escapeHtml(timeChip) + "</span>" +
-        (ex.duration ? '<span class="exam-fact-chip">' + R.escapeHtml(ex.duration) + "</span>" : "") +
+        (ex.venue ? '<span class="exam-fact-chip exam-venue-chip">' + R.escapeHtml(ex.venue) + "</span>" : "") +
         (formatChip ? '<span class="exam-fact-chip">' + R.escapeHtml(formatChip) + "</span>" : "") +
         "</div>" +
         '<p class="exam-focus-line">' + R.escapeHtml(focusSummary) + "</p>" +
@@ -637,8 +637,9 @@
 
     var fb = S.FALLBACK_EXAMS[code] || {};
     var quickFacts = [];
-    if (exam.duration) quickFacts.push(exam.duration);
-    if (fb.ruleHighlight) quickFacts.push(fb.ruleHighlight);
+    if (exam.venue) quickFacts.push({ text: exam.venue, isVenue: true });
+    if (exam.duration) quickFacts.push({ text: exam.duration, isVenue: false });
+    if (fb.ruleHighlight) quickFacts.push({ text: fb.ruleHighlight, isVenue: false });
 
     var heroHtml =
       '<section class="course-hero">' +
@@ -654,7 +655,7 @@
       "</div>" +
       '<div class="course-hero-bar">' +
       '<div class="course-quick-facts">' +
-      quickFacts.map(function (f) { return '<span class="exam-fact-chip">' + R.escapeHtml(f) + "</span>"; }).join("") +
+      quickFacts.map(function (f) { return '<span class="exam-fact-chip' + (f.isVenue ? " exam-venue-chip" : "") + '">' + R.escapeHtml(f.text) + "</span>"; }).join("") +
       (extLinks.length ? '<span class="course-ext-inline">' + extLinks.map(function (lk) {
         return '<a class="ref-link" href="' + R.escapeAttr(R.safeHref(lk.url || lk.path)) + '" target="_blank" rel="noopener noreferrer">' + R.escapeHtml(lk.label) + " " + R.icon("external", "ui-icon-sm") + "</a>";
       }).join("") + "</span>" : "") +
