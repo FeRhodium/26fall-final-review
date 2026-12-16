@@ -8,18 +8,18 @@
       instructor: "Yunming Xiao",
       examSummary: "Mon Dec 21, 2026 · 08:30–10:30 (2h) · Venue TBA (Syllabus: Computer Lab)",
       weightNote: "Final 30% (Syllabus: Computer Lab) · 4 Projects 50% (12.5% × 4) · Midterm 20%",
-      formatNote: "Syllabus 标注为机房期末考（最终形式与携带纸质笔记政策以 Blackboard 考前公告为准；参考 2026 春季期末样卷：120 分钟 8 大题 + 1 张双面 A4 手写笔记 + 非编程计算器）",
-      scopeNote: "核心范围：4 项课程实验（Project 1 Pthreads 并发、Project 2 xv6 MLFQ 调度、Project 3 xv6 虚拟内存、Assignment 4 xv6 文件系统）+ 期中后主线（L15–19 内存管理、L20–22 存储与文件系统、L23–24 分布式系统与数据处理已同步，L25–26 待发布）+ 期中前核心内容（L1–14）",
+      formatNote: "12/14–12/15 公告正式确认：闭卷上机编程考试（primarily coding questions）；严禁携带任何 Cheat Sheet（手写/打印均不允许）与个人电子设备（手机、手表、平板、电脑）。",
+      scopeNote: "全部讲义（L1–L18, L20–L24）与 4 项实验（P1–P4）均在范围内，以编程题为主；12/14 公告明确排除 Modern Computer Systems 系列论文课（L19 与 L25 不考），且本周（Week 15）停课。2026 春季纸笔样卷题型与本学期闭卷编程机考差异较大，参考价值有限。",
       strategy: [
-        "**以 4 项课程实验与 xv6 内核实现为核心准备机考**：系统掌握 `P1`（读写锁、有界缓冲区与 Mesa 管程）、`P2`（xv6 `policy.c` 两级 MLFQ）、`P3`（Sv39 页表遍历、`sys_mprotect`、`sfence_vma` 与自动增长用户栈）以及 `A4`（xv6 双二级间接块 `bmap`/`itrunc` 与 `symlink`，已同步 `Assignment4_Tutorial.pdf`），明确各实验的核心数据结构、不变量与边界错误处理。",
-        "**关注关键时间节点**：`Assignment 4 (xv6)` 截止日期为 **Sun Dec 20**（与 CSC3120 期末考试同日，建议提前 3 天完成测试并提交）；**L26 Final Review** 定于 **Thu Dec 17**，届时应确认机房考试具体形式与允许携带的材料范围。",
-        "**已同步 L23–L24 与 A4 Tutorial**：截至 Dec 14，Blackboard 已发布 `lec23-reliability-and-distributed-systems.pdf`、`lec24-internet-and-data-processing-systems.pdf` 与 `Assignment4_Tutorial.pdf` 并已完成梳理；后续 L25–L26 发布后可再次运行 `python3 final-review/scripts/sync.py --only CSC3150` 补拉。",
-        "**重点覆盖期中后高分值题型**：参照 2026 春季期末样卷分值分布，**Memory Management 单题占 22%**（页面置换追踪、多级页表、TLB/Cache EAT），**File Systems 占 10%**，**Distributed Systems（NFS 与 2PC）占 6%**，连同同步编程（16%）与 MLFQ 调度（16%）合计占总分 70%。",
-        "**兼顾编程实现与理论演算**：在确保能够独立编写并通过 C 与 xv6 内核测试用例的基础上，完整推演「2026 春季样卷 8 题」。若考前公告允许携带 1 张双面 A4 手写笔记，可直接参照 Tab 3「速查表」整理要点。"
+        "**第一优先级：脱离 AI 独立手写并调试 P1–P4 核心模块**：12/14 公告特别提醒，若此前借助 AI 完成实验，务必亲自从头实现与排查。重点熟练手写 `P1`（Pthreads 互斥锁、条件变量 Mesa `while`、信号量顺序、读者写者与有界缓冲区）、`P2`（xv6 `policy.c` 两级 MLFQ）、`P3`（Sv39 页表、`sys_mprotect` 两轮校验 + W^X + `sfence_vma`、自动增长栈）与 `A4`（xv6 13 槽双二级间接块 `bmap`/`itrunc` 与 `symlink`）。",
+        "**第二优先级：巩固 POSIX C 系统编程与并发原语手写模板**：因考试为闭卷且以编程题为主，须能脱机准确写出 `fork`/`exec`/`wait`/`pipe`/`dup2`/`sigaction`/TCP Socket 及 `pthread_mutex`/`pthread_cond`/`sem_t` 的头文件、函数签名与边界检查。",
+        "**第三优先级：结合代码掌握核心 OS 机制**：围绕调度（L11–L14）、多级页表与页面置换（L15–L18）、文件系统 inode/日志（L20–L22）及分布式系统 RPC/NFS/MapReduce/2PC（L23–L24）梳理原理，避免在已排除的论文课上消耗时间。",
+        "**明确排除内容与停课通知**：12/14 公告已明确排除 **Modern Computer Systems** 系列（L19 现代内存论文 AIFM/PagedAttention/PF-LLM 与 L25 现代文件系统论文 Strata/Assise/Gemini 均不考），且 Week 15 停课（原定 Dec 15/17 课程取消）。",
+        "**放弃对 2026 春季纸笔样卷的依赖**：春季样卷为允许带双面 A4 笔记的纸笔理论计算卷，与本学期「禁用任何 Cheat Sheet + 上机编程为主」的考核模式明显不同；复习精力应集中于可编译运行的 C 与 xv6 代码实现。"
       ],
-      priorityTags: ["必考", "机试/Project", "高频", "回顾", "待同步"],
+      priorityTags: ["必考", "机试/Project", "C/系统编程", "高频", "已排除"],
       quickJump: {
-        label: "Project 1–4 机考复习总览",
+        label: "Project 1–4 机考编程总览",
         targetHash: "#course/CSC3150/projects-lab"
       }
     },
@@ -29,7 +29,7 @@
         id: "projects-lab",
         badge: "机房考试 · P1–P4 核心框架",
         title: "Project 1–4（含 xv6 A4）实验架构与机考复习总览",
-        subtitle: "Syllabus 标明 Final Exam 在计算机房举行（占总评 30%）· 4 项实验占总评 50% · A4 截止 Dec 20",
+        subtitle: "12/14–15 公告确认：闭卷上机编程考试（禁用任何 Cheat Sheet 与电子设备）· Teaching Complex C503 · Seat 02 · A4 截止 Dec 20",
         alertLevel: "urgent",
         summary: "本课程 4 项实验分别对应操作系统的四个核心子系统：**Project 1 并发同步（POSIX Pthreads）→ Project 2 CPU 调度（xv6 MLFQ）→ Project 3 虚拟内存（xv6 RISC-V Sv39）→ Assignment 4 文件系统（xv6 Inode 与 Symlink）**。机房考试可直接依托上述代码框架考察代码补全、缺陷定位、功能扩展或内核机制分析，复习时应逐一落实每份 starter code 的数据结构、状态转移不变量与边界约束。",
         highlights: [
@@ -154,119 +154,6 @@ sfence_vma(); // 刷新 TLB，避免硬件继续使用旧权限缓存项`
             refs: [
               { label: "lec05-fd.c / fd2.c (ZIP)", path: "../data/CSC3150/bb/Code/lec05.zip" },
               { label: "lec06-pipe & socket (ZIP)", path: "../data/CSC3150/bb/Code/lec06.zip" }
-            ]
-          }
-        ]
-      },
-      {
-        id: "sample-paper",
-        badge: "往年期末样卷 · 全 8 题解析",
-        title: "2026 春季期末样卷逐题解析（final-2026spring2.docx）",
-        subtitle: "Term 2 2025–2026 Final Exam · 120 分钟 · 8 道大题（总分 100）· 1 张双面 A4 手写笔记 + 非编程计算器",
-        alertLevel: "warn",
-        summary: "Blackboard 中标注为 `Midterm Sample Paper` 的文件实为 **Term 2 2025–2026 CSC3150 期末样卷（8 题，共 100 分）**。分值分布为：**Q6 内存管理（22%）+ Q3 并发同步（16%）+ Q4 MLFQ 调度（16%）+ Q5 死锁（12%）+ Q7 文件系统（10%）+ Q1 概念与 Pthreads（10%）+ Q2 fork/IPC（8%）+ Q8 分布式系统（6%）**。以下按题号列出完整推导步骤、计算结果及对应讲义。",
-        highlights: [
-          "**核心分值结构**：Q6 内存管理（22%）、Q3 有界缓冲区同步（16%）与 Q4 三级 MLFQ 调度（16%）三题合计占总分的 **54%**。",
-          "**Q8 对应 L23–L24 讲义（已同步）**：Q8 考察 **NFS 弱一致性**（L23）与 **Two-Phase Commit (2PC)**（L24），相关讲义 PDF 已从 Blackboard 同步，完整机制详见本页解析与 Topic 07。",
-          "**数值核算结果**：Q4 MLFQ 完工时刻 `A=12, B=10, C=11`，等待时间 `A=6, B=6, C=2`；Q6 缺页数 `FIFO=8, LRU=7, MIN=6, Clock=8`（指针前移 17 步，完成 5 整圈）；Q6.4 EAT 四种情形为 `15 / 115 / 115 / 215 ns`，期望值为 `45 ns`。"
-        ],
-        ctaQuizTag: "Sample Paper",
-        items: [
-          {
-            title: "Q1 (10 pts) · 核心概念与 Pthreads 指针参数设计【对应 L2, L3, L7】",
-            tag: "概念与 C API · 10%",
-            detail: "- **1.1 (2 pts) 进程与线程**：\n  - **定义**：**进程 (Process)** 由受保护的虚拟地址空间、至少一个执行线程及操作系统资源（FD 表、PID、信号处理表）组成，是资源分配与内存隔离的基本单位；**线程 (Thread)** 是单个执行上下文（TCB 包含 PC、寄存器、标志位与私有栈），共享所属进程的代码段、全局数据段、堆与 FD 表，是 CPU 调度的基本单位。\n  - **线程优势**：创建与上下文切换无需切换页表或刷新 TLB，开销显著低于进程；同进程线程可直接通过共享内存高效通信。\n  - **线程劣势**：同进程线程间缺乏内存保护隔离，单一线程越界或崩溃可能破坏共享数据并导致整个进程异常终止，且并发访问共享状态必须引入显式同步。\n- **1.2 (2 pts) 双模式运行 (Dual Mode)**：\n  - **硬件机制**：CPU 通过模式位提供至少两种特权级（如 x86 Ring 0/3、RISC-V S-mode/U-mode）。**内核态**可执行特权指令（修改页表基址、开关中断、访问硬件 I/O 与内核内存）；**用户态**受限，只能经由受控入口（syscall / interrupt / trap）切换进入内核。\n  - **设计目标**：保护操作系统内核免受用户程序破坏，并强制实施进程间内存与资源隔离。\n- **1.3 (2 pts) 竞态条件 (Race Condition)**：\n  - **定义**：程序执行结果非确定地依赖于多线程对共享可变数据的调度交错顺序。\n  - **反例**：两个线程无锁执行全局 `counter += 1;`（编译为非原子的 `load → add → store` 三步），若交错执行均读取初始值 `0` 并各自写回 `1`，则产生一次更新丢失。\n- **1.4 (4 pts) Pthreads 四处指针参数原因**：\n  1. `pthread_t *thread`（`pthread_create`）：**输出参数**——函数返回值保留给 `int` 错误码，因此须传入指针供库将新线程 ID 写回调用者变量。\n  2. `void *arg`（`pthread_create`）：**泛型输入参数**——C 语言不支持参数多态，使用 `void *` 统一传递任意类型数据或结构体地址。\n  3. `void *value_ptr`（`pthread_exit`）：**泛型返回值**——允许退出线程将堆上分配的结果指针交还给调用 `pthread_join` 的线程（不可返回指向该线程私有栈的指针）。\n  4. `void **value_ptr`（`pthread_join`）：**指向 `void *` 的输出参数**——函数本身返回 `int` 错误码，为把退出线程的 `void *` 返回值写入调用者的 `void *ret` 变量，调用者须传入 `&ret`（类型为 `void **`）。",
-            refs: [
-              { label: "2026 春季期末样卷 (DOCX)", path: "../data/CSC3150/bb/Root/final-2026spring2.docx" },
-              { label: "L3 Threads & Processes", path: "../data/CSC3150/bb/Lectures/lec03-thread-process(1).pdf" },
-              { label: "lec03-pthread-exit.c", path: "../data/CSC3150/bb/Code/lec03-pthread-exit.c" }
-            ]
-          },
-          {
-            title: "Q2 (8 pts) · fork() 语义、无关进程 IPC 与文件抽象【对应 L4, L5, L6】",
-            tag: "系统编程 · 8%",
-            detail: "- **2.1 (3 pts) `fork()` 行为**：\n  - **返回值**：父进程获得子进程 PID（$> 0$）；子进程获得 $0$；创建失败时父进程获得 $-1$。\n  - **逻辑复制范围**：整个虚拟地址空间，包括代码段、全局/静态数据段、堆与栈（现代内核以 Copy-on-Write 延迟物理页复制，但逻辑隔离语义完全独立）。\n  - **共享与独立边界**：**共享**内核底层的 **Open File Description**（因此共享同一打开文件的读写偏移 `offset` 与状态标志，以及终端/管道内核对象）；**不共享**各自地址空间中的内存写入、PID/PPID、寄存器/栈以及各自独立的进程 FD 表项本身（一方 `close(3)` 仅减少引用计数，不影响另一方继续访问 `fd=3`）。\n- **2.2 (3 pts) 同机两个无关进程（Unrelated Processes）的 IPC 选型**：\n  - **匿名 Pipe**：**不适用**。匿名 `pipe()` 在文件系统中无路径名，仅能由父进程创建并通过 `fork()` 继承 FD，无关进程无法获取同一匿名管道描述符（注：命名管道 FIFO `mkfifo` 具备文件系统路径，但标准匿名管道不可用）。\n  - **Socket**：**适用**。可通过 **UNIX Domain Socket (`AF_UNIX`)** 或本机回环 TCP/UDP Socket，借助文件系统路径或 IP:Port 全局命名空间建立双向连接。\n  - **Shared Memory**：**适用**。通过命名共享内存（如 POSIX `shm_open` + `mmap` 或 System V `shmget`）将同一段物理内存映射至两进程地址空间实现零拷贝通信，配合信号量或互斥锁保证同步。\n- **2.3 (2 pts) 文件抽象的设计收益**：\n  - **抽象机制**：屏蔽磁盘扇区、SSD 擦除块、网卡与终端等底层异构设备细节，以统一的字节流与 `open / read / write / close` 系统调用接口提供持久存储与 I/O 访问。\n  - **对应用程序员**：接口简洁且设备无关，具备良好可移植性，并通过层次化目录命名空间组织持久化数据。\n  - **对操作系统设计者**：形成稳定的中间抽象层（narrow waist），解耦上层应用与底层存储/设备实现，便于在内核内部透明引入 Buffer Cache、预读、权限控制与崩溃恢复机制。",
-            refs: [
-              { label: "L4 Process API", path: "../data/CSC3150/bb/Lectures/lec04-process.pdf" },
-              { label: "L5 Files", path: "../data/CSC3150/bb/Lectures/lec05-files.pdf" },
-              { label: "L6 Sockets & Pipes", path: "../data/CSC3150/bb/Lectures/lec06-sockets-pipes.pdf" }
-            ]
-          },
-          {
-            title: "Q3 (16 pts) · 有界缓冲区（Bounded Buffer）同步实现与缺陷分析【对应 L8, L9, P1】",
-            tag: "并发编程 · 16%",
-            detail: "- **3.1 (6 pts) 标准实现**：遵循「先 `wait(资源信号量)` → 再 `lock(m)` → 更新循环缓冲区 `buf / head / tail` → `unlock(m)` → `signal(对侧信号量)`」（见下方代码）。\n- **3.2 (4 pts) 移除 `mutex m` 仅保留 `empty` 与 `full` 是否正确**：\n  - **结论**：**不正确**。`empty` 与 `full` 仅约束可用槽位数量以防止上溢或下溢，无法保证多生产者对 `tail`/`buf[]` 或多消费者对 `head`/`buf[]` 访问的互斥性。\n  - **反例**：设 $N=4$、`empty=4`、`tail=0`。两生产者 P1、P2 均通过 `wait(empty)`（`empty` 减为 2），并同时读取 `tail == 0`。P1 写入 `buf[0] = x1` 后被抢占，P2 覆写 `buf[0] = x2` 并令 `tail = 1`，随后 P1 恢复执行也将 `tail` 写为 `1`（或推进为 `2`）。结果 `x1` 丢失，而 `full` 被递增两次，消费者将读取未初始化的 `buf[1]`。多消费者并发访问 `head` 同理会产生重复消费与元素跳过。\n- **3.3 (3 pts) 在 `put()` 中互换 `wait(empty)` 与 `lock(m)` 顺序的后果**：\n  - **结论**：**导致死锁 (Deadlock)**。当缓冲区满（`empty == 0`）时，生产者先 `lock(m)` 获得互斥锁，再执行 `wait(empty)` 进入阻塞且**不释放锁 `m`**；消费者进入 `get()` 通过 `wait(full)` 后尝试 `lock(m)` 以取出元素并执行 `signal(empty)`，但因 `m` 被休眠的生产者持续持有而永久阻塞，形成循环等待。\n- **3.4 (3 pts) 缺锁版 `put()` 缺陷诊断**：缺少对共享状态 `buf[tail]` 与 `tail = (tail + 1) % N` 的 `lock(m)` / `unlock(m)` 互斥保护，在多生产者并发执行时会引发写入覆盖（数据丢失）以及 `tail` 指针竞态更新不一致。",
-            code: {
-              lang: "c",
-              title: "Q3.1 标准实现代码",
-              content: String.raw`void put(Item x) {
-    wait(empty);             // 缓冲区满时阻塞等待空槽
-    lock(m);                 // 互斥保护 buf 与 tail
-    buf[tail] = x;
-    tail = (tail + 1) % N;
-    unlock(m);
-    signal(full);            // 通知消费者存在新元素
-}
-
-Item get() {
-    Item x;
-    wait(full);              // 缓冲区空时阻塞等待数据
-    lock(m);                 // 互斥保护 buf 与 head
-    x = buf[head];
-    head = (head + 1) % N;
-    unlock(m);
-    signal(empty);           // 通知生产者存在空槽
-    return x;
-}`
-            },
-            refs: [
-              { label: "L9 Semaphores & Monitors", path: "../data/CSC3150/bb/Lectures/lec09-concurrency3(1).pdf" }
-            ]
-          },
-          {
-            title: "Q4 (16 pts) · 三级 MLFQ 调度逐拍推导与等待时间计算【对应 L12, P2】",
-            tag: "调度推导 · 16%",
-            detail: "**条件设定**：Q0（$q=2$）、Q1（$q=3$）、Q2（FCFS），高优先级队列可抢占低优先级队列，无优先级提升。$t=0$ 到达 A（需 6 CPU），$t=1$ 到达 B（需 3 CPU），$t=2$ 到达 C（1 CPU → 2 I/O → 1 CPU → 2 I/O → 1 CPU；I/O 完成后返回阻塞前所在队列）。\n\n- **4.1 (9 pts) 12 拍逐拍调度追踪**（被高优先级抢占的低优先级作业保留其已用预算与队列首部位置）：\n  - `0–1`：A (Q0, 1/6)；`1–2`：A (Q0, 2/6 → **$t=2$ 降级 Q0→Q1**)\n  - `2–3`：B (Q0, 1/3)；`3–4`：B (Q0, 2/3 → **$t=4$ 降级 Q0→Q1**)\n  - `4–5`：C (Q0, 1/3 → 阻塞于 I/O `[5,7]`，保持 Q0)\n  - `5–6`：A (Q1, 3/6, Q1 已用 1)；`6–7`：A (Q1, 4/6, Q1 已用 2)\n  - **`t=7` C 完成第 1 次 I/O 返回 Q0 并抢占 A**：`7–8`：C (Q0, 2/3 → 阻塞于 I/O `[8,10]`，保持 Q0)\n  - `8–9`：A (Q1, 5/6, Q1 用满 3 → **$t=9$ 降级 Q1→Q2**)\n  - `9–10`：B (Q1, 3/3 → **$t=10$ B 完成**；同时 **`t=10` C 完成第 2 次 I/O 返回 Q0**)\n  - `10–11`：C (Q0, 3/3 → **$t=11$ C 完成**)\n  - `11–12`：A (Q2, 6/6 → **$t=12$ A 完成**)\n- **4.1 结果汇总**：降级时刻为 **$t=2$（A）、$t=4$（B）、$t=9$（A）**；C 结束 I/O 返回时刻为 **$t=7$ 与 $t=10$**；完工时刻为 **A = 12，B = 10，C = 11**。\n- **4.2 (3 pts) 等待时间（处于就绪队列等待 CPU 的总时长）**：\n  - $\\text{Wait}(A) = (12 - 0) - 6 = \\mathbf{6}$（等待区间 `[2,5]`、`[7,8]`、`[9,11]`）\n  - $\\text{Wait}(B) = (10 - 1) - 3 = \\mathbf{6}$（等待区间 `[1,2]`、`[4,9]`）\n  - $\\text{Wait}(C) = (11 - 2) - 3 - 4_{\\text{I/O}} = \\mathbf{2}$（仅在 `[2,4]` 等待 B，两次 I/O 返回后均立即获得 CPU；I/O 阻塞时长不计入 CPU 等待时间）\n- **4.3 (2 pts) 有利于交互式作业的机制**：新作业直接进入最高优先级队列 Q0，且在时间片耗尽前因 I/O 主动让出 CPU 的作业保持原优先级不降级，I/O 返回后立即抢占低优先级计算密集型作业，从而在未知突发长度前提下近似 SRTF。\n- **4.4 (2 pts) 性能退化与不公平场景**：(a) 缺少周期性优先级提升（Priority Boost）时，持续到达的短作业将导致 Q2 中长作业**饥饿 (Starvation)**；(b) **调度规避 (Gaming)**：计算型作业可在时间片耗尽前刻意触发短 I/O 以重置或保住高优先级；(c) 行为模式发生阶段转换的作业由计算密集型转为交互型后滞留低优先级队列。",
-            refs: [
-              { label: "L12 Fair Sharing & MLFQ", path: "../data/CSC3150/bb/Lectures/lec12-scheduling2.pdf" },
-              { label: "Project 2 Tutorial PDF", path: "../data/CSC3150/bb/Tutorials/Project2_Tutorial.pdf" }
-            ]
-          },
-          {
-            title: "Q5 (12 pts) · 单实例 RAG 与多实例死锁检测【对应 L13】",
-            tag: "死锁 · 12%",
-            detail: "- **Part A：单实例资源（8 pts）**：\n  - **5.1 (4 pts) 资源分配图 (RAG)**：分配边 $R_1 \\to P_1$、$R_2 \\to P_2$、$R_3 \\to P_3$；请求边 $P_1 \\to R_2$、$P_2 \\to R_3$、$P_3 \\to R_1$，形成闭合有向环 $P_1 \\to R_2 \\to P_2 \\to R_3 \\to P_3 \\to R_1 \\to P_1$。\n  - **5.2 (2 pts) 判定结论**：**已死锁**。由于图中每种资源均仅含**单一实例**，RAG 中存在有向环构成死锁的**充分必要条件**（四个必要条件同时成立）。\n  - **5.3 (2 pts) 解除方式**：中止环中任一进程（例如终止 $P_3$ 释放 $R_3$，使 $P_2$ 获得 $R_3$ 完成后释放 $R_2$，进而 $P_1$ 得以完成），或强制抢占某进程已持资源并回滚其执行状态。\n- **Part B：多实例资源（4 pts）**：总资源 $(A, B) = (2, 1)$；当前分配 $P_1=(1,0), P_2=(1,0), P_3=(0,1)$；当前请求 $P_1=(0,1), P_2=(0,1), P_3=(1,0)$。\n  - **5.4 (2 pts) 死锁检测算法执行**：\n    1. 计算可用向量 $\\text{Avail} = (2,1) - [(1,0)+(1,0)+(0,1)] = (0,0)$，初始化 `UNFINISHED = {P1, P2, P3}`。\n    2. 逐一检查 $\\text{Request}_i \\le \\text{Avail}$：$P_1: (0,1) \\not\\le (0,0)$；$P_2: (0,1) \\not\\le (0,0)$；$P_3: (1,0) \\not\\le (0,0)$。\n    3. 无任何进程满足推进条件，循环终止时 `UNFINISHED` 非空，因此**系统处于死锁状态（$P_1, P_2, P_3$ 均死锁）**。\n  - **5.5 (2 pts) 解除方式**：终止 $P_3$（释放 $B=1 \\implies \\text{Avail}=(0,1)$，依次满足 $P_1 \\to \\text{Avail}=(1,1) \\to P_2$ 完成），或终止 $P_1$（释放 $A=1 \\implies \\text{Avail}=(1,0)$，依次满足 $P_3 \\to \\text{Avail}=(1,1) \\to P_2$ 完成）。",
-            refs: [
-              { label: "L13 Real-Time & Deadlocks", path: "../data/CSC3150/bb/Lectures/lec13-scheduling3.pdf" }
-            ]
-          },
-          {
-            title: "Q6 (22 pts · 最高分值) · 页面置换、Clock 指针与 TLB/Cache EAT【对应 L15–18】",
-            tag: "内存管理 · 22%",
-            detail: "引用序列（共 11 次访问）：`A, B, C, A, D, B, A, E, B, A, C`，可用物理帧数 = **3**。\n\n- **6.1 (11 pts) FIFO / LRU / MIN 缺页追踪**：\n  - **FIFO（8 次缺页）**：`A* [A]` → `B* [A,B]` → `C* [A,B,C]` → `A hit` → `D* [D,B,C]`（逐 A）→ `B hit` → `A* [D,A,C]`（逐 B）→ `E* [D,A,E]`（逐 C）→ `B* [B,A,E]`（逐 D）→ `A hit` → `C* [B,C,E]`（逐 A）。\n  - **LRU（7 次缺页）**：`A*` → `B*` → `C*` → `A hit` → `D* [A,D,C]`（逐 B）→ `B* [A,D,B]`（逐 C）→ `A hit` → `E* [A,E,B]`（逐 D）→ `B hit` → `A hit` → `C* [A,C,B]`（逐 E）。\n  - **MIN/OPT（6 次缺页）**：`A*` → `B*` → `C*` → `A hit` → `D* [A,B,D]`（C 下次访问在第 11 步最远，逐 C）→ `B hit` → `A hit` → `E* [A,B,E]`（D 后续不再出现，逐 D）→ `B hit` → `A hit` → `C* [A,B,C]`（任选其一替换）。\n- **6.2 (7 pts) Clock 算法逐拍追踪**（初始空帧、指针 `hand=0`、命中仅置 `R=1` 不移动指针、缺页加载置 `R=1` 后指针前移 1 格）：\n  - `A`：**缺页** `[A,-,-]` R=`[1,-,-]` hand=`1`（累计前移 1）\n  - `B`：**缺页** `[A,B,-]` R=`[1,1,-]` hand=`2`（累计前移 2）\n  - `C`：**缺页** `[A,B,C]` R=`[1,1,1]` hand=`0`（累计前移 3）\n  - `A`：**命中** `[A,B,C]` R=`[1,1,1]` hand=`0`（累计前移 3）\n  - `D`：**缺页** 清零帧 0,1,2 后替换帧 0 → `[D,B,C]` R=`[1,0,0]` hand=`1`（累计前移 3+4=7）\n  - `B`：**命中** `[D,B,C]` R=`[1,1,0]` hand=`1`（累计前移 7）\n  - `A`：**缺页** 清零帧 1 后替换帧 2 → `[D,B,A]` R=`[1,0,1]` hand=`0`（累计前移 7+2=9）\n  - `E`：**缺页** 清零帧 0 后替换帧 1 → `[D,E,A]` R=`[0,1,1]` hand=`2`（累计前移 9+2=11）\n  - `B`：**缺页** 清零帧 2 后替换帧 0 → `[B,E,A]` R=`[1,1,0]` hand=`1`（累计前移 11+2=13）\n  - `A`：**命中** `[B,E,A]` R=`[1,1,1]` hand=`1`（累计前移 13）\n  - `C`：**缺页** 清零帧 1,2,0 后替换帧 1 → `[B,C,A]` R=`[0,1,0]` hand=`2`（累计前移 13+4=17）\n  - **结论**：总缺页次数为 **8**；指针共前移 **17** 步，跨越 3 帧的完整圈数为 $\\lfloor 17/3 \\rfloor = \\mathbf{5}$ **整圈**（余 2 步）。\n- **6.3 (2 pts) 多级页表原理**：将 VPN 拆分为多层索引构成树状结构。对于大型稀疏虚拟地址空间，内核仅需为实际已使用的区域分配下级页表（无效上级目录项不指向子表），避免单级扁平页表必须按整个虚拟地址空间大小连续分配所造成的巨大内存开销。\n- **6.4 (2 pts) EAT 四种情形计算**（$T_{\\text{TLB}}=10\\text{ ns}, T_{\\text{cache}}=5\\text{ ns}, T_{\\text{mem}}=100\\text{ ns}, h_{\\text{TLB}}=0.9, h_{\\text{cache}}=0.8$，遵循讲义 `MissTime = HitTime + MissPenalty` 约定）：\n  - (a) TLB 命中 + Cache 命中：$10 + 5 = \\mathbf{15\\text{ ns}}$（概率 $0.72$）\n  - (b) TLB 命中 + Cache 缺失：$10 + 5 + 100 = \\mathbf{115\\text{ ns}}$（概率 $0.18$）\n  - (c) TLB 缺失 + Cache 命中：$10 + 100 + 5 = \\mathbf{115\\text{ ns}}$（概率 $0.08$）\n  - (d) TLB 缺失 + Cache 缺失：$10 + 100 + 5 + 100 = \\mathbf{215\\text{ ns}}$（概率 $0.02$）",
-            formula: String.raw`\text{EAT}_{\text{overall}} = 0.72(15) + 0.18(115) + 0.08(115) + 0.02(215) = 10 + 0.1(100) + 5 + 0.2(100) = 45\text{ ns}`,
-            refs: [
-              { label: "L16 Page Tables & Caching", path: "../data/CSC3150/bb/Lectures/lec16-memory2.pdf" },
-              { label: "L17 TLB & Demand Paging", path: "../data/CSC3150/bb/Lectures/lec17-memory3.pdf" },
-              { label: "L18 Page Replacement", path: "../data/CSC3150/bb/Lectures/lec18-memory4.pdf" }
-            ]
-          },
-          {
-            title: "Q7 (10 pts) · 高低层文件 I/O、Inode vs FAT 与日志文件系统【对应 L5, L21, L22】",
-            tag: "文件系统 · 10%",
-            detail: "- **7.1 (4 pts) 高层文件 I/O（`FILE *` / `fopen`/`fread`/`fprintf`）与底层文件 I/O（`int fd` / `open`/`read`/`write`）**：\n  - **机制差异**：底层 I/O 直接调用 POSIX 系统调用，每次读写均陷入内核；高层 I/O 是用户态 `libc` 封装，在 `FILE` 结构中维护**用户态缓冲区**并提供格式化与按行读写接口。\n  - **高层优势**：合并多次小粒度读写以显著降低系统调用开销，吞吐率接近底层设备上限；提供 `fgets`/`fprintf` 等丰富接口与跨平台可移植性。\n  - **底层优势**：写入数据立即提交至内核，无用户态缓冲滞留（避免进程崩溃丢缓冲或 `fork()` 复制未刷新缓冲）；支持管道、Socket、`dup2`、`ioctl`、`O_NOFOLLOW` 等操作系统专属控制能力。\n- **7.2 (4 pts) UNIX Inode 索引分配与 FAT 链式分配对比**：\n  - **UNIX Inode**：(a) 目录存储 `<文件名, inumber>`，inode 内含直接指针与多级间接指针树，按块号直接索引定位，随机读取需 $O(1)$ 次磁盘跳步（至多 3–4 步）；(b) 优势：随机访问高效、兼顾小文件与大文件、元数据与目录解耦便于实现硬链接与权限管理；(c) 劣势：微小文件仍存在固定 inode 与整块开销、大文件需额外读取间接块、单文件最大长度受间接级数限制。\n  - **FAT**：(a) 目录存储 `<文件名, 首块号>` 及文件属性，全局 FAT 数组每块对应一项记录后继块号构成单向链表，定位第 $k$ 块须从首块顺链遍历；(b) 优势：结构简单、无间接块元数据开销、易于固件实现与快速格式化；(c) 劣势：**随机访问时间复杂度为 $O(N)$**、易产生碎片、FAT 表随磁盘容量线性增大、属性嵌入目录项不利于支持硬链接与细粒度权限。\n- **7.3 (2 pts) 日志文件系统 (Journaling File System)**：\n  - **解决的问题**：保证跨多块元数据更新（位图、inode、目录项）的**崩溃一致性与原子性**，防止异常断电遗留孤立块、悬空目录项或结构不一致，并避免 `fsck` 全盘扫描的 $O(\\text{磁盘容量})$ 恢复开销。\n  - **崩溃恢复流程**：重启时扫描日志区域——对于**已提交事务**（同时存在 `start` 与 `commit` 标记），执行**重放 (Redo)** 将修改写回主文件系统；对于**未提交事务**（仅有 `start` 而无 `commit` 标记），直接**丢弃 (Discard)**，主文件系统保持原一致状态。",
-            refs: [
-              { label: "L21 Unix & Windows FS", path: "../data/CSC3150/bb/Lectures/lec21-file-system2.pdf" },
-              { label: "L22 Buffering & Reliability", path: "../data/CSC3150/bb/Lectures/lec22-file-system3.pdf" }
-            ]
-          },
-          {
-            title: "Q8 (6 pts) · 分布式系统：NFS 弱一致性与两阶段提交 (2PC)（对应 L23–L24）",
-            tag: "分布式 · 6%",
-            detail: "- **8.1 (3 pts) NFS 弱一致性 (Weak Consistency)**：\n  - **定义**：NFS 不保证某一客户端的写入立即对所有其他客户端可见（非严格一致性）。各客户端在本地缓存文件数据块与属性，仅定期或在 `open/close` 边界向服务器校验。\n  - **变化检测机制**：客户端周期性向服务器发送属性查询请求（`GETATTR` 比对修改时间戳 `mtime`，通常间隔 3–60 秒），或在重新 `open` 文件时校验。若检测到服务端版本已更新，则使本地缓存失效并重新拉取数据。\n  - **产生陈旧读 (Stale Read) 的原因**：在两次重校验的时间窗口内，或写入端尚未将本地写回缓存刷新至服务器前，读取端命中旧缓存即可观测到过期数据。\n  - **多客户端并发写同一文件的后果**：NFS 服务器无状态且默认无跨客户端写锁，各客户端按块缓存并异步写回，会导致**块级内容交错损坏**或**后写覆盖先写（Lost Update）**。\n- **8.2 (3 pts) Two-Phase Commit (2PC) 三类故障与阻塞分析**：\n  1. **协调者在向所有参与者发完 `VOTE-REQ` 前崩溃**：未收到 `VOTE-REQ` 或已投 `NO` 的参与者尚未进入不确定态，超时后可单方面中止 `ABORT`（**不阻塞**）；协调者恢复后日志中无 `COMMIT` 记录，广播 `GLOBAL-ABORT`。若已有部分参与者先收到请求并回复 `VOTE-YES`，则这些已进入 `PREPARED` 状态的节点在协调者恢复前（或经协作终止协议从其他节点得知中止前）处于**阻塞**状态。\n  2. **所有参与者均投 `YES`，但协调者在发送最终决定前崩溃**：**所有参与者均发生阻塞**（2PC 协议的核心阻塞局限）。全部参与者均已落盘 `PREPARED` 承诺服从协调者，但无人能判定协调者是在将 `COMMIT` 写入持久日志**之前**还是**之后**崩溃，即使彼此通信也无法做出最终决策，必须持续持锁等待协调者恢复。\n  3. **参与者 $P_1$ 已收到 `GLOBAL-COMMIT`，另一参与者 $P_2$ 仍在等待时协调者崩溃**：$P_1$ 已完成提交。若协议支持**协作终止协议（参与者间互询）**，$P_2$ 向 $P_1$ 查询即可得知 `GLOBAL-COMMIT` 并直接提交（**不阻塞**）；在无节点互询的**基础 2PC** 下，$P_2$ 须阻塞至协调者恢复并重放日志重发 `GLOBAL-COMMIT`。",
-            refs: [
-              { label: "Course Schedule (L23–26 安排)", path: "../data/CSC3150/site/schedule.html" },
-              { label: "2026 春季期末样卷 (DOCX)", path: "../data/CSC3150/bb/Root/final-2026spring2.docx" }
             ]
           }
         ]
@@ -745,12 +632,209 @@ if (!(omode & O_CREATE) && !(omode & O_NOFOLLOW)) {
         ]
       },
 
+      /* ==================== TOPIC 8: PRE-MIDTERM OS & POSIX C ==================== */
+      {
+        id: "3150-posix-ipc",
+        title: "机考编程核心 III · POSIX C 系统编程：进程、FD、Pipe 与 Socket (L1–L6 + Code/)",
+        subtitle: "Dual Mode · fork/exec/wait · Signals · High/Low File I/O · Pipes & TCP Sockets",
+        priority: "must",
+        tags: ["高频", "回顾", "C/系统编程"],
+        weightHint: "极高 · 闭卷机考 C 系统编程直接基础",
+        summary: "系统梳理操作系统基本抽象与 POSIX C 系统编程接口，聚焦 `fork()` 缓冲与 FD 共享边界、Pthreads 指针参数语义、管道端关闭规范以及并发 TCP Socket 服务端流程。",
+        refs: [
+          { label: "L2 Four OS Concepts", path: "../data/CSC3150/bb/Lectures/lec02-concepts(1).pdf" },
+          { label: "L3 Threads & Processes", path: "../data/CSC3150/bb/Lectures/lec03-thread-process(1).pdf" },
+          { label: "L4 Process API", path: "../data/CSC3150/bb/Lectures/lec04-process.pdf" },
+          { label: "L5 Files & Buffering", path: "../data/CSC3150/bb/Lectures/lec05-files.pdf" },
+          { label: "L6 Sockets & Pipes", path: "../data/CSC3150/bb/Lectures/lec06-sockets-pipes.pdf" }
+        ],
+        concepts: [
+          {
+            id: "3150-concepts-dualmode",
+            title: "OS 三项核心职责、四大基本抽象与三类模式切换",
+            enTerm: "Four Concepts & Mode Transfer",
+            importance: "core",
+            explanation: "- **OS 三项核心职责（L2）**：资源仲裁与保护隔离（Referee）、硬件虚拟化抽象（Illusionist）以及文件系统与网络等公共系统服务（Glue）。\n- **四大基本概念**：**Thread**（活跃并发执行上下文）、**Address Space**（被动内存保护域）、**Process**（受保护地址空间与 $\\ge 1$ 线程的组合）、**Dual Mode**（硬件特权级隔离机制）。\n- **三类非程序化控制转移（均经硬件查询 Interrupt Vector 表原子切换特权级并跳转至内核入口）**：\n  1. **Syscall（系统调用）**：用户进程主动将调用号与参数置入寄存器并执行 trap 指令请求内核服务。\n  2. **Interrupt（中断）**：**外部异步**硬件事件（时钟、网卡、磁盘 I/O 完成），与当前正在执行的指令无直接因果关系。\n  3. **Trap / Exception（陷阱与异常）**：**内部同步**事件（缺页、越界、除零、非法指令），由当前指令执行直接触发。",
+            pitfalls: [
+              "**区分并发 (Concurrency) 与并行 (Parallelism)**：单核多线程通过时间片交替推进属于并发（同一时段处理多任务）；多核在同一物理时刻同时执行多条指令流才属于并行。"
+            ]
+          },
+          {
+            id: "3150-fork-exec-signal",
+            title: "POSIX 进程管理（`fork`/`exec`/`wait`/`sigaction`）与 Shell 执行模式",
+            enTerm: "fork / exec / wait / Signals",
+            importance: "core",
+            explanation: "**设计机理**：UNIX 将进程创建（`fork`）与程序映像加载（`exec`）拆分为两个独立系统调用，使父进程得以在 `fork()` 返回之后、`exec()` 执行之前，在子进程上下文中通过编程方式调整运行环境（例如调用 `dup2` 重定向标准输入输出、关闭无用 FD、设置环境变量）。\n\n- **标准 Shell 执行流程**：`pid = fork(); if (pid == 0) { execv(...); perror(...); exit(1); } else { wait(&status); }`。`exec` 成功加载新映像后不会返回，因此执行至下一语句仅发生在加载失败时。\n- **信号机制 (Signals)**：通过 `sigaction()` 注册自定义信号处理函数；但 **`SIGKILL` 与 `SIGSTOP` 不可被进程捕获、阻塞或忽略**，以保证内核与管理员始终具备强制终止或挂起失控进程的能力。",
+            code: {
+              lang: "c",
+              title: "管道结合 fork、dup2 与 exec 重定向标准模式（`lec04` 与 `lec06`）",
+              content: String.raw`int pfd[2];
+pipe(pfd);                     // pfd[0] 读端, pfd[1] 写端
+pid_t pid = fork();
+if (pid == 0) {
+  close(pfd[1]);               // 子进程不写入，先关闭写端
+  dup2(pfd[0], STDIN_FILENO);  // 将管道读端重定向至标准输入
+  close(pfd[0]);
+  char *args[] = {"wc", "-l", NULL};
+  execvp("wc", args);
+  perror("execvp");
+  exit(1);
+} else {
+  close(pfd[0]);               // 父进程不读取，先关闭读端
+  write(pfd[1], "hello\n", 6);
+  close(pfd[1]);               // 关闭写端后子进程 read() 方可收到 EOF(0)
+  waitpid(pid, NULL, 0);
+}`
+            },
+            refs: [
+              { label: "lec04 C Demos (ZIP)", path: "../data/CSC3150/bb/Code/lec04.zip" }
+            ]
+          },
+          {
+            id: "3150-fd-pipe-socket",
+            title: "FD 别名共享、`stdio` 缓冲边界与 TCP Socket 通信选型",
+            enTerm: "FD Aliasing, Pipes & Sockets",
+            importance: "core",
+            explanation: "- **内核三级映射结构**：每个进程持有独立的 **File Descriptor Table**（默认 `0=stdin, 1=stdout, 2=stderr`）→ 指向内核全局 **Open File Description**（维护读写偏移 `offset`、打开标志与引用计数）→ 指向底层 **Inode / Pipe / Socket**。\n- **`fork()` 后的 FD 别名共享 (Aliasing)**：子进程复制父进程 FD 表项，二者指向**同一个 Open File Description**。因此父进程执行 `read(3, buf, 100)` 将 `offset` 推进至 100 后，子进程继续 `read(3, ...)` 将从偏移 100 开始读取；任一方 `close(3)` 仅递减引用计数，直至引用计数归零才销毁该内核对象。\n- **TCP Socket 服务端标准建立流程（`lec06-socket-server.c`）**：`getaddrinfo(NULL, port, AI_PASSIVE)` → `socket()` → `setsockopt(SO_REUSEADDR)` → `bind()` → `listen()` → 循环 `conn = accept()`。若采用多进程隔离并发（`fork`），子进程须关闭监听 `server_socket`、父进程须关闭已连接 `conn_socket`；高并发服务常采用固定规模线程池以避免无界创建线程导致调度与内存开销剧增。同时需设置 `signal(SIGPIPE, SIG_IGN)` 避免向已关闭连接写入触发进程终止，并在循环中处理 `write()` 的部分写（partial write）。",
+            table: {
+              caption: "UNIX 通信机制选型对照表（L6 Slide 60）",
+              headers: ["通信范围", "推荐机制", "机制特点"],
+              rows: [
+                ["同一线程内", "Function calls", "无内核切换开销"],
+                ["同进程跨线程", "Shared memory（堆与全局变量）", "共享虚拟地址空间，需配合互斥锁或条件变量同步"],
+                ["父子进程间", "**Pipe（匿名管道）**", "Fork-native 单向字节流队列，无需文件系统命名"],
+                ["同机无关进程", "**UNIX Domain Socket** / 命名共享内存 / 文件", "借助全局命名空间建立连接，无需共同祖先进程"],
+                ["跨机器进程", "**TCP/UDP Socket**", "以五元组 `(srcIP, dstIP, srcPort, dstPort, proto)` 标识双向连接"]
+              ]
+            },
+            pitfalls: [
+              "**`lec05-fd.c` 与 `lec05-fd2.c` 缓冲与 FD 分配边界**：标准库 `printf` 在用户态维护缓冲（连接终端时默认行缓冲，重定向至普通文件时默认全缓冲）。若在 `fork()` 前写入不含 `\\n` 的输出且未调用 `fflush(stdout)`，用户态缓冲会被复制至子进程导致重复输出；此外，执行 `close(STDOUT_FILENO)` 后紧接 `open(\"/dev/tty\", O_WRONLY)` 将按「分配最小可用整数 FD」规则重新获得 `fd = 1`。"
+            ],
+            refs: [
+              { label: "lec05-fd C Demos (ZIP)", path: "../data/CSC3150/bb/Code/lec05.zip" },
+              { label: "lec06 Pipe & Socket Demos (ZIP)", path: "../data/CSC3150/bb/Code/lec06.zip" }
+            ]
+          }
+        ]
+      },
+
+      /* ==================== TOPIC 9: SYNC & DEADLOCK ==================== */
+      {
+        id: "3150-sync-deadlock",
+        title: "机考编程核心 IV · 并发同步原语、管程与死锁 (L7–L10, L13)",
+        subtitle: "Lock Implementation (T&S / CAS / futex) · Semaphores · Mesa Monitors · Deadlock & Banker's",
+        priority: "must",
+        tags: ["高频", "回顾", "同步", "死锁"],
+        weightHint: "极高 · 样卷 Q3 (16%) + Q5 (12%)",
+        summary: "由底层硬件原子指令出发，系统推导内核锁实现、信号量、Mesa 管程语义、死锁检测与避免（银行家算法）以及优先级反转机制。",
+        refs: [
+          { label: "L7 Concurrency 1", path: "../data/CSC3150/bb/Lectures/lec07-concurrency1.pdf" },
+          { label: "L8 Lock Impl & Semaphores", path: "../data/CSC3150/bb/Lectures/lec08-concurrency2.pdf" },
+          { label: "L9 Semaphores & Monitors", path: "../data/CSC3150/bb/Lectures/lec09-concurrency3(1).pdf" },
+          { label: "L10 Modern Systems: Concurrency", path: "../data/CSC3150/bb/Lectures/lec10-modern-currency(1).pdf" },
+          { label: "L13 Real-Time & Deadlocks", path: "../data/CSC3150/bb/Lectures/lec13-scheduling3.pdf" }
+        ],
+        concepts: [
+          {
+            id: "3150-locks-impl",
+            title: "锁的底层实现演进：关中断、原子 RMW、Test&Test&Set 与 Linux `futex`",
+            enTerm: "Lock Implementation & futex",
+            importance: "core",
+            explanation: "**背景**：纯软件 Peterson 算法（Too Much Milk #3）依赖顺序一致性模型、难以扩展至 $N$ 线程且存在忙等开销。真实操作系统按硬件能力分层构建锁原语：\n\n- **实现 1：关中断（仅限单核内核态）**：不可在整个临界区期间长期关中断（否则会阻塞时钟与外设中断且易因死循环锁死系统），仅在操作锁标志与等待队列的极短代码段内关闭中断。**关键不变量**：线程阻塞进入 `sleep()` 前不得提前重开中断（否则在切出前到达的唤醒信号将丢失，即 **Missed Wakeup**），必须保持关中断进入调度器，交由**下一个被调度运行的线程负责重新开启中断**（系统常驻 idle 线程确保总有可运行目标）。\n- **实现 2：硬件原子 Read-Modify-Write（支持多核）**：如 `test&set`、`swap` 与 `compare&swap (CAS)`（CAS 可用于构造无锁数据结构）。\n  - 朴素自旋锁 `while (test&set(&lock));` 在每次迭代均执行原子写操作，引发多核间频繁的缓存行失效与总线流量（Cache Coherency Traffic）；优化为 **Test-and-Test-and-Set (`do { while(val); } while(test&set(&val));`)**，等锁核心先在本地缓存只读自旋，待锁释放导致缓存行失效后再发起原子写竞争。\n- **实现 3：阻塞睡眠锁与 Linux `futex`**：内核中以短自旋 `guard` 保护锁等待队列；用户态通过 Linux `futex(uaddr, FUTEX_WAIT/WAKE, val)` 实现快速路径与慢速路径分离——无竞争时纯用户态原子操作完成加解锁（零内核切换），仅在发生竞争时调用 `FUTEX_WAIT` 在内核内原子检查 `*uaddr == val` 后入睡，消除 Missed Wakeup。",
+            pitfalls: [
+              "**单核系统中的自旋锁低效性**：单核上等待线程空转持续占用 CPU 时间片，反而推迟持锁线程获得调度以释放锁；自旋锁仅适用于多核短临界区或硬件中断上下文。"
+            ]
+          },
+          {
+            id: "3150-sem-monitor",
+            title: "信号量、Mesa 与 Hoare 管程及 L10 现代系统并发",
+            enTerm: "Semaphores & Mesa Monitors",
+            importance: "core",
+            explanation: "- **信号量 (Semaphore)**：由非负整数计数器与两项原子操作 **`P()` / `Down()` / `sem_wait()`**（等待计数器 $> 0$ 后减 1）及 **`V()` / `Up()` / `sem_post()`**（计数器加 1 并唤醒等待线程）构成。初值 1 可作二值互斥锁，初值 0 可作事件调度约束（如 `ThreadJoin`）。其主要局限在于将互斥与调度混用，调换 `P()` 次序极易引发死锁。\n- **管程 (Monitor) = 1 把 Lock + 0 或多个 Condition Variable**：将互斥保护与条件等待彻底分离。`cond_wait(&cv, &lock)` 必须在已持有 `lock` 时调用，其内部**原子地释放锁并将调用线程置入等待队列**，待被唤醒且重新获取 `lock` 后才返回。\n- **Mesa 语义与 Hoare 语义**：\n  - **Hoare 语义**：`signal()` 立即将锁与 CPU 控制权移交被唤醒线程，唤醒条件在恢复执行瞬间必仍成立，因此可用 `if`（极少在工程 OS 中采用）。\n  - **Mesa 语义（POSIX Pthreads / Java / 主流操作系统）**：`signal()` 仅将等待线程移入就绪队列，发信号线程继续持锁执行。待被唤醒线程重新获得锁时，共享条件可能已被其他先获取锁的线程改变（或发生虚假唤醒 Spurious Wakeup），因此**必须始终使用 `while (!cond) cond_wait(&cv, &lock);` 循环重检**（此结构并非忙等，每次条件不满足即立即释放锁并再次阻塞）。\n- **L10 现代 AI 系统并发要点**：`PipeDream` (SOSP'19，DNN 流水线并行结合权重版本化以减少流水线气泡)、`Orca` (NSDI'22，LLM 推理迭代级连续批处理 Iteration-level Continuous Batching)、`DistServe` (OSDI'24，解耦 Prefill 与 Decode 阶段消除干扰以提升 Goodput)。",
+            pitfalls: [
+              "**错误分支遗漏解锁**：C 语言中缺少作用域析构机制，函数内所有提前 `return` 的错误路径均须配对释放已持有的全部锁，否则会引发后续线程永久阻塞（C++ 可用 `std::lock_guard`，Python 可用 `with lock:`）。"
+            ]
+          },
+          {
+            id: "3150-deadlock-all",
+            title: "死锁四大条件、检测/预防/避免（银行家算法）与优先级反转",
+            enTerm: "Deadlock, Banker's & Priority Inversion",
+            importance: "core",
+            explanation: "- **死锁与饥饿的逻辑关系**：死锁必然伴随饥饿，但饥饿未必是死锁（饥饿进程在调度变化后仍有机会推进，死锁集合在无外部干预时永久无法推进）。\n- **死锁四大必要条件**：(1) **Mutual Exclusion（互斥）**、(2) **Hold and Wait（占有且等待）**、(3) **No Preemption（不可抢占）**、(4) **Circular Wait（循环等待）**。\n- **资源分配图 (RAG) 判定规则**：无环必无死锁；存在有向环时，若涉及资源均为**单实例**则环路是死锁的**充要条件**，若存在**多实例**资源则环路仅为必要非充分条件，须运行多实例死锁检测算法确认。\n- **死锁检测与银行家算法 (Banker's Algorithm) 对比**：\n  - **死锁检测**：基于当前已提交的请求矩阵，迭代查找满足 **`Request[i] <= Avail`** 的进程并回收其 `Alloc[i]`；迭代终止后仍留存于 `UNFINISHED` 集合中的进程构成死锁集。\n  - **银行家算法（死锁避免）**：要求各进程预先声明最大资源需求 `Max`；对新请求先进行试探性模拟分配，再检验是否存在安全序列使所有进程依次满足 **`Need[i] = Max[i] - Alloc[i] <= Avail`** 并释放 `Alloc[i]`。若存在安全序列则系统处于 **Safe State**（批准分配），否则处于 **Unsafe State**（拒绝或推迟请求；注意 Unsafe 状态不等于已死锁，而是无法排除未来进入死锁的路径）。\n- **四类应对策略**：(1) **Prevention** 静态破坏四条件之一（工程上最常用：**全局固定加锁全序**破坏循环等待，或一次性原子申请全部资源破坏占有且等待）；(2) **Avoidance**（银行家算法）；(3) **Detection & Recovery**（终止进程或抢占回滚）；(4) **Ostrich Policy**（忽略处理，交由用户或管理员外部介入）。\n- **优先级反转 (Priority Inversion) 与火星探路者号案例**：高优先级线程 H 等待低优先级线程 L 持有的锁，而中优先级线程 M 持续抢占 L，导致 L 无法完成临界区、H 无限期延迟（火星探路者号 VxWorks 因此触发看门狗复位）。**解决方案**：**Priority Inheritance / Donation（优先级继承）**——当高优先级线程阻塞于某锁时，当前持锁线程 L 临时继承 H 的优先级以尽快退出临界区并释放锁。",
+            formulas: [
+              {
+                label: "死锁检测与银行家安全性判定核心不等式",
+                latex: String.raw`\text{Detection: } \text{Request}_i \le \text{Avail} \qquad\text{vs.}\qquad \text{Banker's (Avoidance): } \text{Max}_i - \text{Alloc}_i \le \text{Avail}`,
+                note: "两算法的不动点迭代结构一致，核心差异在于判定式使用当前请求 `Request` 还是剩余最大需求 `Need = Max - Alloc`。"
+              }
+            ]
+          }
+        ]
+      },
+
+      /* ==================== TOPIC 10: CPU SCHEDULING ==================== */
+      {
+        id: "3150-scheduling",
+        title: "核心机制 I · CPU 调度算法、公平共享与实时调度 (L11–L14)",
+        subtitle: "FCFS · RR · SJF/SRTF · MLFQ · Max-Min / Lottery / WFQ / EEVDF · EDF",
+        priority: "review",
+        tags: ["回顾", "调度"],
+        weightHint: "样卷 Q4 (16%) + P2 调度理论基础",
+        summary: "系统梳理调度指标权衡（响应时间、吞吐量与公平性）、经典调度策略、比例共享家族（Max-Min / Lottery / WFQ / Linux EEVDF）与硬实时 EDF 可行性充要条件。",
+        refs: [
+          { label: "L11 Scheduling Concepts & Classic", path: "../data/CSC3150/bb/Lectures/lec11-scheduling1.pdf" },
+          { label: "L12 MLFQ, Fair Sharing & EEVDF", path: "../data/CSC3150/bb/Lectures/lec12-scheduling2.pdf" },
+          { label: "L13 Real-Time & Deadlocks", path: "../data/CSC3150/bb/Lectures/lec13-scheduling3.pdf" },
+          { label: "L14 Modern Systems: Scheduling", path: "../data/CSC3150/bb/Lectures/lec14-modern-scheduling.pdf" }
+        ],
+        concepts: [
+          {
+            id: "3150-sched-classic",
+            title: "核心指标与经典策略（FCFS / RR / SJF / SRTF）",
+            enTerm: "FCFS, RR, SJF & SRTF",
+            importance: "core",
+            explanation: "- **三大基础指标**：$\\text{Turnaround} = T_{\\text{finish}} - T_{\\text{arrive}}$；$\\text{Response} = T_{\\text{first\\_run}} - T_{\\text{arrive}}$；$\\text{Waiting} = \\text{Turnaround} - T_{\\text{CPU}} - T_{\\text{I/O}}$。\n- **FCFS / FIFO**：非抢占，无额外上下文切换开销且吞吐率高，但存在**护航效应 (Convoy Effect)**（短任务排在长计算任务之后导致平均响应时间恶化）。\n- **Round Robin (RR)**：按固定时间片 $q$ 轮转（典型值 10–100 ms，上下文切换约 0.1–1 ms）。当 $q \\to \\infty$ 时退化为 FCFS；当 $q$ 过小时上下文切换开销主导执行时间，系统吞吐量显著下降。**边界性质**：当 $n$ 个作业长度相等时，RR 的平均完工时间远劣于 FCFS（例如 10 个 100s 作业，FCFS 平均完工 550s，而 RR 在 $q=1$ 下全部集中于 991–1000s 区间内完成）。\n- **SJF / SRTF（抢占式最短剩余时间优先）**：在最小化平均完工与响应时间上具有理论最优性，且能使 I/O 密集型作业迅速发起磁盘请求以保持高设备利用率；但要求预知突发长度（工程上可用**指数加权移动平均** $\\tau_n = \\alpha t_{n-1} + (1-\\alpha)\\tau_{n-1}$ 预测），且持续到达的短作业会导致长作业**饥饿**。",
+            formulas: [
+              {
+                label: "CPU 突发长度指数平均预测与 RR 单轮最大等待界",
+                latex: String.raw`\tau_n = \alpha t_{n-1} + (1-\alpha)\tau_{n-1}\ (0<\alpha<1),\qquad \text{RR max wait per turn} \le (n-1)q`,
+                note: "多核调度重视 **Affinity Scheduling（亲和性调度）**，优先将线程重新调度至原运行核心以复用其私有 L1/L2 缓存与分支预测器状态。"
+              }
+            ]
+          },
+          {
+            id: "3150-sched-mlfq-fair",
+            title: "MLFQ、公平共享（Max-Min / Lottery / WFQ / EEVDF）与实时 EDF",
+            enTerm: "MLFQ, Fair Sharing, EEVDF & EDF",
+            importance: "core",
+            explanation: "- **MLFQ**：结合多优先级队列与执行时间反馈降级，在未知未来突发长度条件下自动区分交互式与计算密集型任务以近似 SRTF。防止睡眠规避降级与饥饿的具体实现详见 Project 2（跨睡眠累计 `used` 预算与周期性优先级提升）。\n- **Max-Min Fairness（最大最小公平）**：将总容量 $C$ 均分给 $n$ 个任务得初步份额 $f = C/n$；需求小于 $f$ 的任务按需满足，剩余容量递归均分给未满足任务直至分配完毕（加权形式满足 $\\sum \\min(r_i, f \\cdot w_i) = C$）。\n- **Lottery Scheduling（彩票调度）**：按权重分配彩票并以随机抽签选取运行任务，调度复杂度 $O(1)$ 且无饥饿，但短时间窗口内存在统计方差（服务偏差界为 $O(\\sqrt{n})\\cdot q$）。\n- **WFQ / GPS 与 Linux EEVDF**：在理想流体模型 (GPS) 中，系统虚拟时间增速为 $\\partial V(t)/\\partial t = C/N(t)$，第 $k+1$ 次请求虚拟完成时间为 $F_i^{k+1} = \\max(V(a_i^{k+1}), F_i^k) + L_i^{k+1}/w_i$。经典 WFQ 的最坏服务滞后（Lag）达 $O(n)\\cdot q$；**EEVDF（Earliest Eligible Virtual Deadline First，现代 Linux 默认调度器）** 仅从**已具资格 (Eligible，满足虚拟起始时间 $\\le V(t)$)** 的任务中选取最早虚拟截止时间者，将 Lag 严格控制在 **$O(1)\\cdot q$**（与并发任务数 $n$ 无关）。\n- **硬实时调度 EDF (Earliest Deadline First)**：动态优先调度绝对截止时间最早的任务，在单核抢占式模型下达到理论最优利用率界。\n- **L14 现代集群调度要点**：`Firmament` (OSDI'16，基于最小费用流实现万级节点集中式调度)、`Gandiva` (OSDI'18，利用深度学习迭代周期特征实现细粒度时分复用与迁移)、`Synergy` (OSDI'22，打破按 GPU 等比绑定 CPU 与内存的多资源联合调度)。",
+            formulas: [
+              {
+                label: "WFQ 虚拟时间与硬实时 EDF 可行性充要条件",
+                latex: String.raw`\frac{\partial V(t)}{\partial t} = \frac{C}{N(t)},\qquad \text{EDF Feasible} \iff \sum_{i=1}^{n} \frac{C_i}{D_i} \le 1`,
+                note: "依据排队论，当系统利用率逼近 100% 时响应时间进入非线性上升区间（Knee of Curve），此时仅依赖调整调度算法无法有效降低延迟，需扩展硬件容量。"
+              }
+            ],
+            table: {
+              caption: "比例共享调度算法对比（L12 Slide 63）",
+              headers: ["调度器", "截止时间偏差", "与流体模型 Lag", "调度复杂度"],
+              rows: [
+                ["**WFQ / Fair Queueing**", "$q$", "$O(n) \\cdot q$", "$O(\\log n)$"],
+                ["**EEVDF (Linux 默认)**", "$q$", "**$O(1) \\cdot q$**（与 $n$ 无关）", "$O(\\log n)$"],
+                ["**Lottery Scheduling**", "$O(\\sqrt{n}) \\cdot q$", "$O(\\sqrt{n}) \\cdot q$", "$O(1)$"],
+                ["**Round Robin**", "$q$", "$O(n) \\cdot q$", "$O(n)$"]
+              ]
+            }
+          }
+        ]
+      },
+
       /* ==================== TOPIC 3: VM & PAGE TABLES ==================== */
       {
         id: "3150-vm-translation",
         title: "期中后核心 I · 虚拟内存、分段与多级页表 (L15–L16)",
         subtitle: "Base & Bounds · Segmentation · Paging · Multi-Level & Inverted Page Tables",
-        priority: "must",
+        priority: "high",
         tags: ["必考", "内存"],
         weightHint: "极高 · 样卷 Q6.3 & 位拆分必考",
         summary: "内存多路复用的三大目标——保护 (Protection)、地址翻译 (Translation) 与受控共享 (Controlled Overlap)。系统对比基址界限、分段、单级分页、多级页表与反向页表的空间开销与硬件机制。",
@@ -826,7 +910,7 @@ if (!(omode & O_CREATE) && !(omode & O_NOFOLLOW)) {
         id: "3150-tlb-demand-paging",
         title: "期中后核心 II · 缓存、TLB、按需分页与页面置换 (L16–L18)",
         subtitle: "Cache 4C Misses · TLB · AMAT/EAT · Demand Paging · FIFO/LRU/MIN/Clock · Working Set",
-        priority: "must",
+        priority: "high",
         tags: ["必考", "内存"],
         weightHint: "最高 · 样卷 Q6 单题占 22%",
         summary: "贯穿整个存储层次的核心逻辑是「用局部性做缓存」：SRAM 缓存 DRAM，TLB 缓存端到端页表翻译，DRAM 缓存磁盘页（Demand Paging）。掌握精确 EAT/AMAT 公式与四大页面置换算法手算。",
@@ -893,65 +977,12 @@ if (!(omode & O_CREATE) && !(omode & O_NOFOLLOW)) {
         ]
       },
 
-      /* ==================== TOPIC 5: L19 MODERN MEMORY ==================== */
-      {
-        id: "3150-modern-memory",
-        title: "期中后核心 III · 现代系统内存管理 (L19 · 系统论文精要)",
-        subtitle: "AIFM (OSDI'20) · PagedAttention / vLLM (SOSP'23) · PF-LLM (ASPLOS'26 Best Paper)",
-        priority: "must",
-        tags: ["必考", "内存", "前沿系统"],
-        weightHint: "高频概念题 · 严格对照 lec19-modern-memory.pdf",
-        summary: "Lecture 19 阐述内存管理如何从被动、透明的单机 OS 分页演进为主动、语义感知与负载感知的内存调度，涵盖远端内存（Infiniswap / AIFM）、LLM 推理 KV Cache 分页（PagedAttention）及离线 LLM 辅助硬件预取（PF-LLM）。",
-        refs: [
-          { label: "L19 Modern Computer Systems: Memory", path: "../data/CSC3150/bb/Lectures/lec19-modern-memory.pdf" }
-        ],
-        concepts: [
-          {
-            id: "3150-modmem-aifm",
-            title: "远端内存与语义鸿沟：Infiniswap 与 AIFM (OSDI'20)",
-            enTerm: "Far Memory & AIFM",
-            importance: "core",
-            explanation: "**问题背景**：单机物理内存具有硬容量上限，按峰值配置内存成本极高。**远端内存 (Far Memory)** 借助高速网络（如 RDMA / 25GbE）借用集群内其他节点的空闲 DRAM。\n\n- **传统分页式远端内存（Infiniswap NSDI'17 / Fastswap EuroSys'20）的两类性能瓶颈**：\n  1. **语义鸿沟 (Semantic Gap)**：以 4 KB 页为换出粒度引发严重读写放大（应用仅访问小对象却需搬运整页）；且内核不了解应用数据结构（如链表或哈希表的逻辑遍历模式），难以有效预取。\n  2. **高内核处理开销 (High Kernel Overheads)**：每次缺页陷入内核 Page Fault Handler（约 $8\\,\\mu\\text{s}$）并伴随内核态网络轮询等待（约 $6\\,\\mu\\text{s}$），持续占用 CPU 周期；在本地内存比例降至 25% 时造成约 70% 性能损失。\n- **AIFM（Application-Integrated Far Memory）四项核心机制**：在**用户态运行时**按**对象粒度**管理本地与远端内存，兼顾接近手工 RDMA 的性能与编程透明性：\n  1. **Remoteable Data Structure Library**：提供 Array / List / HashTable 等容器与 `DerefScope`（在作用域内固定对象防止被驱逐）及 `don't cache` 提示，直接捕获应用语义并实现对象级预取。\n  2. **Userspace Runtime（基于 Shenango）**：访问远端对象时在用户态执行轻量线程 `Yield`，避免内核缺页陷入与忙等轮询。\n  3. **Pauseless Evacuator**：后台无停顿驱逐冷对象并压实本地内存空间。\n  4. **Remote Agent**：将轻量数据操作（如对象拷贝与过滤）下推至远端节点执行，缓解网络带宽低于本地 DRAM 带宽的约束。端到端吞吐较 Fastswap 提升 **13×**。",
-            pitfalls: [
-              "**区分 AIFM 与内核 Swap 机制**：AIFM 不依赖 OS 缺页异常，也不按 4 KB 页粒度换出；它通过 `DerefScope` 固定对象并由用户态指针检测与协程切换隐藏网络往返延迟。"
-            ]
-          },
-          {
-            id: "3150-modmem-pagedattn",
-            title: "面向 LLM 推理的 KV Cache 分页：vLLM / PagedAttention (SOSP'23)",
-            enTerm: "PagedAttention & KV Cache Paging",
-            importance: "core",
-            explanation: "**问题背景**：自回归 LLM 每生成 1 个新 token 都需缓存历史所有层的 Key/Value 向量（**KV Cache**），其显存占用规模大且随生成长度动态增长。\n\n- **传统连续分配系统的显存浪费（分段式连续预分配局限）**：因无法提前确定最终生成长度，传统推理框架按最大可能长度连续预分配显存，产生三类浪费——**内部碎片**（实际输出短于预留上限）、**预留浪费 (Reservation)**（为同一请求后续可能生成的 token 提前占用但当前未使用的槽位）、**外部碎片**（不同长度请求释放后留下的非连续空洞），实测仅 **20–40%** 的 KV 显存用于存储有效 token 状态。\n- **PagedAttention 架构设计**：将非连续固定块分页机制应用于 GPU KV Cache 管理：\n  - 将每个请求的逻辑 KV 序列切分为等长 **KV Block**（例如每块存 4 个 token），物理显存无需连续。\n  - 为每个请求维护 **Block Table**（逻辑块号 → 物理块号映射），定制 Attention GPU Kernel 跨越非连续物理块读取数据。\n  - **定量收益**：外部碎片降至 **0**，内部碎片严格限定在每序列末尾不足 1 个 block 内（总浪费 **$< 4\\%$**，有效显存利用率提升 **3–5×**，显著扩大并发 Batch Size 与系统吞吐）。\n- **基于引用计数与写时复制（Copy-on-Write）的多序列共享**：在 **Parallel Sampling** 与 **Beam Search** 中，多个解码分支共享相同 Prompt 对应的物理 KV Block，并为每个物理块维护**引用计数 (Reference Count)**；当某分支写入新 token 修改共享块（`refcount > 1`）时触发 **Copy-on-Write**，仅复制该单个物理块。",
-            pitfalls: [
-              "**PagedAttention 的设计权衡（L19 Slide 98）**：Block Size 选取对带宽利用率与碎片率影响显著；增加了 GPU Kernel 实现复杂度与 Block Table 间接寻址开销；在极短序列负载下收益相对有限。"
-            ]
-          },
-          {
-            id: "3150-modmem-pfllm",
-            title: "离线 LLM 辅助硬件预取：PF-LLM (ASPLOS'26 Best Paper)",
-            enTerm: "PF-LLM Hardware Prefetching",
-            importance: "high",
-            explanation: "**问题背景**：硬件预取是提升单核 IPC 与扩展宽发射处理器的关键手段（面积效益高于单纯增大末级缓存 LLC）。既有片上硬件预取器（Stride / Stream / Spatial / Temporal / Pointer Chaser 及 Ensemble 组合）均依赖在线学习，存在三类设计瓶颈：**启发式表收敛慢且易抖动、片上逻辑与存储预算严格受限、缺乏源代码与汇编上下文语义**。\n\n- **PF-LLM 架构（离线推理 + 极简在线硬件）**：\n  1. **Offline Training**：在 ChampSim 模拟器上穷举各 Load 指令 PC 的预取策略组合，以最低 AMAT 标注真值标签（**Prefetcher Selection**、**Prefetch Degree**、**Demand Request Filter**），微调轻量模型 `Qwen-2.5-Coder-0.5B-Instruct` 学习每条 load 指令前后各 128 行汇编上下文。\n  2. **Compile-time Inference**：编译期反汇编目标二进制，对每条 load 指令执行一次离线推理，生成按 PC 索引的 **Prefetch Hint Table (PHT)**。\n  3. **Runtime LMHint Hardware**：片上采用类似 TLB 结构的轻量 **Prefetch Hint Buffer** 缓存 PHT，按离线提示直接选择与过滤底层预取器组合，消除在线试错收敛延迟。在 SPEC 2017 基准测试上较最优单预取器提升 **+9.8% IPC**，较既有 Ensemble 提升 **+18.9% IPC**。",
-            table: {
-              caption: "Lecture 19 现代内存系统演进对照",
-              headers: ["系统 / 论文", "核心技术瓶颈", "OS 原理映射与机制突破"],
-              rows: [
-                ["**Infiniswap** (NSDI'17)", "单机 DRAM 容量刚性受限", "保留 OS 透明分页抽象，将冷页换出至远端内存"],
-                ["**AIFM** (OSDI'20)", "OS 分页语义鸿沟与高内核缺页/轮询开销", "用户态对象级换出 + `DerefScope` + 无停顿驱逐 + Remote Agent"],
-                ["**PagedAttention** (SOSP'23)", "LLM KV Cache 连续预留分配仅 20–40% 利用率", "KV Block 分页 + Block Table + CoW 引用计数共享（浪费 $<4\\%$）"],
-                ["**PF-LLM** (ASPLOS'26)", "片上在线预取收敛慢且缺乏代码语义", "离线微调 0.5B LLM 生成 PHT + 运行时轻量提示缓存路由"]
-              ]
-            }
-          }
-        ]
-      },
-
       /* ==================== TOPIC 6: STORAGE & FILE SYSTEMS ==================== */
       {
         id: "3150-storage-fs",
         title: "期中后核心 IV · I/O、磁盘/SSD 与文件系统 (L20–L22)",
         subtitle: "PIO/DMA · HDD & SSD FTL · UNIX Inode/FFS · FAT/NTFS · Buffer Cache & Journaling",
-        priority: "must",
+        priority: "high",
         tags: ["必考", "文件系统"],
         weightHint: "极高 · 样卷 Q7 与 A4 理论基础",
         summary: "自底向上系统梳理存储软件栈：设备控制器与 DMA、机械硬盘时延建模与 SSD FTL 写放大、UNIX Inode/FFS 与 FAT/NTFS 磁盘布局、Buffer Cache 策略及崩溃一致性机制（fsck / CoW / Journaling）。",
@@ -1039,11 +1070,11 @@ if (!(omode & O_CREATE) && !(omode & O_NOFOLLOW)) {
       /* ==================== TOPIC 7: DISTRIBUTED SYSTEMS (L23-26) ==================== */
       {
         id: "3150-distributed-sync",
-        title: "期中后核心 V · 存储可靠性、分布式系统与数据处理 (L23–L26)",
+        title: "核心机制 V · 存储可靠性、分布式系统与数据处理 (L23–L24)",
         subtitle: "已同步 L23 (Reliability / RPC / NFS / E2E) 与 L24 (MapReduce / Spark RDD / 2PC / Paxos) · 覆盖样卷 Q8",
-        priority: "must",
+        priority: "high",
         tags: ["必考", "分布式"],
-        weightHint: "样卷 Q8 占 6% · L23–L24 已同步",
+        weightHint: "高频 · L23–L24 已同步（L25 论文课已排除，Week 15 停课）",
         summary: "已从 Blackboard 完整同步 **L23 (`lec23-reliability-and-distributed-systems.pdf`)** 与 **L24 (`lec24-internet-and-data-processing-systems.pdf`)**，覆盖存储崩溃一致性（Careful Ordering / CoW / Journaling）、RPC 与序列化、NFS 弱一致性、Internet 沙漏模型与端到端原则、MapReduce / Spark RDD 容错，以及两将军问题与 Two-Phase Commit (2PC)。L25（Modern FS 论文）与 L26（Dec 17 复习课）待发布后增量补充。",
         refs: [
           { label: "L23 Reliability & Distributed Systems (PDF)", path: "../data/CSC3150/bb/Lectures/lec23-reliability-and-distributed-systems.pdf" },
@@ -1073,10 +1104,10 @@ if (!(omode & O_CREATE) && !(omode & O_NOFOLLOW)) {
           },
           {
             id: "3150-dist-schedule-sync",
-            title: "后续讲义安排（L25 Modern FS 论文 & L26 Final Review）",
+            title: "已排除 / 停课说明（L25 Modern FS 论文不考 & Week 15 停课）",
             enTerm: "L25–L26 Schedule",
             importance: "optional",
-            explanation: "L23 与 L24 讲义已完成同步，剩余两讲排课如下：\n\n- **Lecture 25（Tue 12/15）· Modern Computer Systems: File System**：**Strata** (SOSP'17，跨介质 NVM/SSD/HDD 文件系统)、**Assise** (OSDI'20，利用客户端本地 NVM 提升分布式文件系统性能与可用性)、**Gemini** (SOSP'23，分布式训练内存检查点快速故障恢复)。\n- **Lecture 26（Thu 12/17）· Final Review**：期末总复习课，届时应确认机房考试题型、范围边界与允许携带的辅助材料。",
+            explanation: "12 月 14 日公告明确本周（Week 15）停课且 Modern Computer Systems 系列不纳入期末考核，以下两讲均不考：\n\n- **Lecture 25（Tue 12/15）· Modern Computer Systems: File System**：**Strata** (SOSP'17，跨介质 NVM/SSD/HDD 文件系统)、**Assise** (OSDI'20，利用客户端本地 NVM 提升分布式文件系统性能与可用性)、**Gemini** (SOSP'23，分布式训练内存检查点快速故障恢复)。\n- **Lecture 26（Thu 12/17）· Final Review**：期末总复习课，届时应确认机房考试题型、范围边界与允许携带的辅助材料。",
             refs: [
               { label: "Course Schedule (HTML)", path: "../data/CSC3150/site/schedule.html" }
             ]
@@ -1110,197 +1141,53 @@ if (!(omode & O_CREATE) && !(omode & O_NOFOLLOW)) {
         ]
       },
 
-      /* ==================== TOPIC 8: PRE-MIDTERM OS & POSIX C ==================== */
+      /* ==================== TOPIC 5: L19 MODERN MEMORY ==================== */
       {
-        id: "3150-posix-ipc",
-        title: "期中前高频 I · OS 概念、进程、FD、Pipe 与 Socket (L1–L6 + Code/)",
-        subtitle: "Dual Mode · fork/exec/wait · Signals · High/Low File I/O · Pipes & TCP Sockets",
-        priority: "high",
-        tags: ["高频", "回顾", "C/系统编程"],
-        weightHint: "样卷 Q1 (10%) + Q2 (8%) + 机考 C 编程基础",
-        summary: "系统梳理操作系统基本抽象与 POSIX C 系统编程接口，聚焦 `fork()` 缓冲与 FD 共享边界、Pthreads 指针参数语义、管道端关闭规范以及并发 TCP Socket 服务端流程。",
+        id: "3150-modern-memory",
+        title: "已排除（12/14 公告不考）· 现代系统内存管理 (L19 Modern Computer Systems)",
+        subtitle: "AIFM (OSDI'20) · PagedAttention / vLLM (SOSP'23) · PF-LLM (ASPLOS'26 Best Paper)",
+        priority: "must",
+        tags: ["必考", "内存", "前沿系统"],
+        weightHint: "高频概念题 · 严格对照 lec19-modern-memory.pdf",
+        summary: "Lecture 19 阐述内存管理如何从被动、透明的单机 OS 分页演进为主动、语义感知与负载感知的内存调度，涵盖远端内存（Infiniswap / AIFM）、LLM 推理 KV Cache 分页（PagedAttention）及离线 LLM 辅助硬件预取（PF-LLM）。",
         refs: [
-          { label: "L2 Four OS Concepts", path: "../data/CSC3150/bb/Lectures/lec02-concepts(1).pdf" },
-          { label: "L3 Threads & Processes", path: "../data/CSC3150/bb/Lectures/lec03-thread-process(1).pdf" },
-          { label: "L4 Process API", path: "../data/CSC3150/bb/Lectures/lec04-process.pdf" },
-          { label: "L5 Files & Buffering", path: "../data/CSC3150/bb/Lectures/lec05-files.pdf" },
-          { label: "L6 Sockets & Pipes", path: "../data/CSC3150/bb/Lectures/lec06-sockets-pipes.pdf" }
+          { label: "L19 Modern Computer Systems: Memory", path: "../data/CSC3150/bb/Lectures/lec19-modern-memory.pdf" }
         ],
         concepts: [
           {
-            id: "3150-concepts-dualmode",
-            title: "OS 三项核心职责、四大基本抽象与三类模式切换",
-            enTerm: "Four Concepts & Mode Transfer",
+            id: "3150-modmem-aifm",
+            title: "远端内存与语义鸿沟：Infiniswap 与 AIFM (OSDI'20)",
+            enTerm: "Far Memory & AIFM",
             importance: "core",
-            explanation: "- **OS 三项核心职责（L2）**：资源仲裁与保护隔离（Referee）、硬件虚拟化抽象（Illusionist）以及文件系统与网络等公共系统服务（Glue）。\n- **四大基本概念**：**Thread**（活跃并发执行上下文）、**Address Space**（被动内存保护域）、**Process**（受保护地址空间与 $\\ge 1$ 线程的组合）、**Dual Mode**（硬件特权级隔离机制）。\n- **三类非程序化控制转移（均经硬件查询 Interrupt Vector 表原子切换特权级并跳转至内核入口）**：\n  1. **Syscall（系统调用）**：用户进程主动将调用号与参数置入寄存器并执行 trap 指令请求内核服务。\n  2. **Interrupt（中断）**：**外部异步**硬件事件（时钟、网卡、磁盘 I/O 完成），与当前正在执行的指令无直接因果关系。\n  3. **Trap / Exception（陷阱与异常）**：**内部同步**事件（缺页、越界、除零、非法指令），由当前指令执行直接触发。",
+            explanation: "**问题背景**：单机物理内存具有硬容量上限，按峰值配置内存成本极高。**远端内存 (Far Memory)** 借助高速网络（如 RDMA / 25GbE）借用集群内其他节点的空闲 DRAM。\n\n- **传统分页式远端内存（Infiniswap NSDI'17 / Fastswap EuroSys'20）的两类性能瓶颈**：\n  1. **语义鸿沟 (Semantic Gap)**：以 4 KB 页为换出粒度引发严重读写放大（应用仅访问小对象却需搬运整页）；且内核不了解应用数据结构（如链表或哈希表的逻辑遍历模式），难以有效预取。\n  2. **高内核处理开销 (High Kernel Overheads)**：每次缺页陷入内核 Page Fault Handler（约 $8\\,\\mu\\text{s}$）并伴随内核态网络轮询等待（约 $6\\,\\mu\\text{s}$），持续占用 CPU 周期；在本地内存比例降至 25% 时造成约 70% 性能损失。\n- **AIFM（Application-Integrated Far Memory）四项核心机制**：在**用户态运行时**按**对象粒度**管理本地与远端内存，兼顾接近手工 RDMA 的性能与编程透明性：\n  1. **Remoteable Data Structure Library**：提供 Array / List / HashTable 等容器与 `DerefScope`（在作用域内固定对象防止被驱逐）及 `don't cache` 提示，直接捕获应用语义并实现对象级预取。\n  2. **Userspace Runtime（基于 Shenango）**：访问远端对象时在用户态执行轻量线程 `Yield`，避免内核缺页陷入与忙等轮询。\n  3. **Pauseless Evacuator**：后台无停顿驱逐冷对象并压实本地内存空间。\n  4. **Remote Agent**：将轻量数据操作（如对象拷贝与过滤）下推至远端节点执行，缓解网络带宽低于本地 DRAM 带宽的约束。端到端吞吐较 Fastswap 提升 **13×**。",
             pitfalls: [
-              "**区分并发 (Concurrency) 与并行 (Parallelism)**：单核多线程通过时间片交替推进属于并发（同一时段处理多任务）；多核在同一物理时刻同时执行多条指令流才属于并行。"
+              "**区分 AIFM 与内核 Swap 机制**：AIFM 不依赖 OS 缺页异常，也不按 4 KB 页粒度换出；它通过 `DerefScope` 固定对象并由用户态指针检测与协程切换隐藏网络往返延迟。"
             ]
           },
           {
-            id: "3150-fork-exec-signal",
-            title: "POSIX 进程管理（`fork`/`exec`/`wait`/`sigaction`）与 Shell 执行模式",
-            enTerm: "fork / exec / wait / Signals",
+            id: "3150-modmem-pagedattn",
+            title: "面向 LLM 推理的 KV Cache 分页：vLLM / PagedAttention (SOSP'23)",
+            enTerm: "PagedAttention & KV Cache Paging",
             importance: "core",
-            explanation: "**设计机理**：UNIX 将进程创建（`fork`）与程序映像加载（`exec`）拆分为两个独立系统调用，使父进程得以在 `fork()` 返回之后、`exec()` 执行之前，在子进程上下文中通过编程方式调整运行环境（例如调用 `dup2` 重定向标准输入输出、关闭无用 FD、设置环境变量）。\n\n- **标准 Shell 执行流程**：`pid = fork(); if (pid == 0) { execv(...); perror(...); exit(1); } else { wait(&status); }`。`exec` 成功加载新映像后不会返回，因此执行至下一语句仅发生在加载失败时。\n- **信号机制 (Signals)**：通过 `sigaction()` 注册自定义信号处理函数；但 **`SIGKILL` 与 `SIGSTOP` 不可被进程捕获、阻塞或忽略**，以保证内核与管理员始终具备强制终止或挂起失控进程的能力。",
-            code: {
-              lang: "c",
-              title: "管道结合 fork、dup2 与 exec 重定向标准模式（`lec04` 与 `lec06`）",
-              content: String.raw`int pfd[2];
-pipe(pfd);                     // pfd[0] 读端, pfd[1] 写端
-pid_t pid = fork();
-if (pid == 0) {
-  close(pfd[1]);               // 子进程不写入，先关闭写端
-  dup2(pfd[0], STDIN_FILENO);  // 将管道读端重定向至标准输入
-  close(pfd[0]);
-  char *args[] = {"wc", "-l", NULL};
-  execvp("wc", args);
-  perror("execvp");
-  exit(1);
-} else {
-  close(pfd[0]);               // 父进程不读取，先关闭读端
-  write(pfd[1], "hello\n", 6);
-  close(pfd[1]);               // 关闭写端后子进程 read() 方可收到 EOF(0)
-  waitpid(pid, NULL, 0);
-}`
-            },
-            refs: [
-              { label: "lec04 C Demos (ZIP)", path: "../data/CSC3150/bb/Code/lec04.zip" }
+            explanation: "**问题背景**：自回归 LLM 每生成 1 个新 token 都需缓存历史所有层的 Key/Value 向量（**KV Cache**），其显存占用规模大且随生成长度动态增长。\n\n- **传统连续分配系统的显存浪费（分段式连续预分配局限）**：因无法提前确定最终生成长度，传统推理框架按最大可能长度连续预分配显存，产生三类浪费——**内部碎片**（实际输出短于预留上限）、**预留浪费 (Reservation)**（为同一请求后续可能生成的 token 提前占用但当前未使用的槽位）、**外部碎片**（不同长度请求释放后留下的非连续空洞），实测仅 **20–40%** 的 KV 显存用于存储有效 token 状态。\n- **PagedAttention 架构设计**：将非连续固定块分页机制应用于 GPU KV Cache 管理：\n  - 将每个请求的逻辑 KV 序列切分为等长 **KV Block**（例如每块存 4 个 token），物理显存无需连续。\n  - 为每个请求维护 **Block Table**（逻辑块号 → 物理块号映射），定制 Attention GPU Kernel 跨越非连续物理块读取数据。\n  - **定量收益**：外部碎片降至 **0**，内部碎片严格限定在每序列末尾不足 1 个 block 内（总浪费 **$< 4\\%$**，有效显存利用率提升 **3–5×**，显著扩大并发 Batch Size 与系统吞吐）。\n- **基于引用计数与写时复制（Copy-on-Write）的多序列共享**：在 **Parallel Sampling** 与 **Beam Search** 中，多个解码分支共享相同 Prompt 对应的物理 KV Block，并为每个物理块维护**引用计数 (Reference Count)**；当某分支写入新 token 修改共享块（`refcount > 1`）时触发 **Copy-on-Write**，仅复制该单个物理块。",
+            pitfalls: [
+              "**PagedAttention 的设计权衡（L19 Slide 98）**：Block Size 选取对带宽利用率与碎片率影响显著；增加了 GPU Kernel 实现复杂度与 Block Table 间接寻址开销；在极短序列负载下收益相对有限。"
             ]
           },
           {
-            id: "3150-fd-pipe-socket",
-            title: "FD 别名共享、`stdio` 缓冲边界与 TCP Socket 通信选型",
-            enTerm: "FD Aliasing, Pipes & Sockets",
-            importance: "core",
-            explanation: "- **内核三级映射结构**：每个进程持有独立的 **File Descriptor Table**（默认 `0=stdin, 1=stdout, 2=stderr`）→ 指向内核全局 **Open File Description**（维护读写偏移 `offset`、打开标志与引用计数）→ 指向底层 **Inode / Pipe / Socket**。\n- **`fork()` 后的 FD 别名共享 (Aliasing)**：子进程复制父进程 FD 表项，二者指向**同一个 Open File Description**。因此父进程执行 `read(3, buf, 100)` 将 `offset` 推进至 100 后，子进程继续 `read(3, ...)` 将从偏移 100 开始读取；任一方 `close(3)` 仅递减引用计数，直至引用计数归零才销毁该内核对象。\n- **TCP Socket 服务端标准建立流程（`lec06-socket-server.c`）**：`getaddrinfo(NULL, port, AI_PASSIVE)` → `socket()` → `setsockopt(SO_REUSEADDR)` → `bind()` → `listen()` → 循环 `conn = accept()`。若采用多进程隔离并发（`fork`），子进程须关闭监听 `server_socket`、父进程须关闭已连接 `conn_socket`；高并发服务常采用固定规模线程池以避免无界创建线程导致调度与内存开销剧增。同时需设置 `signal(SIGPIPE, SIG_IGN)` 避免向已关闭连接写入触发进程终止，并在循环中处理 `write()` 的部分写（partial write）。",
+            id: "3150-modmem-pfllm",
+            title: "离线 LLM 辅助硬件预取：PF-LLM (ASPLOS'26 Best Paper)",
+            enTerm: "PF-LLM Hardware Prefetching",
+            importance: "high",
+            explanation: "**问题背景**：硬件预取是提升单核 IPC 与扩展宽发射处理器的关键手段（面积效益高于单纯增大末级缓存 LLC）。既有片上硬件预取器（Stride / Stream / Spatial / Temporal / Pointer Chaser 及 Ensemble 组合）均依赖在线学习，存在三类设计瓶颈：**启发式表收敛慢且易抖动、片上逻辑与存储预算严格受限、缺乏源代码与汇编上下文语义**。\n\n- **PF-LLM 架构（离线推理 + 极简在线硬件）**：\n  1. **Offline Training**：在 ChampSim 模拟器上穷举各 Load 指令 PC 的预取策略组合，以最低 AMAT 标注真值标签（**Prefetcher Selection**、**Prefetch Degree**、**Demand Request Filter**），微调轻量模型 `Qwen-2.5-Coder-0.5B-Instruct` 学习每条 load 指令前后各 128 行汇编上下文。\n  2. **Compile-time Inference**：编译期反汇编目标二进制，对每条 load 指令执行一次离线推理，生成按 PC 索引的 **Prefetch Hint Table (PHT)**。\n  3. **Runtime LMHint Hardware**：片上采用类似 TLB 结构的轻量 **Prefetch Hint Buffer** 缓存 PHT，按离线提示直接选择与过滤底层预取器组合，消除在线试错收敛延迟。在 SPEC 2017 基准测试上较最优单预取器提升 **+9.8% IPC**，较既有 Ensemble 提升 **+18.9% IPC**。",
             table: {
-              caption: "UNIX 通信机制选型对照表（L6 Slide 60）",
-              headers: ["通信范围", "推荐机制", "机制特点"],
+              caption: "Lecture 19 现代内存系统演进对照",
+              headers: ["系统 / 论文", "核心技术瓶颈", "OS 原理映射与机制突破"],
               rows: [
-                ["同一线程内", "Function calls", "无内核切换开销"],
-                ["同进程跨线程", "Shared memory（堆与全局变量）", "共享虚拟地址空间，需配合互斥锁或条件变量同步"],
-                ["父子进程间", "**Pipe（匿名管道）**", "Fork-native 单向字节流队列，无需文件系统命名"],
-                ["同机无关进程", "**UNIX Domain Socket** / 命名共享内存 / 文件", "借助全局命名空间建立连接，无需共同祖先进程"],
-                ["跨机器进程", "**TCP/UDP Socket**", "以五元组 `(srcIP, dstIP, srcPort, dstPort, proto)` 标识双向连接"]
-              ]
-            },
-            pitfalls: [
-              "**`lec05-fd.c` 与 `lec05-fd2.c` 缓冲与 FD 分配边界**：标准库 `printf` 在用户态维护缓冲（连接终端时默认行缓冲，重定向至普通文件时默认全缓冲）。若在 `fork()` 前写入不含 `\\n` 的输出且未调用 `fflush(stdout)`，用户态缓冲会被复制至子进程导致重复输出；此外，执行 `close(STDOUT_FILENO)` 后紧接 `open(\"/dev/tty\", O_WRONLY)` 将按「分配最小可用整数 FD」规则重新获得 `fd = 1`。"
-            ],
-            refs: [
-              { label: "lec05-fd C Demos (ZIP)", path: "../data/CSC3150/bb/Code/lec05.zip" },
-              { label: "lec06 Pipe & Socket Demos (ZIP)", path: "../data/CSC3150/bb/Code/lec06.zip" }
-            ]
-          }
-        ]
-      },
-
-      /* ==================== TOPIC 9: SYNC & DEADLOCK ==================== */
-      {
-        id: "3150-sync-deadlock",
-        title: "期中前高频 II · 并发同步原语与死锁 (L7–L10, L13)",
-        subtitle: "Lock Implementation (T&S / CAS / futex) · Semaphores · Mesa Monitors · Deadlock & Banker's",
-        priority: "high",
-        tags: ["高频", "回顾", "同步", "死锁"],
-        weightHint: "极高 · 样卷 Q3 (16%) + Q5 (12%)",
-        summary: "由底层硬件原子指令出发，系统推导内核锁实现、信号量、Mesa 管程语义、死锁检测与避免（银行家算法）以及优先级反转机制。",
-        refs: [
-          { label: "L7 Concurrency 1", path: "../data/CSC3150/bb/Lectures/lec07-concurrency1.pdf" },
-          { label: "L8 Lock Impl & Semaphores", path: "../data/CSC3150/bb/Lectures/lec08-concurrency2.pdf" },
-          { label: "L9 Semaphores & Monitors", path: "../data/CSC3150/bb/Lectures/lec09-concurrency3(1).pdf" },
-          { label: "L10 Modern Systems: Concurrency", path: "../data/CSC3150/bb/Lectures/lec10-modern-currency(1).pdf" },
-          { label: "L13 Real-Time & Deadlocks", path: "../data/CSC3150/bb/Lectures/lec13-scheduling3.pdf" }
-        ],
-        concepts: [
-          {
-            id: "3150-locks-impl",
-            title: "锁的底层实现演进：关中断、原子 RMW、Test&Test&Set 与 Linux `futex`",
-            enTerm: "Lock Implementation & futex",
-            importance: "core",
-            explanation: "**背景**：纯软件 Peterson 算法（Too Much Milk #3）依赖顺序一致性模型、难以扩展至 $N$ 线程且存在忙等开销。真实操作系统按硬件能力分层构建锁原语：\n\n- **实现 1：关中断（仅限单核内核态）**：不可在整个临界区期间长期关中断（否则会阻塞时钟与外设中断且易因死循环锁死系统），仅在操作锁标志与等待队列的极短代码段内关闭中断。**关键不变量**：线程阻塞进入 `sleep()` 前不得提前重开中断（否则在切出前到达的唤醒信号将丢失，即 **Missed Wakeup**），必须保持关中断进入调度器，交由**下一个被调度运行的线程负责重新开启中断**（系统常驻 idle 线程确保总有可运行目标）。\n- **实现 2：硬件原子 Read-Modify-Write（支持多核）**：如 `test&set`、`swap` 与 `compare&swap (CAS)`（CAS 可用于构造无锁数据结构）。\n  - 朴素自旋锁 `while (test&set(&lock));` 在每次迭代均执行原子写操作，引发多核间频繁的缓存行失效与总线流量（Cache Coherency Traffic）；优化为 **Test-and-Test-and-Set (`do { while(val); } while(test&set(&val));`)**，等锁核心先在本地缓存只读自旋，待锁释放导致缓存行失效后再发起原子写竞争。\n- **实现 3：阻塞睡眠锁与 Linux `futex`**：内核中以短自旋 `guard` 保护锁等待队列；用户态通过 Linux `futex(uaddr, FUTEX_WAIT/WAKE, val)` 实现快速路径与慢速路径分离——无竞争时纯用户态原子操作完成加解锁（零内核切换），仅在发生竞争时调用 `FUTEX_WAIT` 在内核内原子检查 `*uaddr == val` 后入睡，消除 Missed Wakeup。",
-            pitfalls: [
-              "**单核系统中的自旋锁低效性**：单核上等待线程空转持续占用 CPU 时间片，反而推迟持锁线程获得调度以释放锁；自旋锁仅适用于多核短临界区或硬件中断上下文。"
-            ]
-          },
-          {
-            id: "3150-sem-monitor",
-            title: "信号量、Mesa 与 Hoare 管程及 L10 现代系统并发",
-            enTerm: "Semaphores & Mesa Monitors",
-            importance: "core",
-            explanation: "- **信号量 (Semaphore)**：由非负整数计数器与两项原子操作 **`P()` / `Down()` / `sem_wait()`**（等待计数器 $> 0$ 后减 1）及 **`V()` / `Up()` / `sem_post()`**（计数器加 1 并唤醒等待线程）构成。初值 1 可作二值互斥锁，初值 0 可作事件调度约束（如 `ThreadJoin`）。其主要局限在于将互斥与调度混用，调换 `P()` 次序极易引发死锁。\n- **管程 (Monitor) = 1 把 Lock + 0 或多个 Condition Variable**：将互斥保护与条件等待彻底分离。`cond_wait(&cv, &lock)` 必须在已持有 `lock` 时调用，其内部**原子地释放锁并将调用线程置入等待队列**，待被唤醒且重新获取 `lock` 后才返回。\n- **Mesa 语义与 Hoare 语义**：\n  - **Hoare 语义**：`signal()` 立即将锁与 CPU 控制权移交被唤醒线程，唤醒条件在恢复执行瞬间必仍成立，因此可用 `if`（极少在工程 OS 中采用）。\n  - **Mesa 语义（POSIX Pthreads / Java / 主流操作系统）**：`signal()` 仅将等待线程移入就绪队列，发信号线程继续持锁执行。待被唤醒线程重新获得锁时，共享条件可能已被其他先获取锁的线程改变（或发生虚假唤醒 Spurious Wakeup），因此**必须始终使用 `while (!cond) cond_wait(&cv, &lock);` 循环重检**（此结构并非忙等，每次条件不满足即立即释放锁并再次阻塞）。\n- **L10 现代 AI 系统并发要点**：`PipeDream` (SOSP'19，DNN 流水线并行结合权重版本化以减少流水线气泡)、`Orca` (NSDI'22，LLM 推理迭代级连续批处理 Iteration-level Continuous Batching)、`DistServe` (OSDI'24，解耦 Prefill 与 Decode 阶段消除干扰以提升 Goodput)。",
-            pitfalls: [
-              "**错误分支遗漏解锁**：C 语言中缺少作用域析构机制，函数内所有提前 `return` 的错误路径均须配对释放已持有的全部锁，否则会引发后续线程永久阻塞（C++ 可用 `std::lock_guard`，Python 可用 `with lock:`）。"
-            ]
-          },
-          {
-            id: "3150-deadlock-all",
-            title: "死锁四大条件、检测/预防/避免（银行家算法）与优先级反转",
-            enTerm: "Deadlock, Banker's & Priority Inversion",
-            importance: "core",
-            explanation: "- **死锁与饥饿的逻辑关系**：死锁必然伴随饥饿，但饥饿未必是死锁（饥饿进程在调度变化后仍有机会推进，死锁集合在无外部干预时永久无法推进）。\n- **死锁四大必要条件**：(1) **Mutual Exclusion（互斥）**、(2) **Hold and Wait（占有且等待）**、(3) **No Preemption（不可抢占）**、(4) **Circular Wait（循环等待）**。\n- **资源分配图 (RAG) 判定规则**：无环必无死锁；存在有向环时，若涉及资源均为**单实例**则环路是死锁的**充要条件**，若存在**多实例**资源则环路仅为必要非充分条件，须运行多实例死锁检测算法确认。\n- **死锁检测与银行家算法 (Banker's Algorithm) 对比**：\n  - **死锁检测**：基于当前已提交的请求矩阵，迭代查找满足 **`Request[i] <= Avail`** 的进程并回收其 `Alloc[i]`；迭代终止后仍留存于 `UNFINISHED` 集合中的进程构成死锁集。\n  - **银行家算法（死锁避免）**：要求各进程预先声明最大资源需求 `Max`；对新请求先进行试探性模拟分配，再检验是否存在安全序列使所有进程依次满足 **`Need[i] = Max[i] - Alloc[i] <= Avail`** 并释放 `Alloc[i]`。若存在安全序列则系统处于 **Safe State**（批准分配），否则处于 **Unsafe State**（拒绝或推迟请求；注意 Unsafe 状态不等于已死锁，而是无法排除未来进入死锁的路径）。\n- **四类应对策略**：(1) **Prevention** 静态破坏四条件之一（工程上最常用：**全局固定加锁全序**破坏循环等待，或一次性原子申请全部资源破坏占有且等待）；(2) **Avoidance**（银行家算法）；(3) **Detection & Recovery**（终止进程或抢占回滚）；(4) **Ostrich Policy**（忽略处理，交由用户或管理员外部介入）。\n- **优先级反转 (Priority Inversion) 与火星探路者号案例**：高优先级线程 H 等待低优先级线程 L 持有的锁，而中优先级线程 M 持续抢占 L，导致 L 无法完成临界区、H 无限期延迟（火星探路者号 VxWorks 因此触发看门狗复位）。**解决方案**：**Priority Inheritance / Donation（优先级继承）**——当高优先级线程阻塞于某锁时，当前持锁线程 L 临时继承 H 的优先级以尽快退出临界区并释放锁。",
-            formulas: [
-              {
-                label: "死锁检测与银行家安全性判定核心不等式",
-                latex: String.raw`\text{Detection: } \text{Request}_i \le \text{Avail} \qquad\text{vs.}\qquad \text{Banker's (Avoidance): } \text{Max}_i - \text{Alloc}_i \le \text{Avail}`,
-                note: "两算法的不动点迭代结构一致，核心差异在于判定式使用当前请求 `Request` 还是剩余最大需求 `Need = Max - Alloc`。"
-              }
-            ]
-          }
-        ]
-      },
-
-      /* ==================== TOPIC 10: CPU SCHEDULING ==================== */
-      {
-        id: "3150-scheduling",
-        title: "期中前高频 III · CPU 调度算法、公平共享与实时调度 (L11–L14)",
-        subtitle: "FCFS · RR · SJF/SRTF · MLFQ · Max-Min / Lottery / WFQ / EEVDF · EDF",
-        priority: "review",
-        tags: ["回顾", "调度"],
-        weightHint: "样卷 Q4 (16%) + P2 调度理论基础",
-        summary: "系统梳理调度指标权衡（响应时间、吞吐量与公平性）、经典调度策略、比例共享家族（Max-Min / Lottery / WFQ / Linux EEVDF）与硬实时 EDF 可行性充要条件。",
-        refs: [
-          { label: "L11 Scheduling Concepts & Classic", path: "../data/CSC3150/bb/Lectures/lec11-scheduling1.pdf" },
-          { label: "L12 MLFQ, Fair Sharing & EEVDF", path: "../data/CSC3150/bb/Lectures/lec12-scheduling2.pdf" },
-          { label: "L13 Real-Time & Deadlocks", path: "../data/CSC3150/bb/Lectures/lec13-scheduling3.pdf" },
-          { label: "L14 Modern Systems: Scheduling", path: "../data/CSC3150/bb/Lectures/lec14-modern-scheduling.pdf" }
-        ],
-        concepts: [
-          {
-            id: "3150-sched-classic",
-            title: "核心指标与经典策略（FCFS / RR / SJF / SRTF）",
-            enTerm: "FCFS, RR, SJF & SRTF",
-            importance: "core",
-            explanation: "- **三大基础指标**：$\\text{Turnaround} = T_{\\text{finish}} - T_{\\text{arrive}}$；$\\text{Response} = T_{\\text{first\\_run}} - T_{\\text{arrive}}$；$\\text{Waiting} = \\text{Turnaround} - T_{\\text{CPU}} - T_{\\text{I/O}}$。\n- **FCFS / FIFO**：非抢占，无额外上下文切换开销且吞吐率高，但存在**护航效应 (Convoy Effect)**（短任务排在长计算任务之后导致平均响应时间恶化）。\n- **Round Robin (RR)**：按固定时间片 $q$ 轮转（典型值 10–100 ms，上下文切换约 0.1–1 ms）。当 $q \\to \\infty$ 时退化为 FCFS；当 $q$ 过小时上下文切换开销主导执行时间，系统吞吐量显著下降。**边界性质**：当 $n$ 个作业长度相等时，RR 的平均完工时间远劣于 FCFS（例如 10 个 100s 作业，FCFS 平均完工 550s，而 RR 在 $q=1$ 下全部集中于 991–1000s 区间内完成）。\n- **SJF / SRTF（抢占式最短剩余时间优先）**：在最小化平均完工与响应时间上具有理论最优性，且能使 I/O 密集型作业迅速发起磁盘请求以保持高设备利用率；但要求预知突发长度（工程上可用**指数加权移动平均** $\\tau_n = \\alpha t_{n-1} + (1-\\alpha)\\tau_{n-1}$ 预测），且持续到达的短作业会导致长作业**饥饿**。",
-            formulas: [
-              {
-                label: "CPU 突发长度指数平均预测与 RR 单轮最大等待界",
-                latex: String.raw`\tau_n = \alpha t_{n-1} + (1-\alpha)\tau_{n-1}\ (0<\alpha<1),\qquad \text{RR max wait per turn} \le (n-1)q`,
-                note: "多核调度重视 **Affinity Scheduling（亲和性调度）**，优先将线程重新调度至原运行核心以复用其私有 L1/L2 缓存与分支预测器状态。"
-              }
-            ]
-          },
-          {
-            id: "3150-sched-mlfq-fair",
-            title: "MLFQ、公平共享（Max-Min / Lottery / WFQ / EEVDF）与实时 EDF",
-            enTerm: "MLFQ, Fair Sharing, EEVDF & EDF",
-            importance: "core",
-            explanation: "- **MLFQ**：结合多优先级队列与执行时间反馈降级，在未知未来突发长度条件下自动区分交互式与计算密集型任务以近似 SRTF。防止睡眠规避降级与饥饿的具体实现详见 Project 2（跨睡眠累计 `used` 预算与周期性优先级提升）。\n- **Max-Min Fairness（最大最小公平）**：将总容量 $C$ 均分给 $n$ 个任务得初步份额 $f = C/n$；需求小于 $f$ 的任务按需满足，剩余容量递归均分给未满足任务直至分配完毕（加权形式满足 $\\sum \\min(r_i, f \\cdot w_i) = C$）。\n- **Lottery Scheduling（彩票调度）**：按权重分配彩票并以随机抽签选取运行任务，调度复杂度 $O(1)$ 且无饥饿，但短时间窗口内存在统计方差（服务偏差界为 $O(\\sqrt{n})\\cdot q$）。\n- **WFQ / GPS 与 Linux EEVDF**：在理想流体模型 (GPS) 中，系统虚拟时间增速为 $\\partial V(t)/\\partial t = C/N(t)$，第 $k+1$ 次请求虚拟完成时间为 $F_i^{k+1} = \\max(V(a_i^{k+1}), F_i^k) + L_i^{k+1}/w_i$。经典 WFQ 的最坏服务滞后（Lag）达 $O(n)\\cdot q$；**EEVDF（Earliest Eligible Virtual Deadline First，现代 Linux 默认调度器）** 仅从**已具资格 (Eligible，满足虚拟起始时间 $\\le V(t)$)** 的任务中选取最早虚拟截止时间者，将 Lag 严格控制在 **$O(1)\\cdot q$**（与并发任务数 $n$ 无关）。\n- **硬实时调度 EDF (Earliest Deadline First)**：动态优先调度绝对截止时间最早的任务，在单核抢占式模型下达到理论最优利用率界。\n- **L14 现代集群调度要点**：`Firmament` (OSDI'16，基于最小费用流实现万级节点集中式调度)、`Gandiva` (OSDI'18，利用深度学习迭代周期特征实现细粒度时分复用与迁移)、`Synergy` (OSDI'22，打破按 GPU 等比绑定 CPU 与内存的多资源联合调度)。",
-            formulas: [
-              {
-                label: "WFQ 虚拟时间与硬实时 EDF 可行性充要条件",
-                latex: String.raw`\frac{\partial V(t)}{\partial t} = \frac{C}{N(t)},\qquad \text{EDF Feasible} \iff \sum_{i=1}^{n} \frac{C_i}{D_i} \le 1`,
-                note: "依据排队论，当系统利用率逼近 100% 时响应时间进入非线性上升区间（Knee of Curve），此时仅依赖调整调度算法无法有效降低延迟，需扩展硬件容量。"
-              }
-            ],
-            table: {
-              caption: "比例共享调度算法对比（L12 Slide 63）",
-              headers: ["调度器", "截止时间偏差", "与流体模型 Lag", "调度复杂度"],
-              rows: [
-                ["**WFQ / Fair Queueing**", "$q$", "$O(n) \\cdot q$", "$O(\\log n)$"],
-                ["**EEVDF (Linux 默认)**", "$q$", "**$O(1) \\cdot q$**（与 $n$ 无关）", "$O(\\log n)$"],
-                ["**Lottery Scheduling**", "$O(\\sqrt{n}) \\cdot q$", "$O(\\sqrt{n}) \\cdot q$", "$O(1)$"],
-                ["**Round Robin**", "$q$", "$O(n) \\cdot q$", "$O(n)$"]
+                ["**Infiniswap** (NSDI'17)", "单机 DRAM 容量刚性受限", "保留 OS 透明分页抽象，将冷页换出至远端内存"],
+                ["**AIFM** (OSDI'20)", "OS 分页语义鸿沟与高内核缺页/轮询开销", "用户态对象级换出 + `DerefScope` + 无停顿驱逐 + Remote Agent"],
+                ["**PagedAttention** (SOSP'23)", "LLM KV Cache 连续预留分配仅 20–40% 利用率", "KV Block 分页 + Block Table + CoW 引用计数共享（浪费 $<4\\%$）"],
+                ["**PF-LLM** (ASPLOS'26)", "片上在线预取收敛慢且缺乏代码语义", "离线微调 0.5B LLM 生成 PHT + 运行时轻量提示缓存路由"]
               ]
             }
           }
@@ -1879,9 +1766,9 @@ printf("World\n");`
     ],
 
     cheatSheet: {
-      title: "CSC3150 操作系统 · 双面 A4 考试速查表（含 Project 1–4 代码模板）",
+      title: "CSC3150 考前脱机背诵速查表（12/15 公告：考场严禁携带任何 Cheat Sheet）",
       subtitle: "覆盖 4 项实验与 xv6 内核代码模板 · VM/TLB/EAT · 页面置换 · Inode/FAT/Journaling · NFS/2PC · POSIX/同步/死锁/调度",
-      printTip: "可使用「A4 紧凑双栏打印」输出：若考前公告允许携带 1 张双面 A4 手写笔记（参考 2026 春季样卷），本页可作为结构化抄写蓝图；机考前重点核对第一节实验约束与内核模板。",
+      printTip: "重要提示：12/15 公告已明确考场严禁携带任何手写或打印 Cheat Sheet 及电子设备。本页仅用于考前脱机背诵 P1–P4 约束、POSIX/Pthreads API 签名与 xv6 关键代码模板。",
       sections: [
         {
           title: "1. Project 1–4 与 xv6 机考核心 API 及关键约束",

@@ -45,15 +45,15 @@
       isoStart: "2026-12-21T08:30:00+08:00",
       duration: "2h",
       venue: "Teaching Complex C503 · Seat 02",
-      format: "机房上机考试（教学大纲规定）",
-      aids: "期末参考材料细则待公告（参考期中与春季样卷：1 张双面手写 A4 笔记、非编程计算器）",
+      format: "闭卷上机编程考试（以编程题为主，Dec 14 公告确认）",
+      aids: "严禁携带任何 Cheat Sheet（手写/打印均不允许）及个人电子设备（Dec 15 公告确认）",
       weight: "Final 30% · 4 Projects 50% · Midterm 20%",
-      scopeSummary: "重点覆盖内存管理 (L15–L19) 与文件系统/分布式系统 (L20–L25)，结合 Project 1–4 与 xv6 源码；L26 总复习 (Dec 17)、A4 截止 (Dec 20)",
+      scopeSummary: "以编程题为主：核心为 Project 1–4（Pthreads 并发 + xv6 调度/虚拟内存/文件系统）与 POSIX C / 同步原语；全部讲义在范围内，明确排除 Modern Computer Systems 系列（L19 & L25）",
       externalUrls: [
         { label: "Course Site", url: "https://yunmingxiao.github.io/courses/csc3150-26fall/" }
       ],
-      quickJump: { label: "实验与样卷解析", targetHash: "#course/CSC3150/sample-paper" },
-      ruleHighlight: "机房期末 (30%) · L26 总复习 (Dec 17) · Assignment 4 截止 Dec 20"
+      quickJump: { label: "Project 1–4 手写编程总览", targetHash: "#course/CSC3150/projects-lab" },
+      ruleHighlight: "闭卷机考编程（禁用任何 Cheat Sheet）· 排除 L19/L25 论文课 · 务必脱离 AI 独立复现 P1–P4"
     },
     CSC4010: {
       code: "CSC4010",
