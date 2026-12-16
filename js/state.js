@@ -66,15 +66,15 @@
       isoStart: "2026-12-22T18:30:00+08:00",
       duration: "2h",
       venue: "Teaching A Bldg 317 · Seat 07",
-      format: "笔试（具体考场要求以考前公告为准）",
-      aids: "参考期中政策：允许 1 页单面手写 A4 笔记，禁用电子设备；期末政策待公告确认",
-      weight: "Final 30% · 4 Quizzes（去最低分）40% · Midterm 30%",
+      format: "笔试 · 允许携带 1 张双面可印刷 A4 速查纸",
+      aids: "允许携带 1 张双面可印刷 A4 速查纸（double-sided printed A4 cheat paper），禁用电子设备",
+      weight: "Final 30% · 4 Quizzes（去最低分，已结束）40% · Midterm 30%",
       scopeSummary: "可计算性 (L1–9)、时间复杂度与 NP (L10–12)、电路与 Cook-Levin (L13–17)、空间复杂度 (L18–23)、随机验证与密码学 (L24–28)",
       externalUrls: [
         { label: "Course Site", url: "https://aditidudeja.github.io/courses/csc4010-f26/" }
       ],
-      quickJump: { label: "Quiz 4 专题复习", targetHash: "#course/CSC4010/quiz4" },
-      ruleHighlight: "Dec 15 Quiz 4 (19:00–19:20) · Dec 16 前归还已批改卷面 · 建议准备单面 A4 笔记"
+      quickJump: { label: "双面 A4 速查表", targetHash: "#course/CSC4010/cheatsheet" },
+      ruleHighlight: "允许 1 张双面可印刷 A4 速查纸 · Dec 16 前归还已批改卷面 · 30–40% 题目与作业高度一致"
     },
     CSC4120: {
       code: "CSC4120",

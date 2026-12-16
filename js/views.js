@@ -206,7 +206,7 @@
     var shortFormatMap = {
       CSC3120: "机房 Agda · 最高 70%",
       CSC3150: "机房期末 · 30%",
-      CSC4010: "纸笔闭卷 · 30%",
+      CSC4010: "双面可印 A4 · 30%",
       CSC4120: "严格闭卷 · 30% (≥20% 门槛)"
     };
 
@@ -319,25 +319,6 @@
       "<span>" + syncMeta + "</span>" +
       "</div>" +
       "</div>" +
-
-      // Composed Swiss-Editorial Quiz 4 Notice Bar
-      '<section class="notice-bar" data-course-accent="CSC4010">' +
-      '<div class="notice-bar-main">' +
-      '<div class="notice-meta">' +
-      "<span>CSC4010 · 近期测验提示</span>" +
-      "<span>—</span>" +
-      "<span>Tue Dec 15, 19:00–19:20</span>" +
-      "<span>—</span>" +
-      '<span data-countdown-iso="2026-12-15T19:00:00+08:00" data-countdown-dur="0.34">' + R.escapeHtml(q4Cd.label) + "</span>" +
-      "</div>" +
-      '<div class="notice-title">CSC4010 Quiz 4 专题复习（Tutorial 前 20 分钟 · Dec 10 公告已确认范围）</div>' +
-      '<div class="notice-desc">四次测验取较高三次共占总评 40%。官方公告确认 Quiz 4 范围为 <strong>Lectures 19–23（密码学之前）</strong>：Savitch 定理、对数空间归约与 NL-完备性（PS8）、亚对数空间与 2DFA/DFA/泵引理（PS9）；不含 L24 密码学部分。另须于 Dec 16 前归还已批改的 Midterm 与往期 Quizzes 原卷。</div>' +
-      "</div>" +
-      '<div class="notice-actions">' +
-      '<a class="btn btn-primary btn-sm" href="#course/CSC4010/quiz4">进入专题复习 ' + R.icon("external", "ui-icon-sm") + "</a>" +
-      '<a class="btn btn-sm" href="#course/CSC4010/quiz?tag=Quiz%204">Quiz 4 自测</a>' +
-      "</div>" +
-      "</section>" +
 
       '<div class="section-heading"><h2>课程考试与复习进度</h2><span class="muted">按考试日期排序 · 进度保存于本机</span></div>' +
       '<section class="exam-grid">' + examCardsHtml + "</section>" +

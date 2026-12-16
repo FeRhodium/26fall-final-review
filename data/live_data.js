@@ -67,9 +67,9 @@ window.LIVE_DATA = {
       "isoStart": "2026-12-22T18:30:00+08:00",
       "duration": "2 hours",
       "venue": "Teaching A Bldg 317 · Seat 07",
-      "format": "Proof-based / short-answer written exam (30–40% essentially identical to HW problems per syllabus; also Quiz 4 on Dec 15!)",
-      "aids": "Syllabus states closed-book (no cheat sheets/electronics); Midterm Oct 17 announcement allowed 1 A4 one-sided self-handwritten cheat sheet (no phone) — verify final policy when announced",
-      "weight": "30% (4 Quizzes drop lowest = 40% [Quiz 4 Dec 15], Midterm = 30%; A ≥ 85%, A- ≥ 80%)",
+      "format": "Proof-based / short-answer written exam (30–40% essentially identical to HW problems per syllabus; 1 double-sided printed A4 cheat paper allowed)",
+      "aids": "1 double-sided printed A4 cheat paper allowed (双面可印刷 A4 速查纸 1 张); no electronics/phone",
+      "weight": "30% (4 Quizzes drop lowest = 40% [completed], Midterm = 30%; A ≥ 85%, A- ≥ 80%)",
       "scopeSummary": "Computability (L1–L9), Time Complexity & P/NP (L10–L12), Circuits & Cook-Levin (L13–L17), Space Complexity / Savitch / Log & Sublog Space / DFA & 2DFA (L18–L24), Fine-Grained & Crypto Lower Bounds (L25–L28). Quiz 4 (Dec 15) targets post-Quiz-3 L19–L24+ (Savitch, L/NL-completeness PS8, Sublog Space & DFA/2DFA/Pumping Lemma PS9, Crypto).",
       "externalUrls": [
         {
