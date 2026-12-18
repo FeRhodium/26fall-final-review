@@ -70,7 +70,7 @@ window.LIVE_DATA = {
       "format": "Proof-based / short-answer written exam (30–40% essentially identical to HW problems per syllabus; 1 double-sided printed A4 cheat paper allowed)",
       "aids": "1 double-sided printed A4 cheat paper allowed (双面可印刷 A4 速查纸 1 张); no electronics/phone",
       "weight": "30% (4 Quizzes drop 2 [Dec 18 update: highest × 2 + 2nd highest × 1, no percentile grading] = 40%, Midterm = 30%; A ≥ 85%, A- ≥ 80%)",
-      "scopeSummary": "Lectures 1–27 ONLY (Lecture 28 explicitly EXCLUDED per Dec 18 announcement): Computability (L1–L9), Time Complexity & P/NP (L10–L12), Circuits & Cook-Levin (L13–L17), Space Complexity / Savitch / Log & Sublog Space / DFA & 2DFA (L18–L24), Crypto & Fine-Grained (L25–L27). Quiz 4 completed.",
+      "scopeSummary": "Lectures 1–27 ONLY (Lecture 28 explicitly EXCLUDED per Dec 18 announcement): Computability (L1–L9), Time Complexity & P/NP (L10–L12), Circuits & Cook-Levin (L13–L17), Space Complexity / Savitch / Log & Sublog Space / DFA & 2DFA (L18–L23), Crypto I–III (L24 Freivalds & Fingerprinting, L25 OTP & Shannon, L27 Fast Mod Exp & Diffie-Hellman) + L26 Full-Course Review. Quiz 4 completed.",
       "externalUrls": [
         {
           "label": "Course Website & Calendar",
@@ -3508,7 +3508,7 @@ window.LIVE_DATA = {
         ]
       },
       {
-        "group": "External Site — Lecture Slides (Base & Annotated, L1–L23+)",
+        "group": "External Site — Lecture Slides (Base & Annotated, L1–L28)",
         "source": "External Site (aditidudeja.github.io/courses/csc4010-f26)",
         "inFinalScope": true,
         "items": [
@@ -3855,6 +3855,62 @@ window.LIVE_DATA = {
             "sourceUrl": "https://aditidudeja.github.io/courses/csc4010-f26/CSC4010_Lecture23%28Annotated%29.pdf",
             "sizeBytes": 26095235,
             "note": "Post-Quiz-3 / Quiz 4 & Final high-priority material"
+          },
+          {
+            "title": "Lecture 24 — Crypto I (CSC4010_Lecture24.pdf)",
+            "kind": "pdf",
+            "localPath": "../data/CSC4010/site/lectures/CSC4010_Lecture24.pdf",
+            "sourceUrl": "https://aditidudeja.github.io/courses/csc4010-f26/CSC4010_Lecture24.pdf",
+            "sizeBytes": 26618688,
+            "note": "Final high-priority: Freivalds & Prime File Fingerprinting (annotated)"
+          },
+          {
+            "title": "Lecture 25 — Crypto II (CSC4010_Lecture25.pdf)",
+            "kind": "pdf",
+            "localPath": "../data/CSC4010/site/lectures/CSC4010_Lecture25.pdf",
+            "sourceUrl": "https://aditidudeja.github.io/courses/csc4010-f26/CSC4010_Lecture25.pdf",
+            "sizeBytes": 24884708,
+            "note": "Final high-priority: Info-Theoretic vs Computational Security, OTP, Caesar, Shannon's Theorem"
+          },
+          {
+            "title": "Lecture 26 — Make-up Full-Course Review (CSC4010_Lecture26.pdf)",
+            "kind": "pdf",
+            "localPath": "../data/CSC4010/site/lectures/CSC4010_Lecture26.pdf",
+            "sourceUrl": "https://aditidudeja.github.io/courses/csc4010-f26/CSC4010_Lecture26.pdf",
+            "sizeBytes": 3012281,
+            "note": "Final review: Full-course L1–L23 recap (44 pp)"
+          },
+          {
+            "title": "Lecture 26 — Make-up Full-Course Review Annotated (CSC4010_Lecture26(Annotated).pdf)",
+            "kind": "pdf",
+            "localPath": "../data/CSC4010/site/lectures/CSC4010_Lecture26(Annotated).pdf",
+            "sourceUrl": "https://aditidudeja.github.io/courses/csc4010-f26/CSC4010_Lecture26(Annotated).pdf",
+            "sizeBytes": 45860704,
+            "note": "Final review: Annotated L1–L23 recap"
+          },
+          {
+            "title": "Lecture 27 — Crypto III (CSC4010_Lecture27.pdf)",
+            "kind": "pdf",
+            "localPath": "../data/CSC4010/site/lectures/CSC4010_Lecture27.pdf",
+            "sourceUrl": "https://aditidudeja.github.io/courses/csc4010-f26/CSC4010_Lecture27.pdf",
+            "sizeBytes": 2502490,
+            "note": "Final high-priority: Average-case hardness, Fast Mod Exp, Discrete Log, Diffie-Hellman, Shor/PQC"
+          },
+          {
+            "title": "Lecture 27 — Crypto III Annotated (CSC4010_Lecture27(Annotated).pdf)",
+            "kind": "pdf",
+            "localPath": "../data/CSC4010/site/lectures/CSC4010_Lecture27(Annotated).pdf",
+            "sourceUrl": "https://aditidudeja.github.io/courses/csc4010-f26/CSC4010_Lecture27(Annotated).pdf",
+            "sizeBytes": 20958066,
+            "note": "Final high-priority: Annotated Diffie-Hellman & Discrete Log"
+          },
+          {
+            "title": "Lecture 28 — Crypto IV [EXCLUDED from Final] (CSC4010_Lecture28.pdf)",
+            "kind": "pdf",
+            "localPath": "../data/CSC4010/site/lectures/CSC4010_Lecture28.pdf",
+            "sourceUrl": "https://aditidudeja.github.io/courses/csc4010-f26/CSC4010_Lecture28.pdf",
+            "sizeBytes": 1063659,
+            "note": "Explicitly EXCLUDED from Final Exam per Dec 18 BB announcement"
           }
         ]
       },
@@ -3982,6 +4038,14 @@ window.LIVE_DATA = {
             "sourceUrl": "https://aditidudeja.github.io/courses/csc4010-f26/PS8.pdf",
             "sizeBytes": 100230,
             "note": "Post-Quiz-3 / Quiz 4 & Final high-priority material"
+          },
+          {
+            "title": "Problem Set 9 (PS9.pdf)",
+            "kind": "pdf",
+            "localPath": "../data/CSC4010/site/ps_tutorials/PS9.pdf",
+            "sourceUrl": "https://aditidudeja.github.io/courses/csc4010-f26/PS9.pdf",
+            "sizeBytes": 112225,
+            "note": "Post-Quiz-3 / Final high-priority material (Pumping Lemma & DFA equivalence)"
           }
         ]
       }

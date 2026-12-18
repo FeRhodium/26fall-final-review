@@ -9,15 +9,15 @@
       examSummary: "Final: Tue Dec 22, 2026 · 18:30–20:30 (2h) ｜ Teaching A Bldg 317 · Seat 07 ｜ 允许携带 1 张双面可印刷 A4 速查纸",
       weightNote: "4 次随堂测验放宽为舍弃 2 次（12/18 公告：最高分×2 + 次高分×1，例 16,15,14,12 → 16+16+15）= 40% ｜ Midterm = 30% ｜ Final = 30% ｜ 无百分比调分（no percentile grading），A ≥ 85%, A- ≥ 80%",
       formatNote: "允许携带 1 张双面可印刷 A4 速查纸（double-sided printed A4 cheat sheet）；禁用电子设备。可直接通过 Tab 3「速查表 → A4 紧凑打印」双面打印携带进场。",
-      scopeNote: "Quiz 4（L19–L23）已结束，当前全面聚焦 Final（12/22）：覆盖全学期 L1–L27（12/18 公告明确排除 Lecture 28，不考 L28），侧重期中之后（L13–L27，含电路与 Cook-Levin、Savitch、对数空间归约与 NL-完全性、次对数空间与 2DFA/泵引理、L24 随机验证与密码学），约 30–40% 题目与作业题高度一致。",
+      scopeNote: "Quiz 4（L19–L23）已结束，当前全面聚焦 Final（12/22）：覆盖全学期 L1–L27（12/18 公告明确排除 Lecture 28，不考 L28），侧重期中之后（L13–L27，含电路与 Cook-Levin、Savitch、对数空间归约与 NL-完全性、次对数空间与 2DFA/泵引理、L24–L27 密码学 I–III 与 L26 全学期串讲），约 30–40% 题目与作业题高度一致。",
       strategy: [
         String.raw`**制作双面可印刷 A4 速查纸**：Final 允许携带 **1 张双面可印刷 A4 Cheat Paper**。可直接基于 Tab 3「速查表」双面打印，将全部复杂度包含链、归约构造模板、Savitch 递归与泵引理量词顺序浓缩至正反两面，考场无需死记细节。`,
         String.raw`**系统完成无官方解答的 PS6–PS9**：Syllabus §2.4 明确说明 *"Approximately 30–40% of each exam (final/midterm) will be essentially identical to HW problems"*。**PS6、PS7、PS8、PS9 均未在线公布解答**，本指南已完整给出这 4 套作业共 18 道题的严格证明。`,
-        String.raw`**重点掌握 L24 讲义内容（Presentation 4.pdf）及后续密码学**：12 月 7 日线上课（Lecture 24）讲授密码学导论与随机抽检验证，包含 **Freivalds 矩阵乘法验证算法**（$O(n^2)$ 时间、错误率 $\le 1/2$ 及独立重复放大）与 **随机素数文件指纹协议**（确定性鸽巢下界 $|M|\ge|x|$ 与前 $10n$ 素数随机协议），属于 Final 重点新增内容。`,
+        String.raw`**重点掌握 L24–L27 密码学三讲（Crypto I–III；L28 不考）**：L24 讲授 **Freivalds 矩阵乘法验证**与**随机素数文件指纹**；L25 讲授**信息论安全 vs. 计算安全、One-Time Pad（OTP）密钥复用攻击、Caesar 密码与 Shannon 定理**；L26 为全学期（L1–L23）考前串讲；L27 讲授**平均情况困难性（NP-intermediate）、$O(\log b)$ 快速模幂、离散对数、Diffie-Hellman 密钥交换与 Shor/PQC**。`,
         String.raw`**严格区分核心定义与定理前提**：注意本课程的精确定义——$\mathbf{NL}$ 采用**只读一次证书验证器**模型；强时间层级定理要求上界函数 $g$ **时间可构造（time-constructible）**而非仅可计算；电路类 $\text{PSIZE}$ 为非一致模型，包含部分不可判定语言但 $A_{\text{TM}}\notin\text{PSIZE}$；Rice 定理仅适用于可识别语言的**非平凡语义性质**。`,
         String.raw`**按期完成行政提交**：根据 12 月 4 日与 12 月 10 日公告，须在 **12 月 16 日（周三）前**将已发还的 Midterm 与往期 Quiz 原卷交还给 Aditi 教授存档。`
       ],
-      priorityTags: ["必考", "PS8", "PS9", "L24讲义", "PS6", "PS7", "高频"],
+      priorityTags: ["必考", "PS8", "PS9", "L24–L27密码学", "PS6", "PS7", "高频"],
       quickJump: {
         label: "双面 A4 速查表",
         targetHash: "#course/CSC4010/cheatsheet"
@@ -27,13 +27,13 @@
     specialSection: {
       id: "quiz4",
       badge: "Dec 22 Final · 期中后核心专题",
-      title: "期中后核心专题复习（L19–L24 重点与双面 A4 速查）",
+      title: "期中后核心专题复习（L19–L27 重点与双面 A4 速查）",
       subtitle: "Quiz 4 已结束 ｜ Final 12/22 18:30–20:30 · Teaching A Bldg 317 · Seat 07 ｜ 允许 1 张双面可印刷 A4 速查纸",
       alertLevel: "urgent",
-      summary: String.raw`Quiz 4 已结束，以下统一整合 **L19–L24 期中后核心模块**（Savitch 定理、对数空间归约与 PS8、次对数空间与 PS9、L24 Freivalds 与素数指纹协议）作为 **12 月 22 日 Final** 的重点复习清单。考场允许携带 **1 张双面可印刷 A4 Cheat Paper**，可直接切换至「速查表」打印双面速查稿。`,
+      summary: String.raw`Quiz 4 已结束，以下统一整合 **L19–L27 期中后核心模块**（Savitch 定理、对数空间归约与 PS8、次对数空间与 PS9、L24–L27 密码学 I–III；12/18 公告明确排除 L28）作为 **12 月 22 日 Final** 的重点复习清单。考场允许携带 **1 张双面可印刷 A4 Cheat Paper**，可直接切换至「速查表」打印双面速查稿。`,
       highlights: [
-        String.raw`**Final 期中后核心范围（L13–L24+）**：涵盖四大高频板块——(1) 电路复杂度与 Cook-Levin（L13–L17，PS6–PS7）；(2) Savitch 定理与部分构型图（L19–L20）；(3) 对数空间归约与 $\mathbf{NL}$-完全性（L21–L22，PS8）；(4) 次对数空间、2DFA/泵引理（L22–L23，PS9）及 L24 密码学/随机验证。`,
-        String.raw`**双面可印刷 A4 速查纸排版建议**：正面放置全局复杂度包含链、层级定理前提、电路与 Cook-Levin、Savitch 与对数空间归约（PS8 构造表）；背面放置次对数空间/2DFA/泵引理（PS9）、L24 Freivalds 与素数指纹协议证明框架，以及期中前不可判定性/Rice 定理边界。`,
+        String.raw`**Final 期中后核心范围（L13–L27，排除 L28）**：涵盖四大高频板块——(1) 电路复杂度与 Cook-Levin（L13–L17，PS6–PS7）；(2) Savitch 定理与部分构型图（L19–L20）；(3) 对数空间归约与 $\mathbf{NL}$-完全性（L21–L22，PS8）；(4) 次对数空间/2DFA/泵引理（L22–L23，PS9）与密码学 I–III（L24–L27：Freivalds、素数指纹、OTP/Shannon、快速模幂与 Diffie-Hellman）。`,
+        String.raw`**双面可印刷 A4 速查纸排版建议**：正面放置全局复杂度包含链、层级定理前提、Savitch 与对数空间归约（PS8 构造表）、次对数空间/2DFA/泵引理（PS9）；背面放置 L24–L27 密码学全套（Freivalds、素数指纹、OTP/Shannon、快速模幂与 Diffie-Hellman）、电路与 Cook-Levin（PS6–PS7）以及期中前不可判定性/Rice 定理边界。`,
         String.raw`**无官解作业高优先级**：PS6、PS7、PS8、PS9 全部 18 题均无官方在线解答，而 Syllabus 明确约 30–40% 考题与作业原题高度一致，务必对照本页精讲核验每道证明的边界条件。`,
         String.raw`**行政提醒**：须在 **12 月 16 日（周三）前**将已发还的 Midterm 与往期 Quiz 原卷交还任课教师。`
       ],
@@ -94,8 +94,27 @@
           detail: String.raw`**下界与协议**：Alice 向 Bob 发送短指纹 $M$ 以验证对手 Charlie 提供的下载文件 $y$ 是否等于原文件 $x$。由鸽巢原理，任何零错误确定性协议必满足 $|M|\ge|x|$。**随机素数协议**从前 $10n$ 个素数中均匀抽取 $p$ 并发送 $M=(p, x\bmod p)$；由第 $k$ 个素数 $p_k=O(k\log k)$ 得 $|M|=O(\log|x|)$，由 $2^m\le|x-y|<2^n$ 知不同素因子数 $m<n$，从而误接受概率 $< n/(10n)=0.1$、拒绝概率 $>0.9$。`,
           formula: String.raw`p \xleftarrow{\text{u.a.r.}} \{\text{first } 10n \text{ primes}\},\; M=(p, x\bmod p) \implies |M|=O(\log|x|),\; \Pr[p\nmid |x-y|] \ge 0.9`,
           refs: [
-            { label: "L24 手写原稿 (Presentation 4.pdf)", path: "../data/CSC4010/bb/Presentation 4.pdf" },
-            { label: "L24 逐页转录文本 (.md)", path: "../data/_extracted/CSC4010/bb/Presentation_4_transcribed.md" }
+            { label: "L24 官网讲义 (Lecture24.pdf)", path: "../data/CSC4010/site/lectures/CSC4010_Lecture24.pdf" },
+            { label: "L24 手写原稿 (Presentation 4.pdf)", path: "../data/CSC4010/bb/Presentation 4.pdf" }
+          ]
+        },
+        {
+          title: "07. L25 讲义：OTP、Caesar 密码与 Shannon 定理 (Crypto II)",
+          tag: "Final · L25",
+          detail: String.raw`**两类安全与 OTP**：区分**信息论（无条件）安全**（对手算力无限亦无法获取明文信息）与**计算（条件）安全**（基于困难假设）。**One-Time Pad** 选均匀随机密钥 $k\in\mathbb{Z}_{26}^\ell$（$\ell\ge|m|$），$c_i=(m_i+k_i)\bmod 26$，单次使用达完美安全；**密钥复用攻击**通过 $c-c'\equiv m-m'\pmod{26}$ 泄露明文差；**Caesar 密码**等价于复用长 1 密钥，可用字母频率分析（`e` 最高频）攻破。**Shannon 定理**：信息论安全必须预先共享与明文等长的随机密钥，由此引出计算安全。`,
+          formula: String.raw`c_i = (m_i + k_i) \bmod 26,\quad c - c' \equiv m - m' \pmod{26};\qquad |k| \ge |m| \text{ (Shannon's Theorem)}`,
+          refs: [
+            { label: "L25 Crypto II (Lecture25.pdf)", path: "../data/CSC4010/site/lectures/CSC4010_Lecture25.pdf" }
+          ]
+        },
+        {
+          title: "08. L27 讲义：快速模幂、离散对数与 Diffie-Hellman (Crypto III)",
+          tag: "Final · L27",
+          detail: String.raw`**平均困难性与 DH 协议**：密码学需**平均情况困难（hard-on-average）**问题（位于 $\mathbf{NP}\text{-intermediate}$，如离散对数、整数分解）。**快速模幂**（反复平方）在 $O(\log b)$ 次乘法内算 $a^b\bmod n$；模加/模乘均易求逆，唯模幂的逆——**离散对数**（给定素数 $p$、$\mathbb{Z}_p^*$ 生成元 $g$ 与 $g^i\bmod p$ 求 $i$）被猜想经典困难（但 **Shor 1994** 量子多项式可解 $\Rightarrow$ 需转向 PQC）。**Diffie-Hellman (1976)**：公开 $(p,g)$，Alice 发 $x=g^a\bmod p$、Bob 发 $y=g^b\bmod p$，双方各算得共享密钥 $k=g^{ab}\bmod p$ 用作单次 OTP。`,
+          formula: String.raw`x = g^a \bmod p,\; y = g^b \bmod p \implies k = y^a \bmod p = x^b \bmod p = g^{ab} \bmod p \text{ in } O(\log a), O(\log b)`,
+          refs: [
+            { label: "L27 Crypto III (Lecture27.pdf)", path: "../data/CSC4010/site/lectures/CSC4010_Lecture27.pdf" },
+            { label: "L27 Crypto III (Annotated)", path: "../data/CSC4010/site/lectures/CSC4010_Lecture27(Annotated).pdf" }
           ]
         }
       ]
@@ -633,17 +652,18 @@ $$p^2 < p^2 + 1 \le p^2 + k \le p^2 + p < p^2 + 2p + 1 = (p+1)^2.$$
        * ======================================================================= */
       {
         id: "4010-crypto-l24",
-        title: "Module 6 · 密码学导论、随机验证（L24 讲义）与后续课程追踪",
-        subtitle: "L24 手写讲义完整整理（Freivalds + 素数指纹）＋ L25–L27 范围追踪（12/18 公告排除 L28）",
-        priority: "quiz4",
-        tags: ["Quiz 4", "必考", "L24讲义", "密码学与随机验证"],
-        weightHint: "极高 · 12/7 最新授课内容，与 Quiz 4 及 Final 直接相关",
-        summary: String.raw`根据 Blackboard 发布的 Lecture 24 手写讲义（Presentation 4.pdf，12 月 7 日线上课，共 23 页）逐页转录内容，L24 正式引入密码学目标与随机化抽检验证。本模块完整呈现 **Freivalds 矩阵乘法验证** 与 **随机素数文件指纹协议** 的构造、下界与概率证明，并记录 L25–L27 的剩余日程（12/18 公告明确排除 L28）。`,
+        title: "Module 6 · 密码学 I–III（L24, L25, L27）与 L26 全学期串讲",
+        subtitle: "L24 随机验证与素数指纹 · L25 OTP 与 Shannon 定理 · L26 全课回顾 · L27 快速模幂与 Diffie-Hellman（L28 不考）",
+        priority: "must",
+        tags: ["必考", "L24–L27密码学", "密码学与随机验证"],
+        weightHint: "极高 · Final 必考新增模块（覆盖 L24–L27 全部讲义；12/18 公告明确排除 L28）",
+        summary: String.raw`课程官网已完整发布期末范围内全部讲义（L24–L27；12 月 18 日 Blackboard 公告明确说明 **Final 覆盖 L1–L27，排除 L28**）。本模块系统整理 **L24（Freivalds 算法与随机素数文件指纹）**、**L25（信息论安全 vs. 计算安全、One-Time Pad、Caesar 密码与 Shannon 定理）**、**L27（平均情况困难性、NP-intermediate、快速模幂、离散对数、Diffie-Hellman 密钥交换与 Shor/PQC）** 以及 **L26（L1–L23 全学期补课串讲索引）**。`,
         refs: [
-          { label: "L24 手写讲义 (Presentation 4.pdf)", path: "../data/CSC4010/bb/Presentation 4.pdf" },
-          { label: "L24 逐页转录文本 (.md)", path: "../data/_extracted/CSC4010/bb/Presentation_4_transcribed.md" },
-          { label: "L21 p.2 学期末计划", path: "../data/CSC4010/site/lectures/CSC4010_Lecture21.pdf" },
-          { label: "课程 Syllabus §1.5", path: "../data/CSC4010/site/syllabus_exams/Syllabuscsc4010-2.pdf" }
+          { label: "L24 Crypto I (Lecture24.pdf)", path: "../data/CSC4010/site/lectures/CSC4010_Lecture24.pdf" },
+          { label: "L25 Crypto II (Lecture25.pdf)", path: "../data/CSC4010/site/lectures/CSC4010_Lecture25.pdf" },
+          { label: "L26 Full-Course Review (Lecture26.pdf)", path: "../data/CSC4010/site/lectures/CSC4010_Lecture26.pdf" },
+          { label: "L27 Crypto III (Lecture27.pdf)", path: "../data/CSC4010/site/lectures/CSC4010_Lecture27.pdf" },
+          { label: "L27 Crypto III (Annotated)", path: "../data/CSC4010/site/lectures/CSC4010_Lecture27(Annotated).pdf" }
         ],
         concepts: [
           {
@@ -763,30 +783,140 @@ $$\Pr[\text{Bob accepts}] = \Pr\big[p \mid |x-y|\big] \le \frac{m}{10n} < \frac{
             }
           },
           {
-            id: "4010-late-schedule",
-            title: "学期末日程对照与 L25–L27 范围追踪（12/18 公告排除 L28）",
-            enTerm: "Late-Semester Schedule & Sync-Ready Preview (L25–L27; L28 Excluded)",
-            importance: "detail",
-            explanation: String.raw`因 11 月 30 日停课一次，原定 L21 第 2 页计划与课程网站当前日历存在顺延差异（后续讲义上传后可运行 ` + String.raw`sync.py` + String.raw` 自动更新）：
+            id: "4010-crypto-l25",
+            title: "L25 Crypto II：信息论安全 vs. 计算安全、One-Time Pad、Caesar 密码与 Shannon 定理",
+            enTerm: "Information-Theoretic vs. Computational Security, OTP, Caesar Cipher & Shannon's Theorem",
+            importance: "core",
+            explanation: String.raw`**1. 通信安全模型与两类安全性（L25 p.14–17）**
+Alice 与 Bob 通过公共信道通信，窃听者 Charlie 可以截获信道上全部密文；核心目标是在 Charlie 监听下保证消息的**机密性（Confidentiality）**。课程区分两种安全定义：
+1. **信息论安全 / 无条件安全（Information-Theoretic / Unconditional Security）**：即便 Charlie 拥有**无限计算能力（unbounded computation）**，也无法从密文中获知关于明文的任何信息。
+2. **计算安全 / 条件安全（Computational / Conditional Security）**：只要 Charlie 无法高效求解某个（被猜想为）计算困难的问题（例如大整数分解 / RSA、离散对数），他就无法获取明文信息。
 
-**1. 两份官方日程对照**
-- **L21 Slide 2 原计划**：11/25 与 11/30 Sublogarithmic Space $\to$ 12/2 与 12/7 Fine-Grained Complexity $\to$ 12/9、12/14、12/16 Using Crypto for Lower Bounds。
-- **实际推进与网站日历**：12/2 讲授 L23 Sublogarithmic Space 与 2DFA/DFA $\to$ **12/7 已上线 L24（Presentation 4.pdf：Crypto I — Freivalds 与素数指纹）** $\to$ 待上传讲义为 **L25（12/9 Crypto II）**、**L26（12/14 Crypto III）**、**L27（12/16 Crypto IV）** 及待定时间的考前复习补课。
+**2. 一次一密（One-Time Pad, OTP）（L25 p.18–20）**
+- **协议（26 字母表 $\mathbb{Z}_{26}$）**：Alice 与 Bob 预先共享一段**均匀随机**的秘密密钥 $k = k_1 k_2 \cdots k_\ell$（满足 $\ell \ge |m|$）。
+  - **加密**：逐字符计算 $c_i = (m_i + k_i) \bmod 26$；
+  - **解密**：逐字符计算 $m_i = (c_i - k_i) \bmod 26$。
+- **单次使用安全性**：因为每个 $k_i$ 独立均匀取自 $\{0,\dots,25\}$，任意固定明文 $m$ 对应的密文 $c$ 在 $\{0,\dots,25\}^{|m|}$ 上呈**完全均匀分布**——任意合法密文与任意同长明文均相容，故达到**信息论（完美）安全**。
+- **密钥复用攻击（Key Reuse Attack，L25 p.19–20）**：若用同一密钥 $k$ 加密两条明文 $m, m'$ 得密文 $c = (m+k)\bmod 26$ 与 $c' = (m'+k)\bmod 26$，窃听者只需相减即可完全消去密钥：
+$$c - c' \equiv (m + k) - (m' + k) \equiv m - m' \pmod{26}.$$
+明文之差（及两段英文文本的统计相关性）立即泄露，彻底破坏保密性。
 
-**2. Syllabus §1.5 与 L1 已预告的后续概念**
-- **精细复杂度（Fine-Grained Complexity，L1 p.15 & Syllabus §1.5(c)）**：考察多项式时间内部更精细的指数下界，代表问题为**正交向量（Orthogonal Vectors, OV）**——给定 $n$ 个二进制向量，朴素算法检查所有 $\binom{n}{2}$ 对耗时 $\Theta(n^2)$，是否存在 $O(n^{2-\varepsilon})$（如 $O(n^{1.99})$）时间算法（OV 猜想认为不存在）。
-- **密码学与计算下界（Syllabus §1.5(d) & L1 p.16–17）**：基于计算困难假设构建安全协议（如单向函数 OWF、伪随机生成器 PRG 与交互验证协议等，具体范围以 12/9–12/16 实际讲义为准）。`,
+**3. Caesar 密码与频率分析（L25 p.20–21）**
+- **本质**：Caesar 密码是 OTP 复用密钥的极端退化情形——仅选长度为 $1$ 的移位密钥 $k\in\mathbb{Z}_{26}$ 并对明文中的**每一个字符**重复使用：$c_i = (m_i + k)\bmod 26$。
+- **攻破方法**：单表移位完全保留字母的相对出现频率。统计密文中最高频字母并与英语最高频字母（如 `e`）对齐即可直接恢复移位量 $k$（频率分析，Frequency Analysis）。
+
+**4. OTP 优缺点与 Shannon 定理（L25 p.21–22）**
+- **优点**：实现无条件的**信息论安全**。
+- **两大缺陷**：(1) 绝不能复用密钥（否则泄露 $m-m'$）；(2) Alice 与 Bob 必须**事先通过安全信道共享**至少与明文等长的随机密钥。
+- **Shannon 定理（Shannon's Theorem）**：任何实现**信息论安全**的加密方案，都必然要求通信双方事先共享一段与待加密消息**至少等长**的随机密钥（$|k| \ge |m|$）。由于现实互联网通信无法提前面对面交换海量密钥，该定理直接引出了 L27 的**计算安全**与**公钥密钥交换**。`,
+            formulas: [
+              {
+                label: "OTP 加解密、密钥复用泄露与 Shannon 下界",
+                latex: String.raw`c_i = (m_i + k_i) \bmod 26,\quad m_i = (c_i - k_i) \bmod 26;\qquad c - c' \equiv m - m' \pmod{26};\qquad |k| \ge |m|`,
+                note: String.raw`L25 前半部分（p.2–13）同时完整复盘了 L24 的素数文件指纹协议，并补充了“发送多个独立素数 $p_1, p_2, \dots$ 进行误差放大”的说明。`
+              }
+            ],
             table: {
-              caption: "学期末关键时间节点与资料同步状态",
-              headers: ["日期", "事件 / 课程", "资料状态"],
+              caption: "信息论安全 vs. 计算安全对比（L25）",
+              headers: ["维度", "信息论安全 (Unconditional)", "计算安全 (Conditional)"],
               rows: [
-                ["Mon Dec 7", "L24 Cryptography I (线上)", "已下载并逐页转录 (Presentation 4.pdf)"],
-                ["Wed Dec 9", "L25 Crypto II (线上)", "待上传 · 运行 sync.py 拉取"],
-                ["Thu Dec 10", "504b 17:00–18:00 领取 Quiz 3 试卷", "核对批改并在 12/16 前归还"],
-                ["Mon Dec 14", "L26 Crypto III", "待上传 · 留意 Quiz 4 范围公告"],
-                ["Tue Dec 15", "**Quiz 4 (19:00–19:20 · Tutorial 前 20 min)**", "核心复习 L19–L24+ 及 PS8/PS9"],
-                ["Wed Dec 16", "最后一节课 + **归还 Midterm/往期 Quiz 截止日**", "带齐原卷交还任课教师"],
-                ["Tue Dec 22", "**Final Exam (18:30–20:30 · 2h)**", "覆盖 L1–L27（12/18 公告明确排除 L28），侧重 L13–L27 与 PS6–PS9"]
+                ["对手算力假设", "无限制（可运行任意时间）", "受限于多项式时间 / 高效算法"],
+                ["代表体制", "One-Time Pad（单次使用）", "Diffie-Hellman、RSA、后量子密码 PQC"],
+                ["密钥前提", "须事先共享等长随机密钥（$|k|\\ge|m|$，Shannon 定理）", "可在公开信道协商短密钥，依赖计算困难猜想"]
+              ]
+            },
+            pitfalls: [
+              String.raw`OTP 只有在密钥**真随机、至少与明文等长、且严格只使用一次**三个条件同时满足时才具备信息论安全；一旦复用，做差 $c-c'\equiv m-m'\pmod{26}$ 立即消去密钥。`,
+              String.raw`Caesar 密码并非独立的新加密思想，在 L25 中被明确刻画为“反复复用 1 字符密钥的退化 OTP”。`
+            ]
+          },
+          {
+            id: "4010-crypto-l27",
+            title: "L27 Crypto III：平均困难性、快速模幂、离散对数、Diffie-Hellman 与 PQC",
+            enTerm: "Average-Case Hardness, Fast Modular Exponentiation, Discrete Log & Diffie-Hellman (1976)",
+            importance: "core",
+            explanation: String.raw`**1. 密码学需要怎样的“困难问题”？（L27 p.4–5）**
+- **最坏情况 vs. 平均情况**：$\mathbf{NP}$-完全问题（3SAT、3COL、VC、Clique、MaxIS）刻画的是**最坏情况困难（worst-case hardness）**，但密码协议需要**平均情况困难（hard-on-average）**——即随机生成的实例以压倒性概率仍然难以求解。
+- **$\mathbf{P}\ne\mathbf{NP}$ 世界中的 $\mathbf{NP}$-intermediate**：若 $\mathbf{P}\ne\mathbf{NP}$，则 $\mathbf{NP}$ 中存在既不属于 $\mathbf{P}$ 也不属于 $\mathbf{NP}$-完全的中间类 **NP-intermediate**。被猜想位于该类且支撑现代密码学的核心问题包括 **Discrete Log（离散对数）** 与 **Factoring（大整数分解）**（课堂批注亦提及 Graph Isomorphism，已知拟多项式时间 $n^{O(\log\log n)}$）。
+
+**2. 快速模幂算法（Fast Modular Exponentiation，L27 p.6–7）**
+给定大整数 $a, b, n$，计算 $a^b \bmod n$：
+- **朴素连乘**：执行 $b-1$ 次乘法，耗时 $\Theta(b)$，关于输入比特长度 $L = O(\log a + \log b + \log n)$ 是**指数时间**（$b \approx 2^{\log b}$）。
+- **反复平方（Repeated Squaring）**：每步先将底数模 $n$ 化简；若指数 $b$ 为偶数则化为 $(a^2 \bmod n)^{b/2}\bmod n$，若 $b$ 为奇数则拆出一项底数化为 $a\cdot (a^2\bmod n)^{(b-1)/2}\bmod n$。指数每次减半，总运算次数为 **$O(\log b)$**，关于输入比特长度为**多项式（线性）时间**。
+
+**3. 模运算的可逆性对比、生成元与离散对数猜想（L27 p.8–9）**
+设素数 $p$ 与 $g$ 公开，秘密整数为 $i$：
+- **模加减（$m = g + i \bmod p$）**：易逆，$i = (m - g)\bmod p$，耗时 $O(\log p + \log g + \log i)$。
+- **模乘除（$m = g\cdot i \bmod p$）**：易逆，利用模逆元 $i = g^{-1} m \bmod p$，耗时 $O(\log p + \log g + \log i)$。
+- **模幂 / 离散对数（$x = g^i \bmod p$）**：正向计算只需 $O(\log i)$ 次模乘，但**逆向求解 $i$（Discrete Log）被猜想没有高效经典算法**。
+- **生成元（Generator）定义**：对素数 $p$，乘法群 $\mathbb{Z}_p^* = \{1, 2, \dots, p-1\}$ 中的元素 $g$ 称为生成元，若对每个 $x\in\mathbb{Z}_p^*$ 均存在整数 $i$ 使 $g^i \equiv x \pmod p$（对任意素数 $p$ 均存在生成元）。
+  - *L27 Annotated 例（$p=7$）*：$g=3$ 的幂次为 $3^1\equiv 3,\; 3^2\equiv 2,\; 3^3\equiv 6,\; 3^4\equiv 4,\; 3^5\equiv 5,\; 3^6\equiv 1\pmod 7$，遍历全部 $\mathbb{Z}_7^*$，故 **$3$ 是生成元**；$g=2$ 的幂次为 $2, 4, 1, 2, 4, 1\pmod 7$，故 **$2$ 不是生成元**。
+- **Discrete Log Conjecture**：给定大素数 $p$、$\mathbb{Z}_p^*$ 的生成元 $g$ 与 $x = g^i \bmod p$，不存在高效经典算法能求得 $i$。
+
+**4. Diffie-Hellman 公钥密钥交换协议（1976）（L27 p.2–3, p.11–15）**
+由 Whitfield Diffie 与 Martin Hellman 于 1976 年提出（获图灵奖；英国情报机构 Malcolm Williamson 曾于 1974 年独立发现但保密至 1997 年）。课程以“北塔与中塔皇帝双锁木箱”思想实验类比，正式协议如下：
+1. **公开参数**：所有人（含窃听者 Charlie）均知大素数 $p$ 及 $\mathbb{Z}_p^*$ 的生成元 $g$。
+2. **Alice**：秘密随机选 $a \in \mathbb{Z}_p^*$，用快速模幂计算并公开发送 $x = g^a \bmod p$。
+3. **Bob**：秘密随机选 $b \in \mathbb{Z}_p^*$，用快速模幂计算并公开发送 $y = g^b \bmod p$。
+4. **共享密钥计算**：Alice 计算 $k = y^a \bmod p = (g^b)^a \bmod p = g^{ab} \bmod p$（$O(\log a)$ 次运算）；Bob 计算 $k = x^b \bmod p = (g^a)^b \bmod p = g^{ab} \bmod p$（$O(\log b)$ 次运算）。
+- **Diffie-Hellman 假设**：不存在高效算法能在仅已知 $(p, g, g^a\bmod p, g^b\bmod p)$ 时求出 $g^{ab}\bmod p$（目前已知最佳攻击仍是求解离散对数）。
+- **与 OTP 结合**：双方随后可将共享密钥 $k$ 用作 **One-Time Pad**（每次通信重新运行 DH 协议生成新密钥 $k$）。
+
+**5. 量子威胁与后量子密码（PQC）（L27 p.10）**
+**Peter Shor (1994)** 给出可在量子计算机上**多项式时间**求解离散对数（与大整数分解）的量子算法。即使大规模量子机尚未建成，仍存在**“先截获密文、未来量子解密（Harvest Now, Decrypt Later）”**风险；L27 p.10 引用 2026 年 12 月 2 日 NSA 新闻稿，建议立即推进向**后量子密码（Post-Quantum Cryptography, PQC）**迁移。`,
+            formulas: [
+              {
+                label: "Diffie-Hellman 协议与复杂度",
+                latex: String.raw`x = g^a \bmod p,\quad y = g^b \bmod p \implies k = y^a \bmod p = x^b \bmod p = g^{ab} \bmod p \quad \big(O(\log a),\; O(\log b)\text{ ops}\big)`,
+                note: String.raw`安全依赖 Diffie-Hellman Assumption（已知最佳攻击为求解 Discrete Log）；在量子计算模型下可被 Shor 算法多项式时间攻破。`
+              }
+            ],
+            pitfalls: [
+              String.raw`不要混淆“输入数值 $b$”与“输入比特长度 $\log b$”：朴素连乘做 $b$ 次乘法是指数时间，而反复平方做 $O(\log b)$ 次乘法才是关于输入长度的多项式时间。`,
+              String.raw`Diffie-Hellman 本身只是**密钥交换协议**（用于协商共享秘密 $k$），并非直接的加密算法；实际加密时需将每次新协商的 $k$ 作为 One-Time Pad（或对称加密）密钥使用。`
+            ],
+            workedExamples: [
+              {
+                title: "L27 p.6 例题：用快速模幂计算 3¹⁰ mod 5",
+                problem: String.raw`Compute $3^{10} \bmod 5$ using fast modular exponentiation (repeated squaring).`,
+                steps: [
+                  String.raw`**1. 偶数指数折半平方**：$3^{10} \equiv (3^2)^5 = 9^5 \equiv 4^5 \pmod 5$。`,
+                  String.raw`**2. 奇数指数拆出底数**：$4^5 = 4 \cdot 4^4 \pmod 5$。`,
+                  String.raw`**3. 继续折半平方**：$4^4 = (4^2)^2 = 16^2 \equiv 1^2 \equiv 1 \pmod 5$。`,
+                  String.raw`**4. 合并结果**：$3^{10} \equiv 4 \cdot 1 = 4 \pmod 5$（全程仅需 $O(\log 10)$ 次模乘，无需计算 $3^{10}=59049$）。`
+                ],
+                answer: String.raw`$3^{10} \bmod 5 = 4$。`
+              },
+              {
+                title: "L27 p.13 例题：Diffie-Hellman 完整数值演算 (p=23, g=5, a=4, b=3)",
+                problem: String.raw`Run Diffie-Hellman key exchange with public prime $p = 23$, generator $g = 5$, Alice's secret $a = 4$, and Bob's secret $b = 3$.`,
+                steps: [
+                  String.raw`**1. Alice 计算并发送 $x = g^a \bmod p$**：$x = 5^4 \bmod 23 = (5^2)^2 \bmod 23 = 25^2 \bmod 23 \equiv 2^2 = 4 \pmod{23}$。`,
+                  String.raw`**2. Bob 计算并发送 $y = g^b \bmod p$**：$y = 5^3 \bmod 23 = 5 \cdot 25 \equiv 5 \cdot 2 = 10 \pmod{23}$。`,
+                  String.raw`**3. Alice 计算共享密钥 $k = y^a \bmod p$**：$k = 10^4 \bmod 23 = (100 \bmod 23)^2 \bmod 23 = 8^2 \bmod 23 = 64 \bmod 23 = 18$。`,
+                  String.raw`**4. Bob 计算共享密钥 $k = x^b \bmod p$**：$k = 4^3 \bmod 23 = 64 \bmod 23 = 18$。双方一致得到 $k = 18$，窃听者 Charlie 仅见 $(p=23, g=5, x=4, y=10)$。`
+                ],
+                answer: String.raw`Alice 发 $x=4$，Bob 发 $y=10$，双方算得共享密钥 $k=18$。`
+              }
+            ]
+          },
+          {
+            id: "4010-l26-review",
+            title: "L26 补课全学期串讲索引（L1–L23）与 Final 讲义范围核对（排除 L28）",
+            enTerm: "L26 Make-up Full-Course Review Index & Final Scope Confirmation",
+            importance: "high",
+            explanation: String.raw`课程官网将 11 月 30 日补课的全学期回顾讲义编号为 **Lecture 26（44 页，含手写批注版）**，系统串讲了 L1–L23 全部核心主线；同时 12 月 18 日 Blackboard 公告明确确认 **Final 仅覆盖 L1–L27，明确排除 Lecture 28（Crypto IV）**。复习时可将 L26 作为全学期脉络总览对照查漏补缺。`,
+            table: {
+              caption: "L26（44 页）全学期串讲章节导航与期末讲义对照表",
+              headers: ["讲义 / 页码", "主题内容", "本指南对应模块"],
+              rows: [
+                ["L26 p.2–6", "基数、可数性与语言（L1–L2）", "Module 1 & 2 · 可数性与对角线法"],
+                ["L26 p.7–16", "图灵机、Church-Turing、4-带 UTM、$L_{\\text{self}}$、$\\overline{A_{\\text{TM}}}$、$\\le_m$（L3–L9）", "Module 1 & 2 · 不可判定性与 Rice 定理"],
+                ["L26 p.17–24", "时间复杂度、THT、NP 验证器、$\\le_P$ 与 NP-Hardness（L10–L12）", "Module 1 & 2 · 时间层级与 P/NP"],
+                ["L26 p.25–31", "布尔电路、香农定理、PSIZE、$\\text{TIME}(T)\\subseteq\\text{SIZE}(T^2)$、Cook-Levin（L13–L17）", "Module 3 · 电路、Cook-Levin 与 PS6/PS7"],
+                ["L26 p.32–44", "空间复杂度、时间-空间与空间层级、NL、STCONN、Savitch、$\\le_L$、次对数空间与 2DFA（L18–L23）", "Module 4A / 4B / 5 · 空间与 PS8/PS9"],
+                ["L24, L25, L27", "Crypto I（Freivalds & 素数指纹）、Crypto II（OTP/Caesar/Shannon）、Crypto III（快速模幂 & Diffie-Hellman）", "Module 6 · 本模块（Final 必考）"],
+                ["L28 (12/16)", "Crypto IV（CSC4010_Lecture28.pdf）", "**12/18 公告明确排除，不考**"]
               ]
             }
           }
@@ -1187,7 +1317,7 @@ $$(\ell_1 \vee \ell_2 \vee y_1) \wedge (\neg y_1 \vee \ell_3 \vee y_2) \wedge (\
     ],
 
     /* =========================================================================
-     * QUIZ BANK — 28 Interactive Questions (15 Quiz 4 + 13 Final Core)
+     * QUIZ BANK — 32 Interactive Questions (15 Quiz 4 + 17 Final Core)
      * ========================================================================= */
     quizBank: [
       /* ---------- QUIZ 4 QUESTIONS (15 items, all tagged "Quiz 4") ---------- */
@@ -1668,11 +1798,83 @@ $$C' = (\ell_1 \vee \ell_2 \vee y_1) \wedge (\neg y_1 \vee \ell_3 \vee y_2) \wed
         ],
         explanation: String.raw`不同原始长子句必须使用互不相交的新辅助变量集合。`,
         topicId: "4010-circuits-cooklevin"
+      },
+      {
+        id: "4010-q29",
+        type: "tf",
+        tags: ["Final", "L24–L27密码学", "概念辨析"],
+        difficulty: "medium",
+        question: String.raw`（L25 Crypto II）只要 One-Time Pad 的密钥 $k$ 是均匀随机生成的且长度 $\ell \ge |m|$，Alice 就可以用同一段密钥 $k$ 加密两条不同消息 $m, m'$ 而依然保持信息论安全。`,
+        answer: false,
+        explanation: String.raw`**结论：False。**
+若复用同一密钥 $k$ 得到 $c = (m+k)\bmod 26$ 与 $c' = (m'+k)\bmod 26$，窃听者 Charlie 只需计算 $c - c' \equiv m - m' \pmod{26}$ 即可消去密钥并直接泄露两条明文的差。OTP 仅在密钥严格**只使用一次**时才具有信息论安全。`,
+        trap: String.raw`OTP 完美安全要求三条件缺一不可：均匀随机、$|k|\ge|m|$、绝不复用。`,
+        topicId: "4010-crypto-l24"
+      },
+      {
+        id: "4010-q30",
+        type: "mcq",
+        tags: ["Final", "L24–L27密码学"],
+        difficulty: "medium",
+        question: String.raw`（L25 & L27）根据 Shannon 定理与密码学困难性理论，以下哪一项陈述是**正确**的？`,
+        options: [
+          String.raw`信息论安全可以通过比明文更短的伪随机密钥（$|k| = O(\log|m|)$）实现`,
+          String.raw`Caesar 密码本质上是复用长度为 $1$ 的密钥的退化 OTP，可通过字母频率分析攻破`,
+          String.raw`所有 $\mathbf{NP}$-完全问题都自动是平均情况困难（hard-on-average）的，可直接用于公钥密钥交换`,
+          String.raw`Diffie-Hellman 协议基于信息论安全，即使对手拥有大规模量子计算机也无法攻破`
+        ],
+        answer: 1,
+        explanation: String.raw`**结论：选项 B 正确。**
+A 错：Shannon 定理证明信息论安全必满足 $|k|\ge|m|$；C 错：$\mathbf{NP}$-完全仅刻画最坏情况困难，而密码学需平均情况困难（Discrete Log 与 Factoring 被猜想位于 $\mathbf{NP}$-intermediate）；D 错：DH 是计算安全而非信息论安全，且 Shor 算法（1994）可在量子计算机上多项式时间求解离散对数。`,
+        topicId: "4010-crypto-l24"
+      },
+      {
+        id: "4010-q31",
+        type: "short",
+        tags: ["Final", "L24–L27密码学"],
+        difficulty: "medium",
+        question: String.raw`（L27 快速模幂与生成元）(1) 说明为何用反复平方计算 $a^b\bmod n$ 是多项式时间算法，而朴素连乘 $b-1$ 次不是；(2) 对素数 $p=7$，分别验证 $g=3$ 与 $g=2$ 是否为 $\mathbb{Z}_7^*$ 的生成元。`,
+        answer: String.raw`**(1) 复杂度分析**：输入 $(a,b,n)$ 的编码比特长度为 $L = O(\log a + \log b + \log n)$。朴素连乘执行 $b-1 = \Theta(2^{\log b})$ 次乘法，关于输入比特长度是**指数时间**。反复平方（快速模幂）每次将指数 $b$ 折半并在每步对 $n$ 取模，仅需 **$O(\log b)$** 次模乘，关于输入比特长度为多项式（线性）时间。
+
+**(2) 生成元验证（$\mathbb{Z}_7^* = \{1,2,3,4,5,6\}$）**：
+- **$g=3$**：$3^1\equiv 3,\; 3^2\equiv 2,\; 3^3\equiv 6,\; 3^4\equiv 4,\; 3^5\equiv 5,\; 3^6\equiv 1 \pmod 7$，生成了全部 6 个元素，故 **$3$ 是生成元**。
+- **$g=2$**：$2^1\equiv 2,\; 2^2\equiv 4,\; 2^3\equiv 1 \pmod 7$，之后以周期 3 循环，无法生成 $\{3,5,6\}$，故 **$2$ 不是生成元**。`,
+        rubric: [
+          String.raw`区分数值大小 $b$ 与输入比特长度 $\log b$，指出反复平方为 $O(\log b)$ 次模乘`,
+          String.raw`列出 $3^1,\dots,3^6\bmod 7$ 遍历 $\mathbb{Z}_7^*$（生成元）`,
+          String.raw`列出 $2^1,2^2,2^3\bmod 7$ 仅得 $\{2,4,1\}$（非生成元）`
+        ],
+        explanation: String.raw`在算法复杂度中，整数输入的规模按其二进制位数 $\log b$ 而非数值 $b$ 度量。`,
+        topicId: "4010-crypto-l24"
+      },
+      {
+        id: "4010-q32",
+        type: "short",
+        tags: ["Final", "L24–L27密码学"],
+        difficulty: "medium",
+        question: String.raw`（L27 Diffie-Hellman 协议）写出 Diffie-Hellman 公钥密钥交换协议的完整步骤（含双方运算量、依赖的困难假设及量子威胁），并在公开参数 $p=23, g=5$、秘密值 $a=4, b=3$ 下算出双方发送的公开值与最终共享密钥 $k$。`,
+        answer: String.raw`**1. 协议步骤**：公开大素数 $p$ 与 $\mathbb{Z}_p^*$ 的生成元 $g$。
+- Alice 秘密选 $a\in\mathbb{Z}_p^*$，计算并公开 $x = g^a \bmod p$；
+- Bob 秘密选 $b\in\mathbb{Z}_p^*$，计算并公开 $y = g^b \bmod p$；
+- Alice 算 $k = y^a \bmod p = g^{ab}\bmod p$（$O(\log a)$ 次模乘），Bob 算 $k = x^b \bmod p = g^{ab}\bmod p$（$O(\log b)$ 次模乘），随后将 $k$ 用作单次 OTP 密钥。
+- **安全性**：依赖 **Diffie-Hellman Assumption**（仅知 $p,g,g^a\bmod p,g^b\bmod p$ 无法高效算得 $g^{ab}\bmod p$，已知最佳攻击为求解离散对数）；在量子计算下可被 **Shor (1994)** 算法多项式时间攻破，需向 PQC 过渡。
+
+**2. 数值演算（$p=23, g=5, a=4, b=3$）**：
+- $x = 5^4 \bmod 23 = 25^2 \bmod 23 \equiv 2^2 = 4$；
+- $y = 5^3 \bmod 23 = 5\cdot 25 \equiv 5\cdot 2 = 10$；
+- $k = y^a \bmod 23 = 10^4 \bmod 23 \equiv 8^2 \bmod 23 = 64 \bmod 23 = 18$（验证：$x^b \bmod 23 = 4^3 \bmod 23 = 64 \bmod 23 = 18$）。`,
+        rubric: [
+          String.raw`正确写出公开 $(p,g)$、发送 $x=g^a\bmod p$ 与 $y=g^b\bmod p$、双方算出 $k=g^{ab}\bmod p$`,
+          String.raw`指明 $O(\log a)/O(\log b)$ 复杂度、DH 假设/离散对数以及 Shor 算法量子威胁`,
+          String.raw`准确算出 $x=4, y=10, k=18$`
+        ],
+        explanation: String.raw`该数值例题直接出自 L27 p.13，考试常考协议流程、复杂度分析与小素数手算。`,
+        topicId: "4010-crypto-l24"
       }
     ],
 
     /* =========================================================================
-     * FLASHCARDS — 24 Concise Academic Cards
+     * FLASHCARDS — 28 Concise Academic Cards
      * ========================================================================= */
     flashcards: [
       {
@@ -1845,6 +2047,34 @@ $$C' = (\ell_1 \vee \ell_2 \vee y_1) \wedge (\neg y_1 \vee \ell_3 \vee y_2) \wed
         front: String.raw`写出 $A_{\text{TM}}^{\text{cert}}$（L13）的定义，并说明为何步数参数 $1^t$ 必须采用一元编码而非二进制。`,
         hint: "验证器需实际模拟 $t$ 步",
         back: String.raw`$A_{\text{TM}}^{\text{cert}} = \{\langle M\rangle x 0^m 1^t \mid \exists c\,(|c|\le m),\, M \text{ accepts } (x,c) \text{ in } t \text{ steps}\}$。若 $t$ 采用二进制编码，模拟 $t$ 步耗时为输入长度的指数级（不属于 $\mathbf{NP}$）；采用一元编码 $1^t$ 使输入长度 $\ge t$，模拟 $t$ 步即为多项式时间。`
+      },
+      {
+        id: "4010-fc25",
+        tags: ["Final", "L24–L27密码学"],
+        front: String.raw`L25：区分信息论安全（Information-Theoretic）与计算安全（Computational），并陈述 Shannon 定理。`,
+        hint: "无限制算力 vs. 困难假设；密钥长度下界",
+        back: String.raw`信息论安全要求即使对手算力无限也无法获取明文信息（代表：单次使用的 OTP）；计算安全要求对手在无法求解某困难问题（如离散对数、分解）时无法破译。Shannon 定理：信息论安全必须事先共享与明文至少等长的随机密钥（$|k|\ge|m|$），从而引出计算安全与公钥交换。`
+      },
+      {
+        id: "4010-fc26",
+        tags: ["Final", "L24–L27密码学"],
+        front: String.raw`L25：写出 OTP 加解密公式、密钥复用攻击原理，以及 Caesar 密码与 OTP 的关系。`,
+        hint: "$c - c' \\equiv m - m' \\pmod{26}$",
+        back: String.raw`OTP：$c_i=(m_i+k_i)\bmod 26$，$m_i=(c_i-k_i)\bmod 26$。若复用密钥 $k$ 得 $c, c'$，则 $c-c'\equiv m-m'\pmod{26}$ 直接消去密钥泄露明文差。Caesar 密码即对每个字符重复使用同一 1 字符密钥 $k$，保留字母相对频率，可被频率分析（`e` 最高频）攻破。`
+      },
+      {
+        id: "4010-fc27",
+        tags: ["Final", "L24–L27密码学"],
+        front: String.raw`L27：密码学为何不能直接用最坏情况 NP-完全问题？对比模加、模乘与模幂的可逆性及快速模幂复杂度。`,
+        hint: "hard-on-average / NP-intermediate；$O(\\log b)$ 反复平方",
+        back: String.raw`密码学需要**平均情况困难（hard-on-average）**问题（猜想位于 $\mathbf{NP}$-intermediate，如离散对数、分解）。快速模幂（反复平方）在 $O(\log b)$ 次模乘内算 $a^b\bmod n$（多项式时间）。模加 $g+i\bmod p$ 与模乘 $gi\bmod p$ 均可在 $O(\log p+\log g+\log i)$ 内求逆，唯模幂的逆（离散对数）被猜想经典困难。`
+      },
+      {
+        id: "4010-fc28",
+        tags: ["Final", "L24–L27密码学"],
+        front: String.raw`L27：写出 Diffie-Hellman 协议流程、生成元定义、Diffie-Hellman 假设及量子威胁。`,
+        hint: "$x=g^a\\bmod p, y=g^b\\bmod p \\Rightarrow k=g^{ab}\\bmod p$；Shor (1994)",
+        back: String.raw`生成元 $g\in\mathbb{Z}_p^*$ 满足 $\{g^i\bmod p\}=\mathbb{Z}_p^*$。协议：公开 $(p,g)$，Alice 发 $x=g^a\bmod p$、Bob 发 $y=g^b\bmod p$，双方各在 $O(\log a)/O(\log b)$ 步算出 $k=g^{ab}\bmod p$ 作为单次 OTP 密钥。安全基于 DH 假设（由 $p,g,g^a,g^b$ 难求 $g^{ab}$）；Shor 算法（1994）可在量子机上多项式时间破译离散对数（Harvest Now, Decrypt Later $\Rightarrow$ PQC）。`
       }
     ],
 
@@ -1854,7 +2084,7 @@ $$C' = (\ell_1 \vee \ell_2 \vee y_1) \wedge (\neg y_1 \vee \ell_3 \vee y_2) \wed
     cheatSheet: {
       title: "CSC4010 双面可印刷 A4 速查纸（Final 携带稿）",
       subtitle: "Final 允许携带 1 张双面可印刷 A4 Cheat Paper（可直接点击「A4 紧凑打印」双面打印 1 张携带进场）",
-      printTip: "本表 01–08 八个区块可直接双面打印至 1 张 A4 纸：建议正面排布 01–04（全局复杂度链、电路与 Cook-Levin、Savitch、对数空间归约），背面排布 05–08（次对数空间/2DFA/泵引理、L24 随机验证与指纹、前半学期边界与反例）。",
+      printTip: "本表 01–08 八个区块可直接双面打印至 1 张 A4 纸：建议正面排布 01–04（全局复杂度链、Savitch、对数空间归约 PS8、次对数空间/2DFA/泵引理 PS9），背面排布 05–08（L24–L27 密码学全套、电路与 Cook-Levin PS6/PS7、前半学期边界与反例）。",
       sections: [
         {
           title: "01 · 全局复杂度包含链与层级定理",
@@ -1955,24 +2185,32 @@ $$C' = (\ell_1 \vee \ell_2 \vee y_1) \wedge (\neg y_1 \vee \ell_3 \vee y_2) \wed
           ]
         },
         {
-          title: "05 · L24 讲义：Freivalds 与随机素数指纹 (Presentation 4.pdf)",
-          badge: "Quiz 4 · L24",
+          title: "05 · L24–L27 密码学 I–III 全套（Freivalds、指纹、OTP、Diffie-Hellman；L28 不考）",
+          badge: "Final · L24–L27",
           items: [
             {
-              label: "密码学三大目标",
-              value: String.raw`**Authenticity**（真实性）、**Integrity**（完整性）、**Confidentiality**（机密性）`
+              label: "三大目标与两类安全",
+              value: String.raw`**Authenticity / Integrity / Confidentiality**；**信息论安全**（算力无限仍安全）vs. **计算安全**（依赖平均困难假设，如 $\mathbf{NP}$-intermediate 中的离散对数、分解）`
             },
             {
-              label: "Freivalds (1977)",
-              value: String.raw`随机 $r\in_R\{0,1\}^n$，在 $O(n^2)$ 时间内检验 $A(Br)=Cr$。当 $AB\ne C$ 时固定非零元 $D_{ij}$ 外其余 $r_k$，得 $\Pr[(Dr)_i=0]\le 1/2$；独立重复 $t=4$ 次拒绝率 $\ge 15/16 > 9/10$`
+              label: "Freivalds (L24)",
+              value: String.raw`随机 $r\in_R\{0,1\}^n$，$O(n^2)$ 检验 $A(Br)=Cr$；固定 $D_{ij}\ne 0$ 外其余 $r_k$ 得 $\Pr[\text{rej}]\ge 1/2$；重复 $t=4$ 次拒绝率 $\ge 15/16 > 9/10$`
             },
             {
-              label: "确定性指纹下界",
-              value: String.raw`若 $|M|<|x|$，鸽巢原理得 $x_1\ne x_2$ 具相同指纹 $M_{\text{bad}}$，Bob 收到 $x_1$ 时在 $x=x_1$ 或 $x=x_2$ 之一必出错 $\implies |M|\ge|x|$`
+              label: "文件指纹 (L24–L25)",
+              value: String.raw`确定性鸽巢下界 $|M|\ge|x|$；前 $10n$ 素数随机抽 $p$ 发 $(p,x\bmod p)$：$|M|=O(\log|x|)$，$m<n$ 素因子 $\Rightarrow \Pr[\text{rej}]>0.9$`
             },
             {
-              label: "随机素数指纹",
-              value: String.raw`从前 $10n$ 个素数均匀抽 $p$ 发 $M=(p, x\bmod p)$：$p_{10n}=O(n\log n)\Rightarrow |M|=O(\log|x|)$；$2^m\le|x-y|<2^n\Rightarrow m<n$ 互异素因子 $\Rightarrow \Pr[\text{误接受}]<0.1$，拒绝率 $>0.9$`
+              label: "OTP / Caesar / Shannon (L25)",
+              value: String.raw`$c_i=(m_i+k_i)\bmod 26$；复用密钥泄露 $c-c'\equiv m-m'\pmod{26}$；Caesar 为长 1 密钥复用（频率分析攻破）；**Shannon 定理**：信息论安全必满足 $|k|\ge|m|$`
+            },
+            {
+              label: "快速模幂与离散对数 (L27)",
+              value: String.raw`反复平方 $O(\log b)$ 次模乘算 $a^b\bmod n$；模加/模乘易逆，**Discrete Log**（由素数 $p$、生成元 $g\in\mathbb{Z}_p^*$ 与 $g^i\bmod p$ 求 $i$）经典困难；**Shor (1994)** 量子多项式可破 $\Rightarrow$ PQC`
+            },
+            {
+              label: "Diffie-Hellman (L27)",
+              value: String.raw`公开 $(p,g)$；Alice 发 $x=g^a\bmod p$、Bob 发 $y=g^b\bmod p$，各在 $O(\log a)/O(\log b)$ 算得 $k=g^{ab}\bmod p$ 作单次 OTP；例：$p=23,g=5,a=4,b=3\Rightarrow x=4,y=10,k=18$`
             }
           ]
         },
@@ -2027,7 +2265,7 @@ $$C' = (\ell_1 \vee \ell_2 \vee y_1) \wedge (\neg y_1 \vee \ell_3 \vee y_2) \wed
             String.raw`**归约方向**：证明 $B$ 困难须构造 已知困难问题 $\le B$；证明 $A$ 容易须构造 $A \le$ 已知容易问题。`,
             String.raw`**$\mathbf{NP}$ 成员性四要素**：证书定义、多项式长度证明、完备性与可靠性证明、多项式验证时间。`,
             String.raw`**泵引理量词核对**：$p$ 与合法分解 $xyz$ 为全称量词，$w$ 与 $i$ 为存在量词，充分利用 $|xy|\le p$ 与 $|y|\ge 1$。`,
-            String.raw`**关键日程**：12/15 19:00 Quiz 4；12/16 前交还 Midterm 与往期 Quiz 原卷；12/22 18:30 Final（2h）。`
+            String.raw`**Final 范围与规则**：12/22 18:30–20:30（TA 317 · Seat 07），覆盖 L1–L27（**排除 L28**），允许 1 张双面可印刷 A4 速查纸。`
           ]
         }
       ]
@@ -2117,19 +2355,25 @@ $$C' = (\ell_1 \vee \ell_2 \vee y_1) \wedge (\neg y_1 \vee \ell_3 \vee y_2) \wed
         ]
       },
       {
-        group: "Quiz 4 复习清单（12/15 前）· Module 6 L24 讲义（Freivalds 与素数指纹）",
-        priority: "quiz4",
+        group: "Final 必考新增（12/22 前）· Module 6 密码学 I–III（L24, L25, L27；排除 L28）",
+        priority: "must",
         items: [
           {
             id: "4010-chk-11",
-            text: String.raw`掌握密码学三大目标（Authenticity / Integrity / Confidentiality）、Freivalds 算法 $O(n^2)$ 检验、推迟决策证明 $\Pr[\text{rej}]\ge 1/2$ 及 $t=4$ 概率放大`,
-            hint: "L24 Presentation 4.pdf p.2–11",
+            text: String.raw`掌握密码学三大目标、Freivalds 算法 $O(n^2)$ 检验、推迟决策证明 $\Pr[\text{rej}]\ge 1/2$ 及 $t=4$ 概率放大；文件指纹确定性鸽巢下界 $|M|\ge|x|$ 与随机前 $10n$ 素数协议证明`,
+            hint: "L24 (Lecture24.pdf)",
             topicId: "4010-crypto-l24"
           },
           {
             id: "4010-chk-12",
-            text: String.raw`掌握文件指纹协议：确定性鸽巢下界 $|M|\ge|x|$ 与随机前 $10n$ 素数协议证明 $|M|=O(\log|x|)$ 及 $\Pr[\text{rej}]\ge 0.9$`,
-            hint: "L24 Presentation 4.pdf p.12–23",
+            text: String.raw`掌握信息论安全 vs. 计算安全、One-Time Pad（含密钥复用攻击 $c-c'\equiv m-m'\pmod{26}$）、Caesar 密码频率分析与 Shannon 定理（$|k|\ge|m|$）`,
+            hint: "L25 (Lecture25.pdf)",
+            topicId: "4010-crypto-l24"
+          },
+          {
+            id: "4010-chk-12b",
+            text: String.raw`掌握平均情况困难性（$\mathbf{NP}$-intermediate）、$O(\log b)$ 快速模幂、$\mathbb{Z}_p^*$ 生成元与离散对数猜想、Diffie-Hellman 协议演算（含 $p=23,g=5$ 例题）及 Shor/PQC 威胁`,
+            hint: "L27 (Lecture27.pdf & Annotated)",
             topicId: "4010-crypto-l24"
           }
         ]
@@ -2202,13 +2446,13 @@ $$C' = (\ell_1 \vee \ell_2 \vee y_1) \wedge (\neg y_1 \vee \ell_3 \vee y_2) \wed
           },
           {
             id: "4010-chk-21",
-            text: String.raw`在 12/9、12/14、12/16 课后同步最新 L25–L27 讲义（12/18 公告明确排除 L28），关注考前复习课通知及 Final 携带速查纸政策`,
-            hint: "运行 sync.py 更新资料与公告",
+            text: String.raw`对照 L26 补课全学期串讲（44 页）复盘 L1–L23 脉络，确认 L24–L27 全部掌握（L28 不考）`,
+            hint: "CSC4010_Lecture26.pdf",
             topicId: "4010-crypto-l24"
           },
           {
             id: "4010-chk-22",
-            text: String.raw`完成全部 28 道自测题（重点复查 Quiz 4 与概念辨析题）并按单面 A4 结构完成速查表整理`,
+            text: String.raw`完成全部 32 道自测题（重点复查密码学与概念辨析题）并双面打印 1 张 A4 速查纸携带进场`,
             hint: "Tab 2 自测与 Tab 3 速查表",
             topicId: "4010-space-savitch"
           }
