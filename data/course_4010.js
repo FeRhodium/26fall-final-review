@@ -101,7 +101,7 @@
         {
           title: "07. L25 讲义：OTP、Caesar 密码与 Shannon 定理 (Crypto II)",
           tag: "Final · L25",
-          detail: String.raw`**两类安全与 OTP**：区分**信息论（无条件）安全**（对手算力无限亦无法获取明文信息）与**计算（条件）安全**（基于困难假设）。**One-Time Pad** 选均匀随机密钥 $k\in\mathbb{Z}_{26}^\ell$（$\ell\ge|m|$），$c_i=(m_i+k_i)\bmod 26$，单次使用达完美安全；**密钥复用攻击**通过 $c-c'\equiv m-m'\pmod{26}$ 泄露明文差；**Caesar 密码**等价于复用长 1 密钥，可用字母频率分析（`e` 最高频）攻破。**Shannon 定理**：信息论安全必须预先共享与明文等长的随机密钥，由此引出计算安全。`,
+          detail: String.raw`**两类安全与 OTP**：区分**信息论（无条件）安全**（对手算力无限亦无法获取明文信息）与**计算（条件）安全**（基于困难假设）。**One-Time Pad** 选均匀随机密钥 $k\in\mathbb{Z}_{26}^\ell$（$\ell\ge|m|$），$c_i=(m_i+k_i)\bmod 26$，单次使用达完美安全；**密钥复用攻击**通过 $c-c'\equiv m-m'\pmod{26}$ 泄露明文差；**Caesar 密码**等价于复用长 1 密钥，可用字母频率分析（'e' 最高频）攻破。**Shannon 定理**：信息论安全必须预先共享与明文等长的随机密钥，由此引出计算安全。`,
           formula: String.raw`c_i = (m_i + k_i) \bmod 26,\quad c - c' \equiv m - m' \pmod{26};\qquad |k| \ge |m| \text{ (Shannon's Theorem)}`,
           refs: [
             { label: "L25 Crypto II (Lecture25.pdf)", path: "../data/CSC4010/site/lectures/CSC4010_Lecture25.pdf" }
@@ -803,7 +803,7 @@ $$c - c' \equiv (m + k) - (m' + k) \equiv m - m' \pmod{26}.$$
 
 **3. Caesar 密码与频率分析（L25 p.20–21）**
 - **本质**：Caesar 密码是 OTP 复用密钥的极端退化情形——仅选长度为 $1$ 的移位密钥 $k\in\mathbb{Z}_{26}$ 并对明文中的**每一个字符**重复使用：$c_i = (m_i + k)\bmod 26$。
-- **攻破方法**：单表移位完全保留字母的相对出现频率。统计密文中最高频字母并与英语最高频字母（如 `e`）对齐即可直接恢复移位量 $k$（频率分析，Frequency Analysis）。
+- **攻破方法**：单表移位完全保留字母的相对出现频率。统计密文中最高频字母并与英语最高频字母（如 'e'）对齐即可直接恢复移位量 $k$（频率分析，Frequency Analysis）。
 
 **4. OTP 优缺点与 Shannon 定理（L25 p.21–22）**
 - **优点**：实现无条件的**信息论安全**。
@@ -2060,7 +2060,7 @@ A 错：Shannon 定理证明信息论安全必满足 $|k|\ge|m|$；C 错：$\mat
         tags: ["Final", "L24–L27密码学"],
         front: String.raw`L25：写出 OTP 加解密公式、密钥复用攻击原理，以及 Caesar 密码与 OTP 的关系。`,
         hint: "$c - c' \\equiv m - m' \\pmod{26}$",
-        back: String.raw`OTP：$c_i=(m_i+k_i)\bmod 26$，$m_i=(c_i-k_i)\bmod 26$。若复用密钥 $k$ 得 $c, c'$，则 $c-c'\equiv m-m'\pmod{26}$ 直接消去密钥泄露明文差。Caesar 密码即对每个字符重复使用同一 1 字符密钥 $k$，保留字母相对频率，可被频率分析（`e` 最高频）攻破。`
+        back: String.raw`OTP：$c_i=(m_i+k_i)\bmod 26$，$m_i=(c_i-k_i)\bmod 26$。若复用密钥 $k$ 得 $c, c'$，则 $c-c'\equiv m-m'\pmod{26}$ 直接消去密钥泄露明文差。Caesar 密码即对每个字符重复使用同一 1 字符密钥 $k$，保留字母相对频率，可被频率分析（'e' 最高频）攻破。`
       },
       {
         id: "4010-fc27",
