@@ -29,7 +29,7 @@
       title: "Principles of Programming Languages",
       zhTitle: "编程语言原理",
       instructor: "Zachary Sisco",
-      examSummary: "Sun Dec 20, 2026 · 13:30–16:30 (3h) · Computer Lab (Venue TBA)",
+      examSummary: "Sun Dec 20, 2026 · 13:30–16:30 (3h) · Teaching Complex C502 (TxC 502) · Seat 11",
       weightNote: "期末基线权重 40%；若有利于总评，最低一次期中成绩的 30% 自动并入期末（期末最高占 70%）",
       formatNote: "机房上机考试（Agda 2.8.0 + agda-stdlib v2.3；支持本地 Emacs / 内置网页编辑器）· 网络仅限白名单三站 · 禁止携带个人电子设备与计算器 · 考场提供草稿纸",
       scopeNote: "全学期累计：PLFA Part 1（Naturals–Lists，不含 Equality）与 PLFA Part 2（Lambda, Properties, DeBruijn, More[仅 Sums 与 Empty Type], Inference）；不含 Bisimulation 与 W13 安全专题",

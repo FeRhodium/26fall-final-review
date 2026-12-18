@@ -7,9 +7,9 @@
       zhTitle: "理论计算机科学导论",
       instructor: "Aditi Dudeja",
       examSummary: "Final: Tue Dec 22, 2026 · 18:30–20:30 (2h) ｜ Teaching A Bldg 317 · Seat 07 ｜ 允许携带 1 张双面可印刷 A4 速查纸",
-      weightNote: "4 次随堂测验取最高 3 次 = 40%（已结束）｜ Midterm = 30% ｜ Final = 30% ｜ 等级标准 A ≥ 85%, A- ≥ 80%（课程组仅可能放宽，不会收紧）",
+      weightNote: "4 次随堂测验放宽为舍弃 2 次（12/18 公告：最高分×2 + 次高分×1，例 16,15,14,12 → 16+16+15）= 40% ｜ Midterm = 30% ｜ Final = 30% ｜ 无百分比调分（no percentile grading），A ≥ 85%, A- ≥ 80%",
       formatNote: "允许携带 1 张双面可印刷 A4 速查纸（double-sided printed A4 cheat sheet）；禁用电子设备。可直接通过 Tab 3「速查表 → A4 紧凑打印」双面打印携带进场。",
-      scopeNote: "Quiz 4（L19–L23）已结束，当前全面聚焦 Final（12/22）：覆盖全学期且侧重期中之后（L13–L28，含电路与 Cook-Levin、Savitch、对数空间归约与 NL-完全性、次对数空间与 2DFA/泵引理、L24 随机验证与密码学），约 30–40% 题目与作业题高度一致。",
+      scopeNote: "Quiz 4（L19–L23）已结束，当前全面聚焦 Final（12/22）：覆盖全学期 L1–L27（12/18 公告明确排除 Lecture 28，不考 L28），侧重期中之后（L13–L27，含电路与 Cook-Levin、Savitch、对数空间归约与 NL-完全性、次对数空间与 2DFA/泵引理、L24 随机验证与密码学），约 30–40% 题目与作业题高度一致。",
       strategy: [
         String.raw`**制作双面可印刷 A4 速查纸**：Final 允许携带 **1 张双面可印刷 A4 Cheat Paper**。可直接基于 Tab 3「速查表」双面打印，将全部复杂度包含链、归约构造模板、Savitch 递归与泵引理量词顺序浓缩至正反两面，考场无需死记细节。`,
         String.raw`**系统完成无官方解答的 PS6–PS9**：Syllabus §2.4 明确说明 *"Approximately 30–40% of each exam (final/midterm) will be essentially identical to HW problems"*。**PS6、PS7、PS8、PS9 均未在线公布解答**，本指南已完整给出这 4 套作业共 18 道题的严格证明。`,
@@ -634,11 +634,11 @@ $$p^2 < p^2 + 1 \le p^2 + k \le p^2 + p < p^2 + 2p + 1 = (p+1)^2.$$
       {
         id: "4010-crypto-l24",
         title: "Module 6 · 密码学导论、随机验证（L24 讲义）与后续课程追踪",
-        subtitle: "L24 手写讲义完整整理（Freivalds + 素数指纹）＋ L25–L28 日程追踪",
+        subtitle: "L24 手写讲义完整整理（Freivalds + 素数指纹）＋ L25–L27 范围追踪（12/18 公告排除 L28）",
         priority: "quiz4",
         tags: ["Quiz 4", "必考", "L24讲义", "密码学与随机验证"],
         weightHint: "极高 · 12/7 最新授课内容，与 Quiz 4 及 Final 直接相关",
-        summary: String.raw`根据 Blackboard 发布的 Lecture 24 手写讲义（Presentation 4.pdf，12 月 7 日线上课，共 23 页）逐页转录内容，L24 正式引入密码学目标与随机化抽检验证。本模块完整呈现 **Freivalds 矩阵乘法验证** 与 **随机素数文件指纹协议** 的构造、下界与概率证明，并记录 L25–L28 的剩余日程。`,
+        summary: String.raw`根据 Blackboard 发布的 Lecture 24 手写讲义（Presentation 4.pdf，12 月 7 日线上课，共 23 页）逐页转录内容，L24 正式引入密码学目标与随机化抽检验证。本模块完整呈现 **Freivalds 矩阵乘法验证** 与 **随机素数文件指纹协议** 的构造、下界与概率证明，并记录 L25–L27 的剩余日程（12/18 公告明确排除 L28）。`,
         refs: [
           { label: "L24 手写讲义 (Presentation 4.pdf)", path: "../data/CSC4010/bb/Presentation 4.pdf" },
           { label: "L24 逐页转录文本 (.md)", path: "../data/_extracted/CSC4010/bb/Presentation_4_transcribed.md" },
@@ -764,8 +764,8 @@ $$\Pr[\text{Bob accepts}] = \Pr\big[p \mid |x-y|\big] \le \frac{m}{10n} < \frac{
           },
           {
             id: "4010-late-schedule",
-            title: "学期末日程对照与 L25–L28 待同步追踪（Fine-Grained & Crypto II–IV）",
-            enTerm: "Late-Semester Schedule & Sync-Ready Preview (L25–L28)",
+            title: "学期末日程对照与 L25–L27 范围追踪（12/18 公告排除 L28）",
+            enTerm: "Late-Semester Schedule & Sync-Ready Preview (L25–L27; L28 Excluded)",
             importance: "detail",
             explanation: String.raw`因 11 月 30 日停课一次，原定 L21 第 2 页计划与课程网站当前日历存在顺延差异（后续讲义上传后可运行 ` + String.raw`sync.py` + String.raw` 自动更新）：
 
@@ -786,7 +786,7 @@ $$\Pr[\text{Bob accepts}] = \Pr\big[p \mid |x-y|\big] \le \frac{m}{10n} < \frac{
                 ["Mon Dec 14", "L26 Crypto III", "待上传 · 留意 Quiz 4 范围公告"],
                 ["Tue Dec 15", "**Quiz 4 (19:00–19:20 · Tutorial 前 20 min)**", "核心复习 L19–L24+ 及 PS8/PS9"],
                 ["Wed Dec 16", "最后一节课 + **归还 Midterm/往期 Quiz 截止日**", "带齐原卷交还任课教师"],
-                ["Tue Dec 22", "**Final Exam (18:30–20:30 · 2h)**", "全学期覆盖，侧重 L13–L28 与 PS6–PS9"]
+                ["Tue Dec 22", "**Final Exam (18:30–20:30 · 2h)**", "覆盖 L1–L27（12/18 公告明确排除 L28），侧重 L13–L27 与 PS6–PS9"]
               ]
             }
           }
@@ -2202,7 +2202,7 @@ $$C' = (\ell_1 \vee \ell_2 \vee y_1) \wedge (\neg y_1 \vee \ell_3 \vee y_2) \wed
           },
           {
             id: "4010-chk-21",
-            text: String.raw`在 12/9、12/14、12/16 课后同步最新 L25–L28 讲义，关注考前复习课通知及 Final 携带速查纸政策`,
+            text: String.raw`在 12/9、12/14、12/16 课后同步最新 L25–L27 讲义（12/18 公告明确排除 L28），关注考前复习课通知及 Final 携带速查纸政策`,
             hint: "运行 sync.py 更新资料与公告",
             topicId: "4010-crypto-l24"
           },
